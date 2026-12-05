@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colecciones · Fundamentos de programación · Fundamentos de programación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lo que vale en cualquier lenguaje: qué es un algoritmo, valores y variables, condiciones, bucles, funciones, colecciones, recursión, errores y una primera prueba, con ejemplos en Python que corren en la misma página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="colecciones">
+<header class="topbar"><a class="brand" href="index.html">Fundamentos de <b>programación</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 14</span><h1>Colecciones: arreglos, tablas y registros</h1><p class="lede">Hasta aquí, cada dato de la caja de Tienda Amparo vivía en su propia variable. Eso alcanza para tres ventas, pero no para un día entero, y menos para un inventario de ocho productos con cuatro datos cada uno. En este capítulo guardas muchos valores bajo un solo nombre: las ventas del día en una secuencia, donde cada una tiene su posición; las unidades vendidas por día y por producto en una tabla de filas y columnas, y cada producto en un registro con campos que tienen nombre. Y aprendes el gesto que se repite en todo programa que maneja datos: recorrer la colección y aplicar la misma operación a cada elemento.</p></header>
+<section><h2>Por qué una colección: cien ventas no caben en cien variables</h2><div class="prose"><p>En el capítulo 5, la caja de Amparo sumó las ventas del día con un bucle <code>for</code>, y para eso usó unos corchetes que el capítulo prometió explicar más adelante. Este es ese momento. Hasta ahora, cada dato tenía su propia variable: <code>venta1</code>, <code>venta2</code>, <code>total</code>. Con tres ventas funciona. Pero un sábado Tienda Amparo hace ochenta, y nadie quiere escribir ochenta nombres.</p></div><div class="analogia"><b>Imagínalo así</b><p>Amparo no anota cada venta en un papelito suelto. Las anota en una página del cuaderno, una debajo de otra, y cuando quiere el total pasa el dedo por la columna. La página es una sola cosa con muchos renglones: si mañana vende más, usa más renglones, pero sigue siendo una página. Una colección es esa página.</p></div><div class="prose"><p>Una <b>colección</b> (<i>collection</i>) es un valor que contiene otros valores, llamados sus <b>elementos</b> (<i>elements</i>), y que se maneja con un solo nombre. Mira la diferencia con las seis ventas del día de ejemplo:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">venta1 = 12.50</span>
+<span class="ln">venta2 = 3.75</span>
+<span class="ln">venta3 = 8.20</span>
+<span class="ln">venta4 = 1.10</span>
+<span class="ln">venta5 = 25.00</span>
+<span class="ln">venta6 = 4.60</span>
+<span class="ln">total = venta1 + venta2 + venta3 + venta4 + venta5 + venta6</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">ventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]</span>
+<span class="ln">total = sum(ventas)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Las dos formas dan el mismo total, 55,15 USD. La primera tiene tres problemas. Ocupa una línea por venta. La suma hay que escribirla a mano, nombre por nombre, y es fácil olvidar uno. Y lo peor: el programa sabe exactamente cuántas ventas hay. Si mañana son siete, hay que cambiar el código. La segunda forma no tiene ninguno de esos problemas: la lista crece y la línea del total sigue igual.</p></div><figure class="fig fig-comparacion" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 880 330" style="min-width:700px" role="img" aria-label="Seis variables frente a una lista. A la izquierda, seis cajas sueltas llamadas venta1 a venta6, cada una con su monto, y la suma escrita a mano: total igual a venta1 más venta2 más venta3 más venta4 más venta5 más venta6; con cien ventas harían falta cien nombres y una suma de cien términos. A la derecha, una sola caja llamada ventas, dividida en seis compartimentos con los mismos montos, y la suma en una línea: total igual a sum de ventas. Con cien ventas, la lista crece y la línea no cambia.">
+<text x="20" y="26" class="t t-xs t-m">SIN COLECCIÓN: UNA VARIABLE POR VENTA</text>
+<g class="t-mono">
+<rect x="20" y="44" width="120" height="50" rx="7" class="caja"/><text x="30" y="62" class="t t-s t-m">venta1</text><text x="130" y="85" class="t t-b" text-anchor="end">12.50</text>
+<rect x="152" y="44" width="120" height="50" rx="7" class="caja"/><text x="162" y="62" class="t t-s t-m">venta2</text><text x="262" y="85" class="t t-b" text-anchor="end">3.75</text>
+<rect x="284" y="44" width="120" height="50" rx="7" class="caja"/><text x="294" y="62" class="t t-s t-m">venta3</text><text x="394" y="85" class="t t-b" text-anchor="end">8.20</text>
+<rect x="20" y="106" width="120" height="50" rx="7" class="caja"/><text x="30" y="124" class="t t-s t-m">venta4</text><text x="130" y="147" class="t t-b" text-anchor="end">1.10</text>
+<rect x="152" y="106" width="120" height="50" rx="7" class="caja"/><text x="162" y="124" class="t t-s t-m">venta5</text><text x="262" y="147" class="t t-b" text-anchor="end">25.00</text>
+<rect x="284" y="106" width="120" height="50" rx="7" class="caja"/><text x="294" y="124" class="t t-s t-m">venta6</text><text x="394" y="147" class="t t-b" text-anchor="end">4.60</text>
+</g>
+<rect x="20" y="176" width="384" height="58" rx="7" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="32" y="199" class="t t-s t-mono">total = venta1 + venta2 + venta3</text>
+<text x="94" y="221" class="t t-s t-mono">+ venta4 + venta5 + venta6</text>
+<text x="20" y="262" class="t t-s k-warm t-b">Con cien ventas: cien nombres</text>
+<text x="20" y="280" class="t t-s k-warm t-b">y una suma de cien términos.</text>
+<text x="20" y="304" class="t t-s t-m">Y si mañana hay 101, hay que cambiar el programa.</text>
+<line x1="440" y1="40" x2="440" y2="310" class="ln ln-d"/>
+<text x="470" y="26" class="t t-xs t-m">CON UNA COLECCIÓN: UNA LISTA</text>
+<text x="470" y="62" class="t t-b t-mono k-apl">ventas</text>
+<rect x="470" y="72" width="390" height="56" rx="8" class="c-apl" style="stroke-width:2"/>
+<g class="t-mono">
+<line x1="535" y1="72" x2="535" y2="128" class="s-apl" style="stroke-width:1.2"/>
+<line x1="600" y1="72" x2="600" y2="128" class="s-apl" style="stroke-width:1.2"/>
+<line x1="665" y1="72" x2="665" y2="128" class="s-apl" style="stroke-width:1.2"/>
+<line x1="730" y1="72" x2="730" y2="128" class="s-apl" style="stroke-width:1.2"/>
+<line x1="795" y1="72" x2="795" y2="128" class="s-apl" style="stroke-width:1.2"/>
+<text x="502" y="105" class="t t-b" text-anchor="middle">12.50</text>
+<text x="567" y="105" class="t t-b" text-anchor="middle">3.75</text>
+<text x="632" y="105" class="t t-b" text-anchor="middle">8.20</text>
+<text x="697" y="105" class="t t-b" text-anchor="middle">1.10</text>
+<text x="762" y="105" class="t t-b" text-anchor="middle">25.00</text>
+<text x="827" y="105" class="t t-b" text-anchor="middle">4.60</text>
+</g>
+<text x="470" y="150" class="t t-s t-m">un nombre para todas; cada venta, en su compartimento</text>
+<rect x="470" y="176" width="390" height="58" rx="7" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="482" y="210" class="t t-s t-mono">total = sum(ventas)</text>
+<text x="470" y="262" class="t t-s t-b" style="fill:var(--good)">Con cien ventas: un solo nombre</text>
+<text x="470" y="280" class="t t-s t-b" style="fill:var(--good)">y la misma línea.</text>
+<text x="470" y="304" class="t t-s t-m">La lista crece; el programa no cambia.</text>
+</svg></div><figcaption><b>Seis variables frente a una lista.</b> A la izquierda, seis cajas sueltas, de <code>venta1</code> a <code>venta6</code>, y la suma escrita término por término: con cien ventas harían falta cien nombres. A la derecha, una sola caja llamada <code>ventas</code>, dividida en seis compartimentos con los mismos montos, y la suma en una línea, <code>sum(ventas)</code>, que no cambia aunque la lista crezca.</figcaption></figure><div class="prose"><p>Este capítulo presenta las tres formas de colección que aparecen en cualquier lenguaje, con nombres distintos según cuál uses. La <b>secuencia</b> guarda valores en orden, uno detrás de otro, como las ventas del día. La <b>tabla</b> los guarda en filas y columnas, como las unidades vendidas cada día de cada producto. El <b>registro</b> junta varios datos de una misma cosa, cada uno con su nombre, como el código, el nombre, el precio y las existencias de un producto. Con esas tres piezas se arma casi cualquier dato de un programa real.</p></div></section>
+<section><h2>Secuencias: cada elemento en una posición, contando desde cero</h2><div class="prose"><p>La forma más común de colección es la que pone los elementos en fila.</p></div><div class="analogia"><b>Imagínalo así</b><p>En muchos edificios de habla hispana, la planta baja es el piso 0. El «primer piso» queda un piso arriba, y en el ascensor el botón de la calle dice 0 o PB. Quien vive en el tercero sube tres pisos desde la calle. Las secuencias de casi todos los lenguajes cuentan igual: el primer elemento está en la posición 0, porque está a cero pasos del comienzo.</p></div><div class="prose"><p>Una <b>secuencia</b> (<i>sequence</i>) es una colección donde cada elemento ocupa una <b>posición</b> o <b>índice</b> (<i>index</i>), un número entero que dice dónde está. En muchos lenguajes la secuencia básica se llama <b>arreglo</b> (<i>array</i>); en Python se llama <b>lista</b> (<i>list</i>) y se escribe entre corchetes, con los elementos separados por comas. Para leer un elemento se escribe el nombre de la lista y, entre corchetes, su posición. La cantidad de elementos es el <b>largo</b> (<i>length</i>), y la da la función <code>len</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">ventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]</span>
+<span class="ln">print(len(ventas))</span>
+<span class="ln">print(ventas[0])</span>
+<span class="ln">print(ventas[5])</span>
+<span class="ln">ventas[3] = 1.60</span>
+<span class="ln">print(ventas)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">6</span>
+<span class="ln">12.5</span>
+<span class="ln">4.6</span>
+<span class="ln">[12.5, 3.75, 8.2, 1.6, 25.0, 4.6]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Lee la salida con calma. Hay seis ventas, y están en las posiciones 0 a 5: la primera es <code>ventas[0]</code> y la última es <code>ventas[5]</code>. La regla vale para cualquier secuencia: <b>la última posición es el largo menos uno</b>. La cuarta línea cambia un elemento: Amparo anotó mal la cuarta venta, que era 1,60 y no 1,10, y <code>ventas[3] = 1.60</code> la corrige. Es una asignación como las del capítulo 3, solo que la caja que cambia es un compartimento de la lista. Las demás ventas no se mueven.</p><p>Un detalle de presentación: Python muestra <code>12.5</code> y no <code>12.50</code>. Para la computadora son el mismo número, y Python lo escribe con los decimales justos. Cuando importa cómo se ve, como en un recibo, se le da formato con <code>f"{monto:.2f}"</code>, como en el capítulo 3.</p><p>Para agregar una venta al final se usa <code>ventas.append(6.30)</code>. El punto quiere decir «a esta lista, haz esto»: <code>append</code> es una función que pertenece a la lista. Después de esa línea, <code>len(ventas)</code> da 7 y la nueva venta queda en la posición 6.</p><p>¿Qué pasa si pides una posición que no existe? Con seis ventas, la posición 6 está fuera de la lista:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">ventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]</span>
+<span class="ln">print(ventas[6])</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">IndexError: list index out of range</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Python se detiene con un <b>error de índice</b> (<i>IndexError</i>). La última línea del mensaje, la que dice qué pasó, es la de arriba: «índice de la lista fuera de rango». Es uno de los errores más frecuentes de quien empieza, y casi siempre tiene la misma causa: olvidar que se cuenta desde cero y pedir la posición <code>len(ventas)</code>, que es justo la primera que no existe. Asignar fuera de rango también falla: <code>ventas[6] = 6.30</code> da <code>IndexError</code> con el mensaje «list assignment index out of range». Asignar solo cambia compartimentos que ya existen; para crecer está <code>append</code>.</p></div><figure class="fig fig-esquema" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 880 300" style="min-width:700px" role="img" aria-label="La secuencia con sus posiciones. La lista ventas es una fila de seis cajas con los montos 12.50, 3.75, 8.20, 1.10, 25.00 y 4.60. Encima de cada caja, su posición: 0, 1, 2, 3, 4 y 5. La primera caja está en la posición 0, no en la 1. ventas de 0 da 12.50, el primero, y ventas de 5 da 4.60, el último. A la derecha, una caja punteada en la posición 6, fuera de la fila: pedir ventas de 6 da el error IndexError, porque esa posición no existe. Abajo, len de ventas da 6: seis elementos, posiciones de 0 a 5; la última posición siempre es el largo menos uno.">
+<defs><marker id="f09d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+<marker id="f09d2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-m">UNA SECUENCIA: CADA ELEMENTO EN UNA POSICIÓN, CONTANDO DESDE CERO</text>
+<text x="20" y="64" class="t t-s t-m">posición</text>
+<text x="20" y="105" class="t t-b t-mono k-apl">ventas</text>
+<g class="t-mono">
+<text x="132" y="64" class="t t-b" text-anchor="middle" style="fill:var(--accent)">0</text>
+<text x="222" y="64" class="t t-b" text-anchor="middle" style="fill:var(--accent)">1</text>
+<text x="312" y="64" class="t t-b" text-anchor="middle" style="fill:var(--accent)">2</text>
+<text x="402" y="64" class="t t-b" text-anchor="middle" style="fill:var(--accent)">3</text>
+<text x="492" y="64" class="t t-b" text-anchor="middle" style="fill:var(--accent)">4</text>
+<text x="582" y="64" class="t t-b" text-anchor="middle" style="fill:var(--accent)">5</text>
+<text x="720" y="64" class="t t-b k-warm" text-anchor="middle">6</text>
+<rect x="88" y="76" width="88" height="48" rx="6" class="c-apl"/><text x="132" y="106" class="t t-b" text-anchor="middle">12.50</text>
+<rect x="178" y="76" width="88" height="48" rx="6" class="c-apl"/><text x="222" y="106" class="t t-b" text-anchor="middle">3.75</text>
+<rect x="268" y="76" width="88" height="48" rx="6" class="c-apl"/><text x="312" y="106" class="t t-b" text-anchor="middle">8.20</text>
+<rect x="358" y="76" width="88" height="48" rx="6" class="c-apl"/><text x="402" y="106" class="t t-b" text-anchor="middle">1.10</text>
+<rect x="448" y="76" width="88" height="48" rx="6" class="c-apl"/><text x="492" y="106" class="t t-b" text-anchor="middle">25.00</text>
+<rect x="538" y="76" width="88" height="48" rx="6" class="c-apl"/><text x="582" y="106" class="t t-b" text-anchor="middle">4.60</text>
+<rect x="676" y="76" width="88" height="48" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-dasharray:5 4;stroke-width:1.6"/><text x="720" y="106" class="t t-b k-warm" text-anchor="middle">?</text>
+</g>
+<path d="M132 168V130" class="ln" marker-end="url(#f09d2-a)"/>
+<path d="M582 168V130" class="ln" marker-end="url(#f09d2-a)"/>
+<path d="M720 168V130" class="ln" style="stroke:var(--warm)" marker-end="url(#f09d2-w)"/>
+<text x="132" y="188" class="t t-s t-mono" text-anchor="middle">ventas[0] → 12.50</text>
+<text x="132" y="206" class="t t-s t-m" text-anchor="middle">el primero</text>
+<text x="582" y="188" class="t t-s t-mono" text-anchor="middle">ventas[5] → 4.60</text>
+<text x="582" y="206" class="t t-s t-m" text-anchor="middle">el último</text>
+<text x="770" y="188" class="t t-s t-mono k-warm" text-anchor="middle">ventas[6] → IndexError</text>
+<text x="770" y="206" class="t t-s k-warm" text-anchor="middle">esa posición no existe</text>
+<rect x="88" y="236" width="676" height="44" rx="7" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="104" y="263" class="t t-s"><tspan class="t-mono t-b">len(ventas) → 6</tspan>   seis elementos, posiciones de 0 a 5: la última es el largo menos uno</text>
+</svg></div><figcaption><b>La secuencia con sus posiciones.</b> La lista <code>ventas</code> como una fila de seis cajas, con su posición encima de cada una: de 0 a 5. Abajo, tres flechas: <code>ventas[0]</code> da 12.50, el primero; <code>ventas[5]</code> da 4.60, el último, y <code>ventas[6]</code> apunta a una caja punteada, fuera de la fila, que da <code>IndexError</code>. Al pie, <code>len(ventas)</code> da 6: seis elementos, posiciones de 0 a 5.</figcaption></figure><div class="prose"><p>Los lenguajes difieren en un punto importante: si la secuencia puede crecer. En C, en Java y en Go, un <b>arreglo</b> tiene un tamaño fijo, que se decide al crearlo. Para tener una secuencia que crece, Java ofrece <code>ArrayList</code> y Go ofrece el <i>slice</i>. La lista de Python y el arreglo de JavaScript crecen solos. La idea de la posición, en cambio, es la misma en todos.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Una secuencia como fila de cajas: lee, cambia y recorre posiciones y mira qué pasa al salirte del rango</h3></div><p class="hint">Arriba, la lista <code>ventas</code> como una fila de cajas numeradas desde 0, con dos lugares de más a la derecha, vacíos. Mueve la posición y pulsa «Leer», «Cambiar» (con el valor de la casilla) o «Agregar al final». Lleva la posición a 6 o 7 para salirte de la lista. «Recorrer con for» visita las cajas una por una y suma el total. Debajo de los botones ves la línea de Python equivalente y lo que respondería Python. Más abajo, un editor con el mismo programa del texto, que termina con un error a propósito en la línea 7.</p><style>
+[id="09-lab-1"] .m09a-fila{display:grid;gap:4px;align-items:end}
+[id="09-lab-1"] .m09a-caja{display:grid;gap:2px;text-align:center;min-width:0}
+[id="09-lab-1"] .m09a-pos{font:700 .78rem var(--f-mono);color:var(--accent)}
+[id="09-lab-1"] .m09a-val{border:1.5px solid var(--c-apl);background:var(--c-apl-s);border-radius:6px;padding:10px 0;font:600 .8rem var(--f-mono);color:var(--ink);overflow:hidden;white-space:nowrap}
+[id="09-lab-1"] .m09a-caja.m09a-fuera .m09a-val{border-style:dashed;border-color:var(--line);background:transparent;color:var(--muted)}
+[id="09-lab-1"] .m09a-caja.m09a-fuera .m09a-pos{color:var(--muted)}
+[id="09-lab-1"] .m09a-caja.m09a-sel .m09a-val{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);background:var(--accent-soft)}
+[id="09-lab-1"] .m09a-caja.m09a-mal .m09a-val{border-color:var(--warm);box-shadow:0 0 0 2px var(--warm);background:var(--warm-soft);color:var(--warm)}
+[id="09-lab-1"] .m09a-caja.m09a-cambio .m09a-val{background:var(--mark)}
+[id="09-lab-1"] .m09a-nombre{font:700 .82rem var(--f-mono);color:var(--c-apl);margin:0}
+[id="09-lab-1"] .m09a-cod{margin:0;padding:8px 10px;border-radius:8px;background:var(--paper);font:500 .82rem/1.5 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+[id="09-lab-1"] .m09a-valor{display:flex;align-items:center;gap:6px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="09-lab-1"] .m09a-valor input{width:6.5em;font:500 .9rem var(--f-mono);padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="09-lab-1"] .m09a-t{font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+</style>
+<p class="m09a-nombre">ventas</p>
+<div class="m09a-fila" aria-label="La lista ventas, posición por posición"></div>
+<div class="ctls">
+  <label class="ctl">Posición <output class="m09a-out">0</output><input type="range" class="m09a-rango" min="0" max="7" value="0" step="1" aria-label="Posición"></label>
+</div>
+<div class="btns">
+  <label class="m09a-valor">Valor <input type="number" class="m09a-num" value="1.60" step="0.05" min="0" aria-label="Valor para cambiar o agregar"></label>
+</div>
+<div class="btns">
+  <button type="button" class="primary m09a-leer">Leer ventas[i]</button>
+  <button type="button" class="m09a-cambiar">Cambiar ventas[i]</button>
+  <button type="button" class="m09a-recorrer">Recorrer con for</button>
+  <button type="button" class="m09a-agregar">Agregar al final</button>
+  <button type="button" class="m09a-reset">Volver al inicio</button>
+</div>
+<pre class="m09a-cod" aria-label="La línea de Python equivalente"></pre>
+<div class="readout texto" aria-live="polite"><span class="m09a-lectura"></span></div>
+<p class="m09a-t">Lo mismo en Python de verdad</p>
+<div class="m09a-ed"></div>
+<div class="readout texto" aria-live="polite"><span class="m09a-lectura2">Pulsa «Ejecutar»: el programa muestra cuatro líneas y termina con un error en la línea 7, a propósito.</span></div></div><div class="prose"><h3>En otros lenguajes</h3><p>La misma lista en JavaScript y en Go:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">const ventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60];</span>
+<span class="ln">console.log(ventas.length);   // 6</span>
+<span class="ln">console.log(ventas[0]);       // 12.5</span>
+<span class="ln">console.log(ventas[6]);       // undefined</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">ventas := []float64{12.50, 3.75, 8.20, 1.10, 25.00, 4.60}</span>
+<span class="ln">fmt.Println(len(ventas)) // 6</span>
+<span class="ln">fmt.Println(ventas[0])   // 12.5</span>
+<span class="ln">fmt.Println(ventas[6])   // panic: runtime error: index out of range [6] with length 6</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Las tres cuentan desde cero y las tres tienen una forma de pedir el largo (<code>len</code>, <code>.length</code>). Lo que cambia es la reacción al salirse del rango: Python y Go se detienen con un error que lo dice, y JavaScript devuelve <code>undefined</code>, un valor que significa «no hay nada», y sigue adelante. Eso parece más amable, pero el problema aparece después, lejos de su causa, cuando alguien intenta sumar ese <code>undefined</code>.</p></div></section>
+<section><h2>Recorrer una secuencia con un bucle</h2><div class="prose"><p>Tener los datos juntos sirve de poco si para usarlos hay que escribir <code>ventas[0]</code>, <code>ventas[1]</code>, <code>ventas[2]</code>… uno por uno. Lo que hace poderosa a una colección es que se puede <b>recorrer</b> (<i>traverse</i>, o <i>iterate</i>): visitar cada elemento, en orden, con un bucle, y hacer con cada uno lo mismo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una cajera que cuenta los billetes del día no inventa un método para cada billete. Toma el primero, lo suma, lo deja a un lado, toma el siguiente y repite, hasta que la pila se acaba. El método es uno solo y no depende de cuántos billetes haya.</p></div><div class="prose"><p>Python tiene dos formas de recorrer una lista. La primera entrega directamente cada elemento:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">ventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]</span>
+<span class="ln">for venta in ventas:</span>
+<span class="ln">    print("Venta de", venta, "USD")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>En cada vuelta, la variable <code>venta</code> toma el siguiente elemento de la lista: primero 12.5, después 3.75, y así hasta 4.6. Cuando la lista se acaba, el bucle termina solo. No hay posiciones a la vista, y por eso no hay manera de salirse del rango.</p><p>La segunda forma recorre las posiciones. La función <code>range(len(ventas))</code>, que viste en el capítulo 5, produce los números 0, 1, 2, 3, 4 y 5, justo las posiciones válidas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">for i in range(len(ventas)):</span>
+<span class="ln">    print("Posición", i, "-&gt;", ventas[i])</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Posición 0 -&gt; 12.5</span>
+<span class="ln">Posición 1 -&gt; 3.75</span>
+<span class="ln">Posición 2 -&gt; 8.2</span>
+<span class="ln">Posición 3 -&gt; 1.1</span>
+<span class="ln">Posición 4 -&gt; 25.0</span>
+<span class="ln">Posición 5 -&gt; 4.6</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>¿Cuál usar? La primera cuando solo importa el elemento, que es lo más común: sumar, contar, mostrar. La segunda cuando importa dónde está cada uno: para decir «la venta mayor está en la posición 4», para comparar un elemento con el siguiente o para cambiar elementos dentro de la lista. El capítulo 10 usa las dos.</p><p>El patrón que más se repite al recorrer es el <b>acumulador</b> del capítulo 5: una variable que empieza en un valor neutro, antes del bucle, y que cada vuelta actualiza. La figura muestra el total de la caja vuelta por vuelta, como una tabla de traza del capítulo 6.</p></div><figure class="fig fig-flujo" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 880 330" style="min-width:700px" role="img" aria-label="Recorrer una lista con un bucle. A la izquierda, el diagrama de flujo de for venta in ventas: primero total vale 0; luego la pregunta ¿queda otra venta en la lista?; si la respuesta es sí, venta toma la siguiente y total suma esa venta, y se vuelve a la pregunta; si es no, se muestra el total. A la derecha, la tabla de las vueltas con las ventas del día: al inicio total vale 0; vuelta 1, venta 12.50, total 12.50; vuelta 2, venta 3.75, total 16.25; vuelta 3, venta 8.20, total 24.45; vuelta 4, venta 1.10, total 25.55; vuelta 5, venta 25.00, total 50.55; vuelta 6, venta 4.60, total 55.15. Ya no quedan ventas y el programa muestra 55.15.">
+<defs><marker id="f09d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-m">FOR VENTA IN VENTAS: EL MISMO PASO PARA CADA ELEMENTO</text>
+<rect x="80" y="44" width="220" height="40" rx="8" class="caja"/>
+<text x="190" y="69" class="t t-s t-mono" text-anchor="middle">total = 0</text>
+<path d="M190 84V106" class="ln" marker-end="url(#f09d3-a)"/>
+<path d="M190 108L290 145L190 182L90 145Z" class="c-tra"/>
+<text x="190" y="142" class="t t-s k-tra t-b" text-anchor="middle">¿queda otra venta</text>
+<text x="190" y="157" class="t t-s k-tra t-b" text-anchor="middle">en la lista?</text>
+<path d="M190 182V204" class="ln" marker-end="url(#f09d3-a)"/>
+<text x="198" y="198" class="t t-s t-m">sí</text>
+<rect x="80" y="206" width="220" height="38" rx="8" class="c-apl"/>
+<text x="190" y="230" class="t t-s t-mono" text-anchor="middle">venta = la siguiente</text>
+<path d="M190 244V262" class="ln" marker-end="url(#f09d3-a)"/>
+<rect x="80" y="264" width="220" height="38" rx="8" class="c-apl"/>
+<text x="190" y="288" class="t t-s t-mono" text-anchor="middle">total = total + venta</text>
+<path d="M80 283H44V145H88" class="ln" marker-end="url(#f09d3-a)"/>
+<text x="36" y="220" class="t t-s t-m" text-anchor="middle" transform="rotate(-90 36 220)">otra vuelta</text>
+<path d="M290 145H318" class="ln" marker-end="url(#f09d3-a)"/>
+<text x="294" y="137" class="t t-s t-m">no</text>
+<rect x="320" y="126" width="100" height="38" rx="8" class="caja"/>
+<text x="370" y="150" class="t t-s t-mono" text-anchor="middle">print(total)</text>
+<line x1="440" y1="40" x2="440" y2="316" class="ln ln-d"/>
+<text x="460" y="58" class="t t-xs t-m">VUELTA</text>
+<text x="600" y="58" class="t t-xs t-m" text-anchor="end">VENTA</text>
+<text x="760" y="58" class="t t-xs t-m" text-anchor="end">TOTAL DESPUÉS</text>
+<line x1="460" y1="68" x2="860" y2="68" class="ln"/>
+<g class="t-mono">
+<text x="460" y="90" class="t t-s t-m">inicio</text><text x="600" y="90" class="t t-s t-m" text-anchor="end">—</text><text x="760" y="90" class="t t-s" text-anchor="end">0</text>
+<text x="460" y="120" class="t t-s">1</text><text x="600" y="120" class="t t-s" text-anchor="end">12.50</text><text x="760" y="120" class="t t-s t-b" text-anchor="end">12.50</text>
+<text x="460" y="150" class="t t-s">2</text><text x="600" y="150" class="t t-s" text-anchor="end">3.75</text><text x="760" y="150" class="t t-s t-b" text-anchor="end">16.25</text>
+<text x="460" y="180" class="t t-s">3</text><text x="600" y="180" class="t t-s" text-anchor="end">8.20</text><text x="760" y="180" class="t t-s t-b" text-anchor="end">24.45</text>
+<text x="460" y="210" class="t t-s">4</text><text x="600" y="210" class="t t-s" text-anchor="end">1.10</text><text x="760" y="210" class="t t-s t-b" text-anchor="end">25.55</text>
+<text x="460" y="240" class="t t-s">5</text><text x="600" y="240" class="t t-s" text-anchor="end">25.00</text><text x="760" y="240" class="t t-s t-b" text-anchor="end">50.55</text>
+<text x="460" y="270" class="t t-s">6</text><text x="600" y="270" class="t t-s" text-anchor="end">4.60</text><text x="760" y="270" class="t t-s t-b" text-anchor="end">55.15</text>
+</g>
+<line x1="460" y1="282" x2="860" y2="282" class="ln"/>
+<text x="460" y="306" class="t t-s">No quedan ventas: el programa muestra <tspan class="t-mono t-b">55.15</tspan>.</text>
+</svg></div><figcaption><b>Recorrer una lista con un bucle.</b> A la izquierda, el diagrama de flujo de <code>for venta in ventas</code>: <code>total</code> empieza en 0; mientras quede otra venta en la lista, <code>venta</code> toma la siguiente y <code>total</code> la suma; cuando no quedan, se muestra el total. A la derecha, la tabla de las vueltas: 12.50, 16.25, 24.45, 25.55, 50.55 y 55.15. En la sexta vuelta se acaban las ventas y el programa muestra 55.15.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Recorre las ventas con sus posiciones y sal del rango a propósito</h3></div><p>Vas a escribir un recorrido por posiciones en el editor del laboratorio «Una secuencia como fila de cajas», en esta misma página, y a romperlo con un solo número.</p><ol class="steps"><li><span>En el editor del laboratorio, borra todas las líneas menos la primera, la que crea la lista <code>ventas</code>.</span></li><li><span>Debajo, escribe estas dos líneas (la segunda empieza con cuatro espacios): <code>for i in range(len(ventas)):</code> y <code>    print("Venta", i + 1, "de", len(ventas), ":", ventas[i])</code>. Pulsa «Ejecutar».</span></li><li><span>Cambia <code>range(len(ventas))</code> por <code>range(len(ventas) + 1)</code> y ejecuta otra vez.</span></li><li><span>Vuelve a dejarlo como estaba y agrega, antes del <code>for</code>, la línea <code>ventas.append(6.30)</code>. Ejecuta.</span></li></ol><p><b>Qué observar:</b> en el paso 2 aparecen seis líneas, de «Venta 1 de 6» a «Venta 6 de 6»: la posición <code>i</code> va de 0 a 5, y por eso se muestra <code>i + 1</code> para hablar como las personas. En el paso 3 aparecen las mismas seis líneas y después un <code>IndexError</code> en la línea del <code>print</code>: el bucle llegó a <code>i = 6</code>, que no existe. En el paso 4 aparecen siete líneas sin cambiar el bucle: <code>len(ventas)</code> ya vale 7. Un recorrido escrito con <code>len</code> se adapta solo al tamaño de la lista.</p></div></section>
+<section><h2>Funciones de agregación sobre colecciones: suma, conteo, máximo y mínimo</h2><div class="prose"><p>Muchas preguntas sobre una colección se responden con un solo número. ¿Cuánto vendí hoy? ¿Cuántas ventas hice? ¿Cuál fue la mayor? ¿Y la menor?</p></div><div class="analogia"><b>Imagínalo así</b><p>El cierre de caja convierte un día entero en unos pocos números que caben en un renglón: el total, cuántas ventas hubo, la mayor del día. Nadie lee las ochenta ventas al final de la jornada; se lee el resumen.</p></div><div class="prose"><p>Una <b>función de agregación</b> (<i>aggregate function</i>) recibe muchos valores y devuelve uno solo que los resume. Las cuatro básicas son la <b>suma</b>, el <b>conteo</b>, el <b>máximo</b> y el <b>mínimo</b>. Cada una se puede escribir con un recorrido y un acumulador:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">ventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]</span>
+<span class="ln">total = 0</span>
+<span class="ln">cuantas = 0</span>
+<span class="ln">mayor = ventas[0]</span>
+<span class="ln">menor = ventas[0]</span>
+<span class="ln">for venta in ventas:</span>
+<span class="ln">    total = total + venta</span>
+<span class="ln">    cuantas = cuantas + 1</span>
+<span class="ln">    if venta &gt; mayor:</span>
+<span class="ln">        mayor = venta</span>
+<span class="ln">    if venta &lt; menor:</span>
+<span class="ln">        menor = venta</span>
+<span class="ln">print(round(total, 2), cuantas, mayor, menor)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">55.15 6 25.0 1.1</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Fíjate en cómo empieza cada acumulador. La suma y el conteo empiezan en 0, el valor que no cambia nada al sumarlo. El mayor y el menor, en cambio, empiezan en el primer elemento de la lista, no en 0. Si <code>menor</code> empezara en 0, ninguna venta sería menor que 0 y el programa diría que la venta más chica del día fue de 0 USD, una venta que nunca existió. El valor inicial de un acumulador es parte del algoritmo, y equivocarlo da resultados que parecen razonables pero están mal.</p><p>Como son tan comunes, casi todos los lenguajes las traen hechas. En Python son funciones que ya viste con valores sueltos en el capítulo 7, y que también aceptan una lista:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">print(sum(ventas), len(ventas), max(ventas), min(ventas))</span>
+<span class="ln">promedio = sum(ventas) / len(ventas)</span>
+<span class="ln">print(round(promedio, 2))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">55.15 6 25.0 1.1</span>
+<span class="ln">9.19</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El <b>promedio</b> (<i>average</i>) no es una función aparte: es la suma dividida por el conteo. El valor exacto es 9,191666…, y redondeado a dos decimales, 9,19 USD por venta.</p></div><figure class="fig fig-esquema" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 880 320" style="min-width:700px" role="img" aria-label="Funciones de agregación: muchos valores entran, uno sale. Arriba, la lista ventas con 12.50, 3.75, 8.20, 1.10, 25.00 y 4.60. De ella bajan cuatro flechas a cuatro resultados: sum de ventas da 55.15, la suma; len de ventas da 6, cuántas son; max de ventas da 25.00, la mayor; min de ventas da 1.10, la menor. Abajo, el promedio se arma con dos de ellas: sum entre len da 9.191666 y algo, que redondeado a dos decimales es 9.19.">
+<defs><marker id="f09d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-m">AGREGAR: DE MUCHOS VALORES A UNO SOLO</text>
+<text x="215" y="66" class="t t-b t-mono k-apl" text-anchor="end">ventas</text>
+<g class="t-mono">
+<rect x="230" y="44" width="420" height="38" rx="6" class="c-apl"/>
+<line x1="300" y1="44" x2="300" y2="82" class="s-apl"/><line x1="370" y1="44" x2="370" y2="82" class="s-apl"/><line x1="440" y1="44" x2="440" y2="82" class="s-apl"/><line x1="510" y1="44" x2="510" y2="82" class="s-apl"/><line x1="580" y1="44" x2="580" y2="82" class="s-apl"/>
+<text x="265" y="68" class="t t-s t-b" text-anchor="middle">12.50</text><text x="335" y="68" class="t t-s t-b" text-anchor="middle">3.75</text><text x="405" y="68" class="t t-s t-b" text-anchor="middle">8.20</text><text x="475" y="68" class="t t-s t-b" text-anchor="middle">1.10</text><text x="545" y="68" class="t t-s t-b" text-anchor="middle">25.00</text><text x="615" y="68" class="t t-s t-b" text-anchor="middle">4.60</text>
+</g>
+<path d="M330 84L130 140" class="ln" marker-end="url(#f09d4-a)"/>
+<path d="M410 84L340 140" class="ln" marker-end="url(#f09d4-a)"/>
+<path d="M470 84L540 140" class="ln" marker-end="url(#f09d4-a)"/>
+<path d="M550 84L750 140" class="ln" marker-end="url(#f09d4-a)"/>
+<rect x="30" y="144" width="200" height="72" rx="8" class="caja"/>
+<text x="130" y="168" class="t t-s t-mono" text-anchor="middle">sum(ventas)</text>
+<text x="130" y="194" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">55.15</text>
+<text x="130" y="209" class="t t-s t-m" text-anchor="middle">la suma</text>
+<rect x="240" y="144" width="200" height="72" rx="8" class="caja"/>
+<text x="340" y="168" class="t t-s t-mono" text-anchor="middle">len(ventas)</text>
+<text x="340" y="194" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">6</text>
+<text x="340" y="209" class="t t-s t-m" text-anchor="middle">cuántas son (el conteo)</text>
+<rect x="450" y="144" width="200" height="72" rx="8" class="caja"/>
+<text x="550" y="168" class="t t-s t-mono" text-anchor="middle">max(ventas)</text>
+<text x="550" y="194" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">25.00</text>
+<text x="550" y="209" class="t t-s t-m" text-anchor="middle">la mayor</text>
+<rect x="660" y="144" width="200" height="72" rx="8" class="caja"/>
+<text x="760" y="168" class="t t-s t-mono" text-anchor="middle">min(ventas)</text>
+<text x="760" y="194" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">1.10</text>
+<text x="760" y="209" class="t t-s t-m" text-anchor="middle">la menor</text>
+<path d="M130 218V250H230" class="ln ln-d" marker-end="url(#f09d4-a)"/>
+<path d="M340 218V240" class="ln ln-d" marker-end="url(#f09d4-a)"/>
+<rect x="232" y="242" width="420" height="58" rx="8" class="c-tra"/>
+<text x="442" y="265" class="t t-s t-mono k-tra t-b" text-anchor="middle">promedio = sum(ventas) / len(ventas)</text>
+<text x="442" y="287" class="t t-s" text-anchor="middle">55.15 / 6 = 9.191666…  →  redondeado: <tspan class="t-b t-mono">9.19</tspan></text>
+</svg></div><figcaption><b>Funciones de agregación: muchos valores entran, uno sale.</b> Arriba, la lista <code>ventas</code>. De ella bajan cuatro flechas: <code>sum(ventas)</code> da 55.15, <code>len(ventas)</code> da 6, <code>max(ventas)</code> da 25.00 y <code>min(ventas)</code> da 1.10. Abajo, el promedio se arma con dos de ellas: la suma entre el conteo da 9.191666…, que redondeado es 9.19.</figcaption></figure><div class="prose"><p>Las mismas cuatro operaciones aparecen en todas partes con otros nombres. En una hoja de cálculo son <code>SUMA</code>, <code>CONTAR</code>, <code>MAX</code> y <code>MIN</code>. En las bases de datos, el lenguaje SQL las llama <code>SUM</code>, <code>COUNT</code>, <code>MAX</code> y <code>MIN</code>, y las usa para que un sistema de facturación diga cuánto se vendió en el mes sin traer cada factura a la pantalla. El tablero de ventas de un comercio, el resumen de una cuenta bancaria y el reporte de fin de día de Amparo son agregaciones.</p><p>Hay un caso que conviene pensar desde ya: la lista vacía. Un día sin ventas, <code>ventas = []</code>, <code>sum(ventas)</code> da 0 y <code>len(ventas)</code> da 0, lo cual tiene sentido. Pero <code>max(ventas)</code> se detiene con <code>ValueError: max() iterable argument is empty</code>, porque no hay un mayor entre nada. Y el promedio intenta dividir 0 entre 0, que da <code>ZeroDivisionError: division by zero</code>. Un programa de verdad tiene que decidir qué hacer ese día. El capítulo 12 trata esos errores y el capítulo 13 escribe la prueba que lo vigila.</p></div></section>
+<section><h2>Tablas: arreglos de dos dimensiones</h2><div class="prose"><p>La lista de ventas tiene una sola dirección: una venta detrás de otra. Pero muchos datos tienen dos. Amparo quiere saber cuántas unidades vendió de cada producto cada día, y eso es una cuadrícula.</p></div><div class="analogia"><b>Imagínalo así</b><p>Las hojas de cuadros del cuaderno, o una hoja de cálculo: cada dato está en el cruce de una fila y una columna. En el juego de la batalla naval, «B4» dice la fila y la columna de una casilla. Para encontrar un dato en una tabla hacen falta dos coordenadas, y el orden en que se dicen importa.</p></div><div class="prose"><p>Una <b>tabla</b>, <b>arreglo de dos dimensiones</b> (<i>two-dimensional array</i>) o <b>matriz</b> (<i>matrix</i>), organiza los datos en <b>filas</b> (<i>rows</i>) y <b>columnas</b> (<i>columns</i>). En Python se arma con una lista de listas: una lista grande cuyos elementos son, cada uno, una fila. Estas son las unidades vendidas de cuatro productos en tres días:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">productos = ["Pan", "Leche", "Huevos", "Café"]</span>
+<span class="ln">dias = ["lunes", "martes", "miércoles"]</span>
+<span class="ln">tabla = [</span>
+<span class="ln">    [38, 8, 3, 2],   # lunes</span>
+<span class="ln">    [35, 10, 4, 1],  # martes</span>
+<span class="ln">    [42, 6, 5, 3],   # miércoles</span>
+<span class="ln">]</span>
+<span class="ln">print(tabla[1][2])</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">4</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>tabla[1]</code> es la fila 1, la del martes: <code>[35, 10, 4, 1]</code>, una lista común. Y <code>tabla[1][2]</code> es la posición 2 de esa fila: los huevos del martes, 4 unidades. Se dice siempre <b>primero la fila, después la columna</b>. El texto después de <code>#</code> es un <b>comentario</b> (<i>comment</i>): Python lo ignora, y aquí sirve para que la persona sepa qué día es cada fila.</p><p>Con la tabla se responden tres preguntas distintas, cada una con su recorrido:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">print("Martes:", sum(tabla[1]))</span>
+<span class="ln">suma = 0</span>
+<span class="ln">for f in range(len(tabla)):</span>
+<span class="ln">    suma = suma + tabla[f][2]</span>
+<span class="ln">print("Huevos:", suma)</span>
+<span class="ln">total = 0</span>
+<span class="ln">for fila in tabla:</span>
+<span class="ln">    for unidades in fila:</span>
+<span class="ln">        total = total + unidades</span>
+<span class="ln">print("Total:", total)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Martes: 50</span>
+<span class="ln">Huevos: 12</span>
+<span class="ln">Total: 157</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Sumar una fila es fácil, porque una fila es una lista: <code>sum(tabla[1])</code>. Sumar una columna cuesta un poco más: la columna no está guardada como lista, así que hay que recorrer las filas y tomar de cada una la misma posición, la 2. Y el total pide dos bucles, uno dentro del otro, como los bucles anidados del capítulo 5: el de afuera recorre las tres filas y el de adentro, los cuatro valores de cada fila. Son doce sumas.</p></div><figure class="fig fig-esquema" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 880 320" style="min-width:720px" role="img" aria-label="Una tabla de dos dimensiones: las unidades vendidas por día y por producto. Tres filas, una por día: lunes en la fila 0, martes en la 1 y miércoles en la 2. Cuatro columnas, una por producto: Pan en la columna 0, Leche en la 1, Huevos en la 2 y Café en la 3. Lunes: 38, 8, 3 y 2. Martes: 35, 10, 4 y 1. Miércoles: 42, 6, 5 y 3. La celda de martes y Huevos está resaltada: tabla de 1 de 2 vale 4; primero se dice la fila y después la columna. A la derecha, la suma de cada fila, lo vendido cada día: 51, 50 y 56. Abajo, la suma de cada columna, lo vendido de cada producto: 115, 24, 12 y 6. En la esquina, el total de la tabla: 157 unidades.">
+<text x="20" y="26" class="t t-xs t-m">UNA TABLA: FILAS (DÍAS) Y COLUMNAS (PRODUCTOS)</text>
+<g class="t-mono">
+<text x="210" y="56" class="t t-s" text-anchor="middle" style="fill:var(--accent)">0</text>
+<text x="310" y="56" class="t t-s" text-anchor="middle" style="fill:var(--accent)">1</text>
+<text x="410" y="56" class="t t-s" text-anchor="middle" style="fill:var(--accent)">2</text>
+<text x="510" y="56" class="t t-s" text-anchor="middle" style="fill:var(--accent)">3</text>
+<text x="34" y="117" class="t t-s" style="fill:var(--accent)">0</text>
+<text x="34" y="161" class="t t-s" style="fill:var(--accent)">1</text>
+<text x="34" y="205" class="t t-s" style="fill:var(--accent)">2</text>
+</g>
+<text x="210" y="78" class="t t-s t-b" text-anchor="middle">Pan</text>
+<text x="310" y="78" class="t t-s t-b" text-anchor="middle">Leche</text>
+<text x="410" y="78" class="t t-s t-b" text-anchor="middle">Huevos</text>
+<text x="510" y="78" class="t t-s t-b" text-anchor="middle">Café</text>
+<text x="630" y="78" class="t t-s t-b k-tra" text-anchor="middle">suma de la fila</text>
+<text x="52" y="117" class="t t-s t-b">lunes</text>
+<text x="52" y="161" class="t t-s t-b">martes</text>
+<text x="52" y="205" class="t t-s t-b">miércoles</text>
+<text x="52" y="265" class="t t-s t-b k-fis">suma de</text>
+<text x="52" y="280" class="t t-s t-b k-fis">la columna</text>
+<g>
+<rect x="160" y="90" width="100" height="44" class="caja"/><rect x="260" y="90" width="100" height="44" class="caja"/><rect x="360" y="90" width="100" height="44" class="caja"/><rect x="460" y="90" width="100" height="44" class="caja"/>
+<rect x="160" y="134" width="100" height="44" class="caja"/><rect x="260" y="134" width="100" height="44" class="caja"/><rect x="360" y="134" width="100" height="44" class="c-apl" style="stroke-width:2.5"/><rect x="460" y="134" width="100" height="44" class="caja"/>
+<rect x="160" y="178" width="100" height="44" class="caja"/><rect x="260" y="178" width="100" height="44" class="caja"/><rect x="360" y="178" width="100" height="44" class="caja"/><rect x="460" y="178" width="100" height="44" class="caja"/>
+<rect x="580" y="90" width="100" height="44" class="c-tra"/><rect x="580" y="134" width="100" height="44" class="c-tra"/><rect x="580" y="178" width="100" height="44" class="c-tra"/>
+<rect x="160" y="240" width="100" height="44" class="c-fis"/><rect x="260" y="240" width="100" height="44" class="c-fis"/><rect x="360" y="240" width="100" height="44" class="c-fis"/><rect x="460" y="240" width="100" height="44" class="c-fis"/>
+<rect x="580" y="240" width="100" height="44" class="d-sis" style="stroke-width:2"/>
+</g>
+<g class="t-mono">
+<text x="210" y="117" class="t" text-anchor="middle">38</text><text x="310" y="117" class="t" text-anchor="middle">8</text><text x="410" y="117" class="t" text-anchor="middle">3</text><text x="510" y="117" class="t" text-anchor="middle">2</text>
+<text x="210" y="161" class="t" text-anchor="middle">35</text><text x="310" y="161" class="t" text-anchor="middle">10</text><text x="410" y="161" class="t t-b" text-anchor="middle">4</text><text x="510" y="161" class="t" text-anchor="middle">1</text>
+<text x="210" y="205" class="t" text-anchor="middle">42</text><text x="310" y="205" class="t" text-anchor="middle">6</text><text x="410" y="205" class="t" text-anchor="middle">5</text><text x="510" y="205" class="t" text-anchor="middle">3</text>
+<text x="630" y="117" class="t t-b k-tra" text-anchor="middle">51</text><text x="630" y="161" class="t t-b k-tra" text-anchor="middle">50</text><text x="630" y="205" class="t t-b k-tra" text-anchor="middle">56</text>
+<text x="210" y="267" class="t t-b k-fis" text-anchor="middle">115</text><text x="310" y="267" class="t t-b k-fis" text-anchor="middle">24</text><text x="410" y="267" class="t t-b k-fis" text-anchor="middle">12</text><text x="510" y="267" class="t t-b k-fis" text-anchor="middle">6</text>
+<text x="630" y="267" class="t t-b k-sis" text-anchor="middle">157</text>
+</g>
+<text x="630" y="300" class="t t-s t-m" text-anchor="middle">el total</text>
+<rect x="700" y="120" width="164" height="96" rx="8" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="712" y="146" class="t t-s t-mono t-b k-apl">tabla[1][2] → 4</text>
+<text x="712" y="168" class="t t-s">primero la fila</text>
+<text x="712" y="185" class="t t-s">(1, martes), después</text>
+<text x="712" y="202" class="t t-s">la columna (2, Huevos)</text>
+</svg></div><figcaption><b>Una tabla de dos dimensiones.</b> Tres filas (lunes, martes y miércoles, en las posiciones 0 a 2) y cuatro columnas (Pan, Leche, Huevos y Café, en las posiciones 0 a 3). La celda de martes y Huevos está resaltada: <code>tabla[1][2]</code> vale 4. A la derecha, la suma de cada fila: 51, 50 y 56. Abajo, la suma de cada columna: 115, 24, 12 y 6. En la esquina, el total: 157 unidades, que da lo mismo por filas que por columnas.</figcaption></figure><div class="prose"><p>Las tablas están en todas partes. Una hoja de cálculo es una tabla. Una foto digital también: una cuadrícula de puntos de color, los <b>píxeles</b> (<i>pixels</i>), y cada programa de edición la recorre con dos bucles, como el del total. Y las tablas de una base de datos tienen filas y columnas, aunque, como verás en la sección siguiente, sus columnas tienen nombre.</p></div><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La tabla de ventas por día y por producto: suma una fila, una columna y el total</h3></div><p class="hint">La tabla del texto, con cada celda editable. Toca el nombre de un día para sumar su fila, el de un producto para sumar su columna, o «Sumar toda la tabla». Cambia cualquier número y mira cómo se recalculan la suma de su fila, la de su columna y el total. Debajo aparece el código de Python que hace cada suma. «Copiar la tabla al editor» escribe la tabla tal como la dejaste en el editor de abajo, para que la corras en Python y compares las cifras.</p><style>
+[id="09-lab-2"] .m09b-tabla{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+[id="09-lab-2"] .m09b-tabla th,[id="09-lab-2"] .m09b-tabla td{padding:3px 2px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+[id="09-lab-2"] .m09b-tabla th:first-child{width:6.6em;text-align:left}
+[id="09-lab-2"] .m09b-tabla button{width:100%;padding:5px 2px;font:600 .74rem var(--f-display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[id="09-lab-2"] .m09b-tabla input{width:100%;box-sizing:border-box;padding:6px 2px;text-align:center;font:500 .85rem var(--f-mono);border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink)}
+[id="09-lab-2"] .m09b-tabla .m09b-idx{display:block;font:600 .68rem var(--f-mono);color:var(--accent)}
+[id="09-lab-2"] .m09b-tabla td.m09b-s{font:700 .85rem var(--f-mono);color:var(--c-tra)}
+[id="09-lab-2"] .m09b-tabla tr.m09b-sumas td{font:700 .85rem var(--f-mono);color:var(--c-fis)}
+[id="09-lab-2"] .m09b-tabla td.m09b-tot{color:var(--d-sis)!important}
+[id="09-lab-2"] .m09b-tabla .m09b-on input{background:var(--accent-soft);border-color:var(--accent)}
+[id="09-lab-2"] .m09b-tabla .m09b-on.m09b-s,[id="09-lab-2"] .m09b-tabla tr.m09b-sumas td.m09b-on{background:var(--accent-soft);border-radius:5px}
+[id="09-lab-2"] .m09b-cod{margin:0;padding:8px 10px;border-radius:8px;background:var(--paper);font:500 .82rem/1.5 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+[id="09-lab-2"] .m09b-t{font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+</style>
+<div class="tbl"><table class="m09b-tabla" aria-label="Unidades vendidas por día y por producto"></table></div>
+<div class="btns">
+  <button type="button" class="primary m09b-total">Sumar toda la tabla</button>
+  <button type="button" class="m09b-llevar">Copiar la tabla al editor</button>
+  <button type="button" class="m09b-reset">Volver a los datos del ejemplo</button>
+</div>
+<pre class="m09b-cod" aria-label="El código de Python equivalente"></pre>
+<div class="readout texto" aria-live="polite"><span class="m09b-lectura"></span></div>
+<p class="m09b-t">Lo mismo en Python de verdad</p>
+<div class="m09b-ed"></div>
+<div class="readout texto" aria-live="polite"><span class="m09b-lectura2">Pulsa «Ejecutar»: con los datos del ejemplo, el martes suma 50, los huevos 12 y la tabla 157.</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>De unidades a dinero: cuánto dejó cada producto</h3></div><p>Vas a agregar al programa de la tabla una cuenta nueva, en el editor del laboratorio anterior: cuánto dinero dejó cada producto en los tres días.</p><ol class="steps"><li><span>Pulsa «Restaurar» en el editor del laboratorio para partir del programa original.</span></li><li><span>Debajo de la tabla, agrega la línea <code>precios = [0.25, 1.10, 2.40, 3.80]</code>, los precios de Pan, Leche, Huevos y Café.</span></li><li><span>Al final del programa, escribe este bucle, que recorre las cuatro columnas y, para cada una, suma la columna como en el texto y la multiplica por su precio. Respeta los espacios del principio de cada línea: cuatro y ocho.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">for c in range(4):</span>
+<span class="ln">    suma = 0</span>
+<span class="ln">    for f in range(len(tabla)):</span>
+<span class="ln">        suma = suma + tabla[f][c]</span>
+<span class="ln">    print(productos[c], round(suma * precios[c], 2))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>Ejecuta. Si sale un <code>IndexError</code>, revisa que el bucle de las filas use <code>range(len(tabla))</code> y que la lista de precios tenga cuatro números.</span></li></ol><p><b>Qué observar:</b> cuatro líneas, una por producto: <code>Pan 28.75</code>, <code>Leche 26.4</code>, <code>Huevos 28.8</code> y <code>Café 22.8</code>, que suman 106,75 USD. El pan es el que más unidades vende, 115, pero el que más dinero deja es el huevo, por poco. La tabla de unidades y la lista de precios se combinan porque comparten las posiciones: la columna 2 de la tabla y la posición 2 de los precios hablan del mismo producto. Si alguien cambia el orden de una sin cambiar el de la otra, las cuentas salen mal sin ningún error. La sección siguiente resuelve ese riesgo.</p></div></section>
+<section><h2>Registros: varios datos de una misma cosa, cada uno con su nombre</h2><div class="prose"><p>Un producto de la tienda no es un número: es un código, un nombre, un precio y unas existencias. Esos cuatro datos van juntos y describen una sola cosa.</p></div><div class="analogia"><b>Imagínalo así</b><p>En la última página del cuaderno, Amparo tiene una ficha por producto: «Café (250 g). Código P05. Precio 3,80. Quedan 12». Nadie lee esa ficha por posición, como «el tercer dato»: se busca el renglón que dice «Precio». Cada dato tiene su etiqueta.</p></div><div class="prose"><p>Un <b>registro</b> (<i>record</i>) junta varios datos de una misma cosa, y cada dato, llamado <b>campo</b> (<i>field</i>), tiene su nombre. Cada lenguaje los escribe a su manera: en C y en Go se llaman estructuras (<code>struct</code>), en JavaScript, objetos, y en una base de datos, cada fila de una tabla es un registro. En Python, la forma más simple de escribir un registro es un <b>diccionario</b> (<i>dictionary</i>): entre llaves, cada campo con su nombre entre comillas, dos puntos y su valor. Así es el inventario de la tienda, como una lista de registros:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">inventario = [</span>
+<span class="ln">    {"codigo": "P01", "nombre": "Pan", "precio": 0.25, "existencias": 120},</span>
+<span class="ln">    {"codigo": "P02", "nombre": "Leche", "precio": 1.10, "existencias": 30},</span>
+<span class="ln">    # … P03 a P08, igual …</span>
+<span class="ln">]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El archivo <code>06_registros_productos.py</code> del proyecto tiene los ocho productos completos. Para leer un campo se escribe su nombre entre corchetes, en lugar de una posición:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">cafe = inventario[4]</span>
+<span class="ln">print(cafe["nombre"], "cuesta", cafe["precio"], "USD y quedan", cafe["existencias"])</span>
+<span class="ln">vendidos = 9</span>
+<span class="ln">cafe["existencias"] = cafe["existencias"] - vendidos</span>
+<span class="ln">print("Vendidos:", vendidos, "| quedan:", cafe["existencias"])</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Café (250 g) cuesta 3.8 USD y quedan 12</span>
+<span class="ln">Vendidos: 9 | quedan: 3</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>inventario[4]</code> es una posición de la lista: el quinto producto, el café. <code>cafe["precio"]</code> es un campo del registro, que se lee por su nombre. Las dos cosas se combinan: la lista ordena los productos y cada registro dice qué es cada dato. El programa del proyecto sigue con un recorrido que suma el valor del inventario y avisa cuando un producto baja de las existencias mínimas, 5 unidades:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">valor = 0</span>
+<span class="ln">for producto in inventario:</span>
+<span class="ln">    valor = valor + producto["precio"] * producto["existencias"]</span>
+<span class="ln">    if producto["existencias"] &lt; 5:</span>
+<span class="ln">        print("Reponer:", producto["codigo"], producto["nombre"], "- quedan", producto["existencias"])</span>
+<span class="ln">print("Valor del inventario:", round(valor, 2), "USD")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Reponer: P05 Café (250 g) - quedan 3</span>
+<span class="ln">Valor del inventario: 243.9 USD</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Con 3 paquetes, el café cayó por debajo del mínimo y aparece el aviso. El valor del inventario, 243,90 USD, es la suma de precio por existencias de los ocho productos, con el café ya descontado.</p></div><figure class="fig fig-esquema" id="09-diagrama-6"><div class="lienzo"><svg viewBox="0 0 880 330" style="min-width:720px" role="img" aria-label="Un registro y una lista de registros. A la izquierda, la ficha de un producto, el café: cuatro campos, cada uno con su nombre y su valor: codigo P05, nombre Café (250 g), precio 3.80 y existencias 12. Un campo se lee por su nombre, no por su posición: cafe de precio da 3.80. A la derecha, el inventario completo como una lista de ocho registros, uno por fila, con las posiciones 0 a 7: P01 Pan 0.25 y 120; P02 Leche 1.10 y 30; P03 Huevos (docena) 2.40 y 15; P04 Arroz (kilo) 1.35 y 40; P05 Café (250 g) 3.80 y 12, resaltado y unido a la ficha; P06 Azúcar (kilo) 1.20 y 25; P07 Jabón 0.90 y 20; P08 Gaseosa (2 litros) 1.75 y 18. Una lista de registros es una tabla cuyas columnas tienen nombre.">
+<defs><marker id="f09d6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-m">UN REGISTRO: LA FICHA DE UN PRODUCTO</text>
+<rect x="20" y="44" width="310" height="196" rx="10" class="c-tra" style="stroke-width:2"/>
+<text x="36" y="70" class="t t-b t-mono k-tra">cafe</text>
+<g class="t-mono">
+<rect x="36" y="82" width="278" height="32" rx="5" class="caja"/><text x="48" y="103" class="t t-s t-m">codigo</text><text x="302" y="103" class="t t-s t-b" text-anchor="end">"P05"</text>
+<rect x="36" y="118" width="278" height="32" rx="5" class="caja"/><text x="48" y="139" class="t t-s t-m">nombre</text><text x="302" y="139" class="t t-s t-b" text-anchor="end">"Café (250 g)"</text>
+<rect x="36" y="154" width="278" height="32" rx="5" class="c-apl" style="stroke-width:2"/><text x="48" y="175" class="t t-s k-apl t-b">precio</text><text x="302" y="175" class="t t-s t-b" text-anchor="end">3.80</text>
+<rect x="36" y="190" width="278" height="32" rx="5" class="caja"/><text x="48" y="211" class="t t-s t-m">existencias</text><text x="302" y="211" class="t t-s t-b" text-anchor="end">12</text>
+</g>
+<text x="20" y="266" class="t t-s t-mono t-b k-apl">cafe["precio"] → 3.80</text>
+<text x="20" y="286" class="t t-s">Cada campo se lee por su nombre,</text>
+<text x="20" y="303" class="t t-s">no por su posición.</text>
+<text x="380" y="26" class="t t-xs t-m">UNA LISTA DE REGISTROS: EL INVENTARIO</text>
+<text x="380" y="58" class="t t-xs t-m">POS.</text>
+<text x="424" y="58" class="t t-xs t-m">CODIGO</text>
+<text x="490" y="58" class="t t-xs t-m">NOMBRE</text>
+<text x="764" y="58" class="t t-xs t-m" text-anchor="end">PRECIO</text>
+<text x="866" y="58" class="t t-xs t-m" text-anchor="end">EXISTENCIAS</text>
+<line x1="380" y1="66" x2="866" y2="66" class="ln"/>
+<rect x="378" y="167" width="490" height="24" rx="4" class="c-tra"/>
+<g class="t-mono">
+<text x="388" y="86" class="t t-s" style="fill:var(--accent)">0</text><text x="424" y="86" class="t t-s">P01</text><text x="490" y="86" class="t t-s">Pan</text><text x="764" y="86" class="t t-s" text-anchor="end">0.25</text><text x="866" y="86" class="t t-s" text-anchor="end">120</text>
+<text x="388" y="110" class="t t-s" style="fill:var(--accent)">1</text><text x="424" y="110" class="t t-s">P02</text><text x="490" y="110" class="t t-s">Leche</text><text x="764" y="110" class="t t-s" text-anchor="end">1.10</text><text x="866" y="110" class="t t-s" text-anchor="end">30</text>
+<text x="388" y="134" class="t t-s" style="fill:var(--accent)">2</text><text x="424" y="134" class="t t-s">P03</text><text x="490" y="134" class="t t-s">Huevos (docena)</text><text x="764" y="134" class="t t-s" text-anchor="end">2.40</text><text x="866" y="134" class="t t-s" text-anchor="end">15</text>
+<text x="388" y="158" class="t t-s" style="fill:var(--accent)">3</text><text x="424" y="158" class="t t-s">P04</text><text x="490" y="158" class="t t-s">Arroz (kilo)</text><text x="764" y="158" class="t t-s" text-anchor="end">1.35</text><text x="866" y="158" class="t t-s" text-anchor="end">40</text>
+<text x="388" y="183" class="t t-s t-b" style="fill:var(--accent)">4</text><text x="424" y="183" class="t t-s t-b">P05</text><text x="490" y="183" class="t t-s t-b">Café (250 g)</text><text x="764" y="183" class="t t-s t-b" text-anchor="end">3.80</text><text x="866" y="183" class="t t-s t-b" text-anchor="end">12</text>
+<text x="388" y="208" class="t t-s" style="fill:var(--accent)">5</text><text x="424" y="208" class="t t-s">P06</text><text x="490" y="208" class="t t-s">Azúcar (kilo)</text><text x="764" y="208" class="t t-s" text-anchor="end">1.20</text><text x="866" y="208" class="t t-s" text-anchor="end">25</text>
+<text x="388" y="232" class="t t-s" style="fill:var(--accent)">6</text><text x="424" y="232" class="t t-s">P07</text><text x="490" y="232" class="t t-s">Jabón</text><text x="764" y="232" class="t t-s" text-anchor="end">0.90</text><text x="866" y="232" class="t t-s" text-anchor="end">20</text>
+<text x="388" y="256" class="t t-s" style="fill:var(--accent)">7</text><text x="424" y="256" class="t t-s">P08</text><text x="490" y="256" class="t t-s">Gaseosa (2 litros)</text><text x="764" y="256" class="t t-s" text-anchor="end">1.75</text><text x="866" y="256" class="t t-s" text-anchor="end">18</text>
+</g>
+<path d="M332 142C350 142 352 179 374 179" class="ln" marker-end="url(#f09d6-a)"/>
+<line x1="380" y1="268" x2="866" y2="268" class="ln"/>
+<text x="380" y="292" class="t t-s"><tspan class="t-mono t-b">inventario[4]</tspan> es la ficha del café: una fila de la tabla.</text>
+<text x="380" y="312" class="t t-s t-m">Cada fila, un registro; cada columna, un campo con nombre.</text>
+</svg></div><figcaption><b>Un registro y una lista de registros.</b> A la izquierda, la ficha del café con sus cuatro campos: <code>codigo</code> P05, <code>nombre</code> Café (250 g), <code>precio</code> 3.80 y <code>existencias</code> 12; <code>cafe["precio"]</code> da 3.80. A la derecha, el inventario completo como una tabla de ocho filas, con las posiciones 0 a 7. La fila 4, la del café, está resaltada y unida a la ficha. Cada fila es un registro; cada columna, un campo con nombre.</figcaption></figure><div class="prose"><p>¿Por qué no usar cuatro listas, una de códigos, otra de nombres, otra de precios y otra de existencias? Se puede, y se llaman <b>listas paralelas</b> (<i>parallel arrays</i>). Funcionan mientras las cuatro estén alineadas, pero si alguien ordena la de precios sin ordenar las otras, el café queda con el precio del pan, y nada avisa. Es el mismo riesgo de la práctica anterior. Un registro mantiene juntos los datos de cada producto: se mueven juntos y no se pueden desalinear.</p><h3>En otros lenguajes</h3><p>El registro del café en JavaScript, como objeto, y en Go, como estructura:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">const cafe = { codigo: "P05", nombre: "Café (250 g)", precio: 3.80, existencias: 12 };</span>
+<span class="ln">console.log(cafe.precio);  // 3.8</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">type Producto struct {</span>
+<span class="ln">	Codigo      string</span>
+<span class="ln">	Nombre      string</span>
+<span class="ln">	Precio      float64</span>
+<span class="ln">	Existencias int</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">cafe := Producto{"P05", "Café (250 g)", 3.80, 12}</span>
+<span class="ln">fmt.Println(cafe.Precio) // 3.8</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>En JavaScript y en Go el campo se lee con un punto, <code>cafe.precio</code>, en lugar de corchetes. Go además pide declarar antes qué campos tiene un producto y de qué tipo es cada uno; si escribes un campo que no existe, el programa ni siquiera arranca. La idea es la misma en los tres: datos con nombre que viajan juntos.</p><p>Los registros también son la forma en que los sistemas se pasan datos entre sí. Cuando una aplicación del teléfono le pide a un servidor la lista de productos de una tienda en línea, la respuesta casi siempre llega en <b>JSON</b> (<i>JavaScript Object Notation</i>), un formato de texto que se escribe casi igual que la lista de diccionarios de arriba: corchetes para las listas, llaves para los registros y cada campo con su nombre.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La tabla y el inventario en tu computadora</h3></div><p>Vas a correr los dos programas de este capítulo que más datos manejan. Necesitas Python 3.11 o más nuevo y la carpeta <code>caja-tienda</code> del proyecto (<a href="caja-tienda.zip">caja-tienda.zip</a>), abierta en una terminal como en el capítulo 3.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py cap09_colecciones/05_tabla_por_dia.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py cap09_colecciones/06_registros_productos.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cap09_colecciones/05_tabla_por_dia.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 cap09_colecciones/06_registros_productos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre el primer programa y busca las tres líneas de los días y las cuatro de los productos.</span></li><li><span>Corre el segundo y busca el aviso de reponer.</span></li><li><span>Abre <code>06_registros_productos.py</code> en un editor de texto, cambia la línea <code>vendidos = 9</code> por <code>vendidos = 5</code>, guarda y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> el primer programa muestra los totales por día (51, 50 y 56), por producto (115, 24, 12 y 6) y el total, 157, las cifras del laboratorio. El segundo muestra <code>Reponer: P05 Café (250 g) - quedan 3</code> y <code>Valor del inventario: 243.9 USD</code>. Al vender 5 en lugar de 9 quedan 7 paquetes, más que el mínimo de 5: el aviso desaparece y el valor sube a 259.1. El programa no tiene una línea que diga «avisa del café»: el aviso sale del recorrido, que pregunta lo mismo a cada registro.</p></div></section>
+<section><h2>Las listas, tuplas y diccionarios de Python a fondo están en Programación en Python</h2><div class="prose"><p>Este capítulo usó lo mínimo de cada colección: crear, leer por posición o por nombre, cambiar, agregar al final y recorrer. Python tiene mucho más, y es propio de Python: tomar un tramo de una lista con <code>ventas[1:4]</code>, insertar y quitar elementos en el medio, las <b>tuplas</b> (<i>tuples</i>), que son listas que no se pueden cambiar, los diccionarios usados como tablas de búsqueda rápida, los conjuntos y las formas cortas de armar una lista a partir de otra. Todo eso está en <a href="https://aaramirez.github.io/programacion-python/temario.html" target="_blank" rel="noopener">Programación en Python</a>. Las colecciones más elaboradas, como las pilas, las colas, los árboles y los grafos, y cómo se guardan en la memoria, están en <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos y estructuras de datos</a>.</p><p>Lo que importa llevarse de aquí no depende del lenguaje: una secuencia tiene posiciones que empiezan en cero, una tabla se lee con fila y columna, un registro se lee por el nombre de sus campos, y las tres se recorren con un bucle. El capítulo siguiente usa esas piezas para los primeros algoritmos clásicos: buscar, contar y ordenar.</p></div><div class="ml"><b>En la práctica</b><p><b>La hoja de cálculo que se vuelve programa.</b> Casi todo negocio empieza con sus datos en una hoja de cálculo: una fila por venta, por cliente o por producto, y una columna por dato. Cuando alguien escribe un programa para procesarla, lo primero que hace es exportarla como <b>CSV</b> (<i>comma-separated values</i>, valores separados por comas), un archivo de texto con una línea por fila. El programa la lee como una lista de registros, con un campo por columna, y la recorre: suma una columna, filtra las filas que cumplen algo, avisa de lo que falta. Por eso conviene que la hoja tenga una sola fila de encabezados, un dato por celda y nada de celdas combinadas: así se traduce directo a la lista de registros de este capítulo.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Una colección y una operación que se aplica a cada elemento.</b> Cuando los datos son muchos, no se guardan en muchas variables: se guardan en una colección con un solo nombre. Una secuencia, que Python llama lista, pone los elementos en posiciones que empiezan en 0, así que la última es el largo menos uno, y pedir una más da <code>IndexError</code>. Una tabla es una lista de listas: se lee con <code>tabla[fila][columna]</code>, una fila se suma de una vez y una columna pide recorrer las filas. Un registro junta los datos de una misma cosa con un nombre para cada campo, y una lista de registros es una tabla cuyas columnas tienen nombre. Las cuatro agregaciones básicas, suma, conteo, máximo y mínimo, convierten una colección en un número, y cada una es un recorrido con un acumulador que empieza en el valor correcto. Cualquiera que sea el tamaño de la colección, el código es el mismo: un bucle que visita cada elemento y le aplica la misma operación.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>Una lista tiene 8 elementos. ¿Cuál es su primera posición y cuál la última?</summary><p>La primera es 0 y la última es 7: el largo menos uno. Pedir la posición 8 da <code>IndexError</code>.</p></details><details><summary>¿Qué diferencia hay entre <code>ventas[3] = 1.60</code> y <code>ventas.append(1.60)</code>?</summary><p>La primera cambia el elemento que ya está en la posición 3, y el largo no cambia. La segunda agrega un elemento nuevo al final, y el largo aumenta en uno.</p></details><details><summary>¿Por qué el acumulador del menor empieza en <code>ventas[0]</code> y no en 0?</summary><p>Porque si empieza en 0 y todas las ventas son positivas, ninguna es menor que 0 y el resultado sería 0, una venta que no existe. Empezar en el primer elemento garantiza que el resultado sea uno de la lista.</p></details><details><summary>En la tabla de unidades, ¿qué es <code>tabla[2][0]</code> y cuánto vale?</summary><p>La fila 2 es el miércoles y la columna 0 es el pan: 42 unidades.</p></details><details><summary>¿Por qué sumar una fila es más fácil que sumar una columna?</summary><p>Porque cada fila es una lista guardada como tal y <code>sum</code> la suma de una vez. Una columna no existe como lista: hay que recorrer las filas y tomar de cada una la misma posición.</p></details><details><summary>¿Qué ventaja tiene una lista de registros sobre cuatro listas paralelas?</summary><p>Los datos de cada producto viajan juntos. Con listas paralelas, si se ordena o se borra en una y no en las otras, los datos se desalinean sin que nada avise.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué argumentos dio Edsger Dijkstra para numerar desde 0, y qué lenguajes cuentan las posiciones desde 1?<small>Pista: busca su nota «EWD831» y los arreglos de Fortran, Lua y R.</small></li><li>¿Cómo hace una lista de Python para crecer si la memoria de la computadora se reserva en bloques de un tamaño fijo?<small>Pista: busca «arreglo dinámico» (<i>dynamic array</i>) y «capacidad».</small></li><li>Una foto de 12 megapíxeles, ¿cuántas filas y columnas tiene, y cuántos números guarda cada píxel?<small>Pista: busca «resolución de una imagen» y «canales RGB».</small></li><li>¿Qué es una matriz dispersa y por qué se guarda de otra manera que una tabla común?<small>Pista: busca «matriz dispersa» (<i>sparse matrix</i>).</small></li><li>¿Qué reglas tiene el formato JSON que un diccionario de Python no tiene?<small>Pista: compara la especificación en json.org con la documentación del módulo <code>json</code> de Python.</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/es/3/tutorial/datastructures.html" target="_blank" rel="noopener">Estructuras de datos <small>el capítulo del tutorial oficial de Python sobre listas, tuplas y diccionarios, en español</small></a><a class="vid" href="https://docs.python.org/es/3/library/functions.html" target="_blank" rel="noopener">Funciones incorporadas <small>la referencia de <code>len</code>, <code>sum</code>, <code>max</code>, <code>min</code> y <code>round</code> en la documentación oficial de Python, en español</small></a><a class="vid" href="https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">Array <small>el arreglo de JavaScript en la documentación de MDN, en español</small></a><a class="vid" href="https://go.dev/tour/moretypes/7" target="_blank" rel="noopener">Slices en el tour de Go <small>cómo funcionan los arreglos y los <i>slices</i> de Go, con ejemplos que se ejecutan en la página, en inglés</small></a><a class="vid" href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor <small>el visualizador gratuito y sin registro que dibuja cada lista y cada diccionario como cajas con flechas, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="09-lab-1"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const INICIO=[12.50,3.75,8.20,1.10,25.00,4.60],MAX=9;
+  let ventas=INICIO.slice(),sel=-1,mal=-1,cambio=-1,timer=null;
+  const py=x=>Number.isInteger(x)?x.toFixed(1):String(x);
+  const dos=x=>x.toFixed(2);
+  const lista=()=>'['+ventas.map(py).join(', ')+']';
+  const rango=$('.m09a-rango'),out=$('.m09a-out'),cod=$('.m09a-cod'),lec=$('.m09a-lectura');
+  function pintar(){
+    const n=ventas.length,cols=n+2;
+    rango.max=String(n+1);if(+rango.value>n+1)rango.value=String(n+1);out.textContent=rango.value;
+    const fila=$('.m09a-fila');fila.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';
+    let h='';
+    for(let k=0;k<cols;k++){
+      const fuera=k>=n,cl='m09a-caja'+(fuera?' m09a-fuera':'')+(k===sel?' m09a-sel':'')+(k===mal?' m09a-mal':'')+(k===cambio?' m09a-cambio':'');
+      h+='<div class="'+cl+'"><span class="m09a-pos">'+k+'</span><span class="m09a-val">'+(fuera?(k===mal?'✗':'·'):dos(ventas[k]))+'</span></div>';
+    }
+    fila.innerHTML=h;
+  }
+  function parar(){if(timer){clearTimeout(timer);timer=null;}}
+  function valor(){const v=parseFloat($('.m09a-num').value);return isFinite(v)?Math.round(v*100)/100:null;}
+  rango.addEventListener('input',()=>{parar();out.textContent=rango.value;sel=+rango.value<ventas.length?+rango.value:-1;mal=-1;cambio=-1;pintar();});
+  $('.m09a-leer').addEventListener('click',()=>{
+    parar();const i=+rango.value,n=ventas.length;cambio=-1;
+    if(i<n){sel=i;mal=-1;cod.textContent='print(ventas['+i+'])\n'+py(ventas[i]);
+      lec.innerHTML='<span class="ok">La posición '+i+' existe.</span> Es el elemento número '+(i+1)+': las posiciones empiezan en 0, así que la posición siempre es uno menos que el lugar en la fila.';}
+    else{sel=-1;mal=i;cod.textContent='print(ventas['+i+'])\nIndexError: list index out of range';
+      lec.innerHTML='<span class="warn">IndexError: la posición '+i+' no existe.</span> La lista tiene '+n+' elementos, en las posiciones 0 a '+(n-1)+'. La última siempre es len(ventas) − 1 = '+(n-1)+'.';}
+    pintar();});
+  $('.m09a-cambiar').addEventListener('click',()=>{
+    parar();const i=+rango.value,n=ventas.length,v=valor();
+    if(v===null){lec.innerHTML='<span class="warn">Escribe un número en «Valor».</span>';return;}
+    if(i<n){const viejo=ventas[i];ventas[i]=v;sel=-1;mal=-1;cambio=i;cod.textContent='ventas['+i+'] = '+py(v)+'\nprint(ventas)\n'+lista();
+      lec.innerHTML='<span class="ok">Cambiado.</span> La posición '+i+' tenía '+dos(viejo)+' y ahora tiene '+dos(v)+'. Las demás cajas no se movieron: cambiar un elemento no cambia el largo, que sigue en '+n+'.';}
+    else{sel=-1;cambio=-1;mal=i;cod.textContent='ventas['+i+'] = '+py(v)+'\nIndexError: list assignment index out of range';
+      lec.innerHTML='<span class="warn">IndexError: no se puede escribir en la posición '+i+'.</span> Asignar solo cambia una caja que ya existe. Para que la lista crezca, se agrega al final con «Agregar al final» (en Python, ventas.append).';}
+    pintar();});
+  $('.m09a-agregar').addEventListener('click',()=>{
+    parar();const v=valor();
+    if(v===null){lec.innerHTML='<span class="warn">Escribe un número en «Valor».</span>';return;}
+    if(ventas.length>=MAX){lec.innerHTML='<span class="warn">En este laboratorio caben '+MAX+' ventas.</span> Pulsa «Volver al inicio» para empezar de nuevo.';return;}
+    ventas.push(v);sel=-1;mal=-1;cambio=ventas.length-1;cod.textContent='ventas.append('+py(v)+')\nprint(len(ventas))\n'+ventas.length;
+    lec.innerHTML='<span class="ok">Agregada en la posición '+(ventas.length-1)+'.</span> Ahora hay '+ventas.length+' ventas y la última posición es '+(ventas.length-1)+'. El bucle del total la incluye sin cambiar una línea.';
+    pintar();});
+  $('.m09a-recorrer').addEventListener('click',()=>{
+    parar();mal=-1;cambio=-1;let k=0,total=0;const n=ventas.length;
+    const reducir=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function paso(){
+      if(k<n){total=Math.round((total+ventas[k])*100)/100;sel=k;pintar();
+        cod.textContent='total = 0\nfor venta in ventas:\n    total = total + venta\n# vuelta '+(k+1)+' de '+n+': venta = '+py(ventas[k])+', total = '+dos(total);
+        lec.innerHTML='Vuelta '+(k+1)+': el bucle está en la posición '+k+'.';k++;timer=setTimeout(paso,reducir?0:450);}
+      else{sel=-1;pintar();timer=null;cod.textContent='total = 0\nfor venta in ventas:\n    total = total + venta\nprint(round(total, 2))\n'+py(total);
+        lec.innerHTML='<span class="ok">Recorrido completo:</span> '+n+' vueltas, de la posición 0 a la '+(n-1)+'. El bucle se detuvo solo al acabarse la lista; nunca pidió la posición '+n+'.';}
+    }
+    paso();});
+  $('.m09a-reset').addEventListener('click',()=>{parar();ventas=INICIO.slice();sel=-1;mal=-1;cambio=-1;rango.value='0';inicio();pintar();});
+  function inicio(){cod.textContent='ventas = '+lista()+'\nprint(len(ventas))\n'+ventas.length;
+    lec.innerHTML='Seis ventas en las posiciones 0 a 5. Mueve la posición y pulsa «Leer»; lleva la posición a 6 o 7 para salirte de la lista.';}
+  inicio();pintar();
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const lec2=$('.m09a-lectura2');
+  FP.editor($('.m09a-ed'),{
+    codigo:'ventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]\nprint(len(ventas))\nprint(ventas[0])\nprint(ventas[5])\nventas[3] = 1.60\nprint(ventas)\nprint(ventas[6])\n',
+    alCorrer(r){
+      const n=FP.lineas(r.salida).length;
+      lec2.innerHTML=r.error
+        ?'<span class="warn">'+FP.esc(r.error.tipo)+(r.error.linea?' en la línea '+r.error.linea:'')+'.</span> Antes del error, el programa mostró '+n+' líneas. Si el error es IndexError, la posición que pediste no existe: cámbiala por una entre 0 y len(ventas) − 1.'
+        :'<span class="ok">El programa corrió sin errores</span> y mostró '+n+' líneas.';
+    },
+    alRestaurar(){lec2.textContent='Pulsa «Ejecutar»: el programa muestra cuatro líneas y termina con un error en la línea 7, a propósito.';}
+  });
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="09-lab-2"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const DIAS=['lunes','martes','miércoles'],PROD=['Pan','Leche','Huevos','Café'];
+  const INICIO=[[38,8,3,2],[35,10,4,1],[42,6,5,3]];
+  let tabla=INICIO.map(f=>f.slice()),modo={tipo:'total'};
+  const tab=$('.m09b-tabla'),cod=$('.m09b-cod'),lec=$('.m09b-lectura');
+  const sumaFila=f=>tabla[f].reduce((a,b)=>a+b,0);
+  const sumaCol=c=>tabla.reduce((a,f)=>a+f[c],0);
+  const total=()=>tabla.reduce((a,f)=>a+f.reduce((x,y)=>x+y,0),0);
+  function armar(){
+    let h='<thead><tr><th></th>'+PROD.map((p,c)=>'<th><span class="m09b-idx">'+c+'</span><button type="button" data-c="'+c+'" aria-label="Sumar la columna '+p+'">'+p+'</button></th>').join('')+'<th><span class="m09b-idx">&nbsp;</span><small>suma</small></th></tr></thead><tbody>';
+    tabla.forEach((fila,f)=>{
+      h+='<tr><th><button type="button" data-f="'+f+'" aria-label="Sumar la fila '+DIAS[f]+'"><span class="m09b-idx" style="display:inline">'+f+'</span> '+DIAS[f]+'</button></th>'+
+        fila.map((v,c)=>'<td data-cf="'+f+'" data-cc="'+c+'"><input type="number" min="0" max="999" step="1" value="'+v+'" aria-label="'+DIAS[f]+', '+PROD[c]+'"></td>').join('')+
+        '<td class="m09b-s" data-sf="'+f+'"></td></tr>';
+    });
+    h+='<tr class="m09b-sumas"><th><small>suma</small></th>'+PROD.map((p,c)=>'<td data-sc="'+c+'"></td>').join('')+'<td class="m09b-tot"></td></tr></tbody>';
+    tab.innerHTML=h;
+    tab.querySelectorAll('button[data-c]').forEach(b=>b.addEventListener('click',()=>{modo={tipo:'col',c:+b.dataset.c};mostrar();}));
+    tab.querySelectorAll('button[data-f]').forEach(b=>b.addEventListener('click',()=>{modo={tipo:'fila',f:+b.dataset.f};mostrar();}));
+    tab.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{
+      const td=inp.parentElement,f=+td.dataset.cf,c=+td.dataset.cc;let v=parseInt(inp.value,10);
+      if(!isFinite(v)||v<0)v=0;if(v>999)v=999;tabla[f][c]=v;modo={tipo:'celda',f,c};mostrar();}));
+  }
+  function mostrar(){
+    tabla.forEach((fila,f)=>{tab.querySelector('[data-sf="'+f+'"]').textContent=sumaFila(f);});
+    PROD.forEach((p,c)=>{tab.querySelector('[data-sc="'+c+'"]').textContent=sumaCol(c);});
+    tab.querySelector('.m09b-tot').textContent=total();
+    tab.querySelectorAll('.m09b-on').forEach(e=>e.classList.remove('m09b-on'));
+    const on=s=>tab.querySelectorAll(s).forEach(e=>e.classList.add('m09b-on'));
+    if(modo.tipo==='fila'){
+      const f=modo.f;on('[data-cf="'+f+'"]');on('[data-sf="'+f+'"]');
+      cod.textContent='sum(tabla['+f+'])     # la fila '+f+': '+DIAS[f]+'\n'+sumaFila(f);
+      lec.innerHTML='<span class="ok">Fila '+f+' ('+DIAS[f]+'):</span> '+tabla[f].join(' + ')+' = '+sumaFila(f)+' unidades. Una fila es una lista común, así que sum la suma de una vez.';
+    }else if(modo.tipo==='col'){
+      const c=modo.c;on('[data-cc="'+c+'"]');on('[data-sc="'+c+'"]');
+      cod.textContent='suma = 0\nfor f in range(len(tabla)):\n    suma = suma + tabla[f]['+c+']   # columna '+c+': '+PROD[c]+'\n'+sumaCol(c);
+      lec.innerHTML='<span class="ok">Columna '+c+' ('+PROD[c]+'):</span> '+tabla.map(f=>f[c]).join(' + ')+' = '+sumaCol(c)+' unidades. Una columna no es una lista guardada: hay que recorrer las filas y tomar de cada una la posición '+c+'.';
+    }else if(modo.tipo==='celda'){
+      const f=modo.f,c=modo.c;on('[data-sf="'+f+'"]');on('[data-sc="'+c+'"]');
+      cod.textContent='tabla['+f+']['+c+'] = '+tabla[f][c]+'   # '+DIAS[f]+', '+PROD[c];
+      lec.innerHTML='Cambiaste <b>tabla['+f+']['+c+']</b>: primero la fila ('+DIAS[f]+'), después la columna ('+PROD[c]+'). Se recalcularon la suma de su fila ('+sumaFila(f)+'), la de su columna ('+sumaCol(c)+') y el total ('+total()+').';
+    }else{
+      on('.m09b-tot');
+      cod.textContent='total = 0\nfor fila in tabla:\n    for unidades in fila:\n        total = total + unidades\n'+total();
+      lec.innerHTML='<span class="ok">Total de la tabla: '+total()+' unidades.</span> Dos bucles, uno dentro del otro: el de afuera recorre las '+tabla.length+' filas y el de adentro, las '+PROD.length+' columnas de cada fila. Son '+(tabla.length*PROD.length)+' sumas. Fíjate: la suma de las filas y la de las columnas dan lo mismo.';
+    }
+  }
+  function textoPy(){
+    return 'productos = ["Pan", "Leche", "Huevos", "Café"]\ntabla = [\n'+tabla.map((f,i)=>'    ['+f.join(', ')+'],   # '+DIAS[i]).join('\n')+'\n]\nprint("Martes:", sum(tabla[1]))\nsuma = 0\nfor f in range(len(tabla)):\n    suma = suma + tabla[f][2]\nprint("Huevos:", suma)\ntotal = 0\nfor fila in tabla:\n    for unidades in fila:\n        total = total + unidades\nprint("Total:", total)\n';
+  }
+  $('.m09b-total').addEventListener('click',()=>{modo={tipo:'total'};mostrar();});
+  $('.m09b-reset').addEventListener('click',()=>{tabla=INICIO.map(f=>f.slice());modo={tipo:'total'};armar();mostrar();});
+  armar();mostrar();
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const lec2=$('.m09b-lectura2');
+  const ORIGINAL=textoPy();
+  const ed=FP.editor($('.m09b-ed'),{
+    codigo:ORIGINAL,
+    alCorrer(r){
+      lec2.innerHTML=r.error
+        ?'<span class="warn">'+FP.esc(r.error.tipo)+(r.error.linea?' en la línea '+r.error.linea:'')+'.</span> Revisa los corchetes: cada fila va entre [ ] y separada de la siguiente por una coma. Un IndexError es una fila o una columna que no existe.'
+        :'<span class="ok">El programa corrió.</span> Ejecutó '+r.pasos+' líneas: las sumas de la tabla piden muchos más pasos que líneas tiene el código, porque los bucles repiten.';
+    },
+    alRestaurar(){lec2.textContent='Pulsa «Ejecutar»: con los datos del ejemplo, el martes suma 50, los huevos 12 y la tabla 157.';}
+  });
+  $('.m09b-llevar').addEventListener('click',()=>{ed.poner(textoPy());
+    lec2.innerHTML='La tabla de arriba quedó escrita en el editor. Pulsa «Ejecutar» y compara: el martes debe dar '+sumaFila(1)+', los huevos '+sumaCol(2)+' y el total '+total()+'.';});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proyecto final · Fundamentos de programación · Fundamentos de programación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lo que vale en cualquier lenguaje: qué es un algoritmo, valores y variables, condiciones, bucles, funciones, colecciones, recursión, errores y una primera prueba, con ejemplos en Python que corren en la misma página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="proyecto-final">
+<header class="topbar"><a class="brand" href="index.html">Fundamentos de <b>programación</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 14 DE 14</span><h1>Proyecto final: la caja de la tienda completa</h1><p class="lede">La caja de Amparo empezó sumando dos ventas en el capítulo 1. En este capítulo la terminas: un programa que registra ventas, baja el inventario, rechaza lo que no se puede vender, avisa qué hay que reponer y da el reporte del día. No hay ideas nuevas: está todo lo del curso junto, en el orden en que se usa para construir cualquier programa. Partes del enunciado, lo divides en un árbol de funciones, eliges los datos, prevés los errores y escribes las pruebas que lo cuidan. Después Amparo cambia una regla, y ves qué pruebas avisan. Al final, le pides a un asistente que mejore el programa y revisas lo que propone con trazas y pruebas, y eliges qué lenguaje aprender después.</p></header>
+<section><h2>El enunciado: registrar ventas, controlar el inventario y dar el reporte del día</h2><div class="prose"><p>Trece capítulos después, Amparo puede pedir lo que quería desde el principio: que la computadora lleve el cuaderno completo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Antes de remodelar una cocina, nadie compra los muebles primero. Se anota lo que se quiere: dónde va la nevera, cuántos cajones, qué pasa si la puerta choca con la mesa. Después se dibuja el plano, se eligen los materiales y recién entonces se construye. Y cuando la cocina está lista, se prueba: se abre cada cajón y se abre la llave del agua. Un programa se hace igual.</p></div><div class="prose"><p>El <b>enunciado</b> (<i>problem statement</i>) es la descripción, en palabras, de lo que el programa debe hacer. Es el punto de partida del capítulo 1: escribir el algoritmo en palabras antes del código. Este es el de Amparo, tal como lo dictó:</p><ol class="steps"><li><span><b>Registrar cada venta</b>: el código del producto y la cantidad. La caja calcula lo que paga el cliente: si la venta llega a 20 USD o más, lleva 5 % de descuento.</span></li><li><span><b>Controlar el inventario</b>: cada venta baja las existencias del producto.</span></li><li><span><b>Rechazar lo que no se puede vender</b>, sin cambiar nada: una cantidad de 0 o menos, un producto que no existe o una cantidad mayor que las existencias.</span></li><li><span><b>Avisar qué hay que reponer</b>: cuando a un producto le quedan menos de 5 unidades.</span></li><li><span><b>Dar el reporte del día</b>, al cerrar: cuántas ventas hubo, el total, la mayor, la menor, el promedio y qué hay que reponer.</span></li></ol><p>Los datos son los de siempre: los 8 productos de la tienda, de P01, el pan a 0,25 USD con 120 unidades, a P08, la gaseosa de 2 litros a 1,75 USD con 18.</p><p>El enunciado se puede leer con el modelo del capítulo 2: <b>entrada, proceso y salida</b>. Entran las ventas, una por una. Adentro, el programa guarda el inventario y la lista de ventas del día, y los cambia con cada venta. Salen la respuesta a cada venta (cuánto paga el cliente o por qué se rechazó) y, al final, el reporte.</p></div><figure class="fig fig-esquema" id="14-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:760px" role="img" aria-label="La caja como entrada, proceso y salida. A la izquierda, lo que entra: una venta con código y cantidad, por ejemplo P05 3, y la orden de cerrar el día, fin. En el centro, la caja, que guarda dos cosas que cambian con cada venta: el inventario, con los 8 productos y sus existencias, y la lista de ventas del día. A la derecha, lo que sale: por cada venta, lo que paga el cliente, 10.26 USD, o el motivo del rechazo, no alcanza: quedan 3; y al cerrar, el reporte del día con el aviso de reponer. Debajo, las cinco partes del enunciado: registrar, controlar el inventario, rechazar, avisar de reponer y dar el reporte, cada una señalando su parte de la figura.">
+<defs>
+<marker id="m14d1-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+</defs>
+<text x="20" y="24" class="t t-xs t-m">ENTRADA</text>
+<text x="330" y="24" class="t t-xs t-m">PROCESO: LA CAJA</text>
+<text x="660" y="24" class="t t-xs t-m">SALIDA</text>
+<rect x="20" y="40" width="230" height="64" rx="8" class="c-red"/>
+<text x="34" y="62" class="t t-s t-b k-red">Una venta</text>
+<text x="34" y="86" class="t t-mono">P05 3</text>
+<text x="100" y="86" class="t t-s t-m">código y cantidad</text>
+<rect x="20" y="118" width="230" height="64" rx="8" class="c-red"/>
+<text x="34" y="140" class="t t-s t-b k-red">Cerrar el día</text>
+<text x="34" y="164" class="t t-mono">fin</text>
+<rect x="300" y="40" width="300" height="200" rx="10" class="c-tra"/>
+<text x="450" y="62" class="t t-s t-b k-tra" text-anchor="middle">lo que la caja recuerda</text>
+<rect x="316" y="74" width="268" height="72" rx="8" class="caja"/>
+<text x="330" y="94" class="t t-s t-b">Inventario</text>
+<text x="330" y="114" class="t t-s">8 productos con sus existencias</text>
+<text x="330" y="132" class="t t-s t-mono">P05 Café (250 g): 12 → 9</text>
+<rect x="316" y="156" width="268" height="72" rx="8" class="caja"/>
+<text x="330" y="176" class="t t-s t-b">Ventas del día</text>
+<text x="330" y="196" class="t t-s">una línea por venta registrada</text>
+<text x="330" y="214" class="t t-s t-mono">P05 × 3 → 10.26</text>
+<path d="M254 72H294" class="ln" style="stroke-width:2" marker-end="url(#m14d1-f)"/>
+<path d="M254 150H294" class="ln" style="stroke-width:2" marker-end="url(#m14d1-f)"/>
+<path d="M604 72H654" class="ln" style="stroke-width:2" marker-end="url(#m14d1-f)"/>
+<path d="M604 190H654" class="ln" style="stroke-width:2" marker-end="url(#m14d1-f)"/>
+<rect x="660" y="40" width="220" height="80" rx="8" class="c-enl"/>
+<text x="674" y="62" class="t t-s t-b k-enl">Por cada venta</text>
+<text x="674" y="84" class="t t-s t-mono">10.26 USD</text>
+<text x="674" y="106" class="t t-s t-mono k-warm">no alcanza: quedan 3</text>
+<rect x="660" y="134" width="220" height="106" rx="8" class="c-enl"/>
+<text x="674" y="156" class="t t-s t-b k-enl">Al cerrar: el reporte</text>
+<text x="674" y="176" class="t t-s">ventas, total, mayor,</text>
+<text x="674" y="192" class="t t-s">menor y promedio</text>
+<text x="674" y="216" class="t t-s k-warm">Reponer: Café (250 g)</text>
+<path d="M20 262H880" class="ln ln-d"/>
+<text x="20" y="286" class="t t-xs t-m">EL ENUNCIADO, PARTE POR PARTE</text>
+<g class="t t-s">
+<circle cx="32" cy="310" r="10" class="c-red"/><text x="32" y="314" class="k-red t-b" text-anchor="middle">1</text><text x="48" y="314">registrar cada venta</text>
+<circle cx="222" cy="310" r="10" class="c-tra"/><text x="222" y="314" class="k-tra t-b" text-anchor="middle">2</text><text x="238" y="314">bajar las existencias</text>
+<circle cx="412" cy="310" r="10" class="c-fis"/><text x="412" y="314" class="k-fis t-b" text-anchor="middle">3</text><text x="428" y="314">rechazar sin cambiar nada</text>
+<circle cx="632" cy="310" r="10" class="c-fis"/><text x="632" y="314" class="k-fis t-b" text-anchor="middle">4</text><text x="648" y="314">avisar de reponer (menos de 5)</text>
+<circle cx="32" cy="340" r="10" class="c-enl"/><text x="32" y="344" class="k-enl t-b" text-anchor="middle">5</text><text x="48" y="344">dar el reporte del día: cuántas ventas, total, mayor, menor, promedio y qué reponer</text>
+</g>
+</svg></div><figcaption><b>La caja como entrada, proceso y salida.</b> A la izquierda, lo que entra: una venta, con un código y una cantidad («P05 3»), y la orden de cerrar el día («fin»). En el centro, la caja, que guarda dos cosas que cambian con cada venta: el inventario, con los 8 productos y sus existencias, y la lista de ventas del día. A la derecha, lo que sale: por cada venta, lo que paga el cliente («10.26 USD») o el motivo del rechazo («no alcanza: quedan 3»); y al cerrar, el reporte del día con el aviso de reponer. Debajo, las cinco partes del enunciado, numeradas y con el color de la parte de la figura que les toca: azul lo que entra, violeta lo que la caja guarda, naranja los rechazos y avisos, verde el reporte.</figcaption></figure><div class="prose"><p>Este capítulo no trae ideas nuevas. Trae el orden en que se usan las de siempre, el mismo para cualquier programa en cualquier lenguaje: <b>pensar</b> (el enunciado), <b>dividir</b> (el árbol de funciones), <b>escribir</b> (los datos, las funciones, los errores) y <b>probar</b>. Antes de ver cómo se construye, mira el resultado funcionando.</p></div><div class="lab" id="14-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La caja en la página: registra ventas, mira el inventario bajar y genera el reporte, con sus pruebas corriendo al lado</h3></div><p class="hint">La caja terminada, con el código Python del proyecto corriendo dentro de la página. Elige un producto y una cantidad y pulsa «Registrar venta»: la venta aparece en la lista con su monto, la barra del producto baja en el inventario y el reporte se actualiza. Prueba lo que no se puede vender: una cantidad de 0, el producto P09 o más café del que hay. «Las ventas del texto» carga las ocho ventas de este capítulo. La casilla de la regla nueva activa el descuento por cantidad de la sección de pruebas. Abajo, «Correr las pruebas» corre con pytest las 20 pruebas de la versión que estás usando.</p><style>
+[id="14-lab-1"] .m14a-tit{font:700 .74rem var(--f-display);letter-spacing:.05em;color:var(--muted);margin:12px 0 4px}
+[id="14-lab-1"] .m14a-regla{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font:500 .86rem var(--f-display)}
+[id="14-lab-1"] .m14a-regla input{margin-top:3px}
+[id="14-lab-1"] .m14a-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 16px}
+[id="14-lab-1"] .m14a-inv{width:100%;border-collapse:collapse;font:400 .8rem var(--f-mono);margin:0}
+[id="14-lab-1"] .m14a-inv td{padding:3px 4px;border:0;border-bottom:1px solid var(--line);vertical-align:middle}
+[id="14-lab-1"] .m14a-inv td.m14a-nom{font-family:var(--f-body);font-size:.82rem;overflow-wrap:anywhere}
+[id="14-lab-1"] .m14a-inv td.m14a-num{text-align:right;width:3em;font-variant-numeric:tabular-nums}
+[id="14-lab-1"] .m14a-barra{height:9px;border-radius:5px;background:var(--paper);min-width:50px;overflow:hidden}
+[id="14-lab-1"] .m14a-barra i{display:block;height:100%;background:var(--good);transition:width .3s}
+[id="14-lab-1"] .m14a-bajo .m14a-barra i{background:var(--warm)}
+[id="14-lab-1"] .m14a-bajo td.m14a-num{color:var(--warm);font-weight:700}
+[id="14-lab-1"] .m14a-cambio td{background:var(--mark)}
+@media (prefers-reduced-motion: reduce){[id="14-lab-1"] .m14a-barra i{transition:none}}
+[id="14-lab-1"] .m14a-ventas{margin:0;padding-left:1.6em;font:400 .8rem/1.6 var(--f-mono);max-height:14em;overflow:auto}
+[id="14-lab-1"] .m14a-ventas .m14a-no{color:var(--warm)}
+[id="14-lab-1"] .m14a-pre{margin:0;padding:8px 10px;border-radius:8px;background:var(--paper);font:400 .8rem/1.5 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+[id="14-lab-1"] .m14a-cod{white-space:pre;overflow:auto;max-height:20em}
+[id="14-lab-1"] details{margin-top:10px}
+[id="14-lab-1"] summary{cursor:pointer;font:600 .85rem var(--f-display);color:var(--muted)}
+[id="14-lab-1"] .m14a-lista{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+[id="14-lab-1"] .m14a-lista li{padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);font:400 .74rem var(--f-mono);max-width:100%;overflow-wrap:anywhere}
+[id="14-lab-1"] .m14a-lista li.m14a-ok{border-color:var(--good);color:var(--good)}
+[id="14-lab-1"] .m14a-lista li.m14a-mal{border-color:var(--warm);color:var(--warm);background:var(--warm-soft)}
+[id="14-lab-1"] .m14a-estado{align-self:center}
+</style>
+<p class="hint">Todo lo que pasa aquí lo calcula el código de verdad de la caja, en Python, dentro de la página. La primera vez tarda unos segundos, porque se descarga Python.</p>
+<div class="opciones">
+  <label>Producto<select class="m14a-prod"></select></label>
+  <label>Cantidad<input type="number" class="m14a-cant" value="3" min="-5" max="200" step="1"></label>
+</div>
+<div class="btns" style="margin-top:10px"><button type="button" class="primary m14a-reg">Registrar venta</button><button type="button" class="m14a-ejemplo">Las ventas del texto</button><button type="button" class="m14a-nuevo">Empezar el día de nuevo</button></div>
+<label class="m14a-regla"><input type="checkbox" class="m14a-cantidad"><span>Con la regla nueva: 10 % de descuento desde 3 unidades del mismo producto</span></label>
+<div class="m14a-grid">
+  <div><p class="m14a-tit">INVENTARIO (EXISTENCIAS)</p><table class="m14a-inv" aria-label="Inventario"></table></div>
+  <div><p class="m14a-tit">VENTAS DEL DÍA</p><ol class="m14a-ventas" aria-label="Ventas registradas"></ol><p class="m14a-tit">REPORTE DEL DÍA</p><pre class="m14a-pre m14a-rep" aria-live="polite">Todavía no hay ventas.</pre></div>
+</div>
+<p class="m14a-tit">LAS PRUEBAS, AL LADO</p>
+<div class="btns"><button type="button" class="m14a-probar">Correr las pruebas</button><span class="m14a-estado hint" aria-live="polite">Sin correr.</span></div>
+<ul class="m14a-lista" aria-label="Resultado de cada prueba"></ul>
+<details><summary>Ver el código de caja.py</summary><pre class="m14a-pre m14a-cod"></pre></details>
+<div class="readout texto" aria-live="polite" style="margin-top:10px"><span class="m14a-lectura">Elige un producto y una cantidad, y registra la primera venta del día.</span></div></div></section>
+<section><h2>El análisis descendente y el árbol de funciones</h2><div class="prose"><p>En el capítulo 8 partiste el reporte de fin de día en subproblemas, hasta que cada uno fue una función. La caja completa se divide igual.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una receta larga, como un sancocho, se lee mejor por partes: «prepara el caldo», «corta las verduras», «sirve». Cada parte es corta y tiene su propia lista de pasos. Quien cocina puede seguir la receta general sin perderse, y entrar al detalle de una parte solo cuando le toca.</p></div><div class="prose"><p>El <b>análisis descendente</b> (<i>top-down design</i>) empieza por arriba, con todo el problema, y lo parte en pedazos hasta que cada uno sea obvio. Con el enunciado de Amparo, el primer corte da dos tareas grandes: registrar una venta y dar el reporte. Cada una se parte otra vez:</p><ul><li><b>Registrar una venta</b> es comprobar la cantidad, buscar el producto, calcular el monto, descontar las existencias y anotar la venta.</li><li><b>Dar el reporte</b> es resumir los montos (cuántos, total, mayor, menor, promedio), buscar lo que hay que reponer y armar el texto.</li></ul><p>Cada hoja del árbol se vuelve una función con un nombre que dice su tarea. Y las funciones se reparten en dos archivos según de qué se ocupan. Un archivo de Python con funciones que otros usan se llama <b>módulo</b> (<i>module</i>), y otro archivo lo usa con <code>import</code>:</p><ul><li><code>inventario.py</code>, todo lo de los productos: <code>inventario_inicial</code>, <code>buscar_producto</code>, <code>descontar</code> y <code>por_reponer</code>.</li><li><code>caja.py</code>, todo lo de las ventas: <code>calcular_monto</code>, <code>registrar_venta</code>, <code>resumen</code>, <code>reporte_del_dia</code> y <code>texto_del_reporte</code>.</li></ul></div><figure class="fig fig-esquema" id="14-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:760px" role="img" aria-label="El árbol de funciones de la caja. Arriba, la raíz: la caja del día. Dos ramas. La de la izquierda, registrar_venta, con cuatro hojas en orden: comprobar la cantidad, que se hace dentro de la misma función, buscar_producto, calcular_monto y descontar. La de la derecha, reporte_del_dia, con dos hojas, resumen y por_reponer, y aparte texto_del_reporte, que arma el texto que se muestra. Las funciones de caja.py van en violeta y las de inventario.py en azul. Una flecha punteada muestra que descontar usa a su vez buscar_producto.">
+<defs>
+<marker id="m14d2-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+</defs>
+<rect x="340" y="16" width="220" height="44" rx="10" class="caja" style="stroke-width:2"/>
+<text x="450" y="43" class="t t-b" text-anchor="middle">la caja del día</text>
+<path d="M450 60V78H215V100M450 78H685V100" class="ln" style="stroke-width:1.6"/>
+<rect x="110" y="100" width="210" height="40" rx="8" class="c-tra"/>
+<text x="215" y="125" class="t t-mono t-b k-tra" text-anchor="middle">registrar_venta</text>
+<rect x="580" y="100" width="210" height="40" rx="8" class="c-tra"/>
+<text x="685" y="125" class="t t-mono t-b k-tra" text-anchor="middle">reporte_del_dia</text>
+<path d="M215 140V160M80 160H410M80 160V182M196 160V182M300 160V182M410 160V182" class="ln" style="stroke-width:1.4"/>
+<rect x="20" y="182" width="120" height="52" rx="8" class="caja" style="stroke-dasharray:5 4"/>
+<text x="80" y="204" class="t t-s" text-anchor="middle">comprobar</text>
+<text x="80" y="221" class="t t-s" text-anchor="middle">la cantidad</text>
+<rect x="148" y="182" width="96" height="52" rx="8" class="c-red"/>
+<text x="196" y="204" class="t t-s t-mono k-red" text-anchor="middle">buscar_</text>
+<text x="196" y="221" class="t t-s t-mono k-red" text-anchor="middle">producto</text>
+<rect x="252" y="182" width="96" height="52" rx="8" class="c-tra"/>
+<text x="300" y="204" class="t t-s t-mono k-tra" text-anchor="middle">calcular_</text>
+<text x="300" y="221" class="t t-s t-mono k-tra" text-anchor="middle">monto</text>
+<rect x="356" y="182" width="108" height="52" rx="8" class="c-red"/>
+<text x="410" y="213" class="t t-s t-mono k-red" text-anchor="middle">descontar</text>
+<path d="M386 238C370 270 230 270 208 240" class="ln ln-d" style="stroke-width:1.4" marker-end="url(#m14d2-f)"/>
+<text x="300" y="282" class="t t-s t-m" text-anchor="middle">descontar usa buscar_producto</text>
+<path d="M685 140V160H620V182M685 160H760V182" class="ln" style="stroke-width:1.4"/>
+<rect x="560" y="182" width="120" height="52" rx="8" class="c-tra"/>
+<text x="620" y="213" class="t t-s t-mono k-tra" text-anchor="middle">resumen</text>
+<rect x="700" y="182" width="120" height="52" rx="8" class="c-red"/>
+<text x="760" y="213" class="t t-s t-mono k-red" text-anchor="middle">por_reponer</text>
+<rect x="580" y="262" width="210" height="40" rx="8" class="c-tra"/>
+<text x="685" y="287" class="t t-s t-mono k-tra" text-anchor="middle">texto_del_reporte</text>
+<text x="685" y="320" class="t t-s t-m" text-anchor="middle">convierte el reporte en texto, sin imprimir</text>
+<rect x="20" y="318" width="16" height="16" rx="3" class="c-tra"/><text x="44" y="331" class="t t-s"><tspan class="t-mono">caja.py</tspan>: las ventas</text>
+<rect x="200" y="318" width="16" height="16" rx="3" class="c-red"/><text x="224" y="331" class="t t-s"><tspan class="t-mono">inventario.py</tspan>: los productos</text>
+</svg></div><figcaption><b>El árbol de funciones de la caja.</b> Arriba, la raíz: «la caja del día». Dos ramas. La de la izquierda, <code>registrar_venta</code>, con cuatro hojas en orden: comprobar la cantidad (adentro de la misma función), <code>buscar_producto</code>, <code>calcular_monto</code> y <code>descontar</code>. La de la derecha, <code>reporte_del_dia</code>, con dos hojas, <code>resumen</code> y <code>por_reponer</code>, y aparte <code>texto_del_reporte</code>, que arma lo que se muestra. Cada caja lleva el color de su módulo: violeta para <code>caja.py</code> y azul para <code>inventario.py</code>. <code>descontar</code> usa a su vez <code>buscar_producto</code>, con una flecha punteada. Abajo, la leyenda de los dos módulos.</figcaption></figure><div class="prose"><p>Así queda <code>registrar_venta</code>. Fíjate en que se lee casi como el enunciado, porque cada paso es una función con nombre:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def registrar_venta(inventario, ventas, codigo, cantidad):</span>
+<span class="ln">    if cantidad &lt;= 0:</span>
+<span class="ln">        raise ValueError("la cantidad debe ser mayor que 0")</span>
+<span class="ln">    producto = buscar_producto(inventario, codigo)</span>
+<span class="ln">    monto = calcular_monto(producto["precio"], cantidad)</span>
+<span class="ln">    descontar(inventario, codigo, cantidad)</span>
+<span class="ln">    ventas.append({"codigo": codigo, "cantidad": cantidad, "monto": monto})</span>
+<span class="ln">    return monto</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Hay una decisión más, del capítulo 7: <b>calcular no es mostrar</b>. Ninguna de estas funciones usa <code>print</code>. <code>reporte_del_dia</code> devuelve los números, y <code>texto_del_reporte</code> los convierte en texto y lo devuelve, sin imprimirlo. Solo los programas de arriba de todo, <code>01_caja_del_dia.py</code> y <code>02_caja_interactiva.py</code>, imprimen. Así cada función se puede probar comparando lo que devuelve, y la misma caja podría mostrar su reporte en una página web o en un ticket impreso sin cambiar una línea de los cálculos.</p></div></section>
+<section><h2>Los datos: qué colecciones y registros hacen falta</h2><div class="prose"><p>Con las funciones decididas, falta decidir en qué forma se guarda lo que la caja recuerda. Hay dos cosas que cambian durante el día: el inventario y las ventas.</p></div><div class="analogia"><b>Imagínalo así</b><p>El cuaderno de Amparo tiene dos partes. Al principio, una tabla con una fila por producto: código, nombre, precio y cuántos quedan. Más adelante, la hoja del día, donde anota una línea por venta. Son dos formas distintas porque sirven para cosas distintas: la tabla se consulta y se corrige; la hoja del día solo crece.</p></div><div class="prose"><p>Las dos se guardan con lo que viste en el capítulo 9: una <b>lista</b> (<i>list</i>) de <b>registros</b> (<i>records</i>), varios datos de una misma cosa, cada uno con su nombre.</p><ul><li><b>El inventario</b> es una lista de 8 registros, uno por producto, con cuatro campos: <code>codigo</code>, <code>nombre</code>, <code>precio</code> y <code>existencias</code>.</li><li><b>Las ventas del día</b> son una lista de registros, uno por venta, con tres campos: <code>codigo</code>, <code>cantidad</code> y <code>monto</code>. Empieza vacía y cada venta registrada le agrega uno al final.</li></ul><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def inventario_inicial():</span>
+<span class="ln">    return [</span>
+<span class="ln">        {"codigo": "P01", "nombre": "Pan", "precio": 0.25, "existencias": 120},</span>
+<span class="ln">        {"codigo": "P02", "nombre": "Leche", "precio": 1.10, "existencias": 30},</span>
+<span class="ln">        # … y los otros seis, hasta P08</span>
+<span class="ln">    ]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El inventario lo arma una función, y no una variable escrita una vez arriba del archivo, por una razón que vas a ver en las pruebas: cada llamada devuelve un inventario <b>nuevo</b>, con las existencias del principio. Así, cada prueba empieza su propio día, y lo que vende una no le quita existencias a la siguiente.</p><p>Para encontrar un producto por su código, la caja recorre la lista hasta dar con él: es la <b>búsqueda lineal</b> (<i>linear search</i>) del capítulo 10. Si llega al final sin encontrarlo, el código no existe.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def buscar_producto(inventario, codigo):</span>
+<span class="ln">    for producto in inventario:</span>
+<span class="ln">        if producto["codigo"] == codigo:</span>
+<span class="ln">            return producto</span>
+<span class="ln">    raise ValueError("no existe el producto " + codigo)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Con 8 productos, recorrer la lista es instantáneo. Una tienda con miles de productos guardaría el inventario de otra forma, para ir directo al producto sin recorrerlo: en Python, con un diccionario cuyas claves son los códigos, que se ve en <a href="https://aaramirez.github.io/programacion-python/temario.html" target="_blank" rel="noopener">«Programación en Python»</a>. Las funciones de arriba no cambiarían, porque nadie más sabe cómo busca <code>buscar_producto</code>.</p></div><figure class="fig fig-esquema" id="14-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:760px" role="img" aria-label="Los datos de la caja. A la izquierda, el inventario: una lista de 8 filas numeradas de 0 a 7, cada una un registro con código y nombre; la fila 4, el café, está abierta y muestra sus cuatro campos: codigo P05, nombre Café (250 g), precio 3.80 y existencias que pasan de 12 a 9. A la derecha, las ventas del día: una lista que empieza vacía y crece hacia abajo, con un registro por venta; la primera es codigo P05, cantidad 3, monto 10.26. Una flecha une esa venta con la fila del café: la misma venta agrega un registro a la derecha y cambia un campo a la izquierda. Al costado del inventario, la búsqueda lineal: buscar_producto recorre las filas desde la 0 hasta encontrar P05 en la fila 4.">
+<defs>
+<marker id="m14d3-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+<marker id="m14d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+</defs>
+<text x="20" y="24" class="t t-xs t-m">EL INVENTARIO: UNA LISTA DE 8 REGISTROS</text>
+<g class="t t-s">
+<rect x="50" y="34" width="330" height="26" rx="5" class="caja"/><text x="36" y="52" class="t-m t-mono" text-anchor="middle">0</text><text x="62" y="52" class="t-mono">P01</text><text x="104" y="52">Pan</text>
+<rect x="50" y="64" width="330" height="26" rx="5" class="caja"/><text x="36" y="82" class="t-m t-mono" text-anchor="middle">1</text><text x="62" y="82" class="t-mono">P02</text><text x="104" y="82">Leche</text>
+<rect x="50" y="94" width="330" height="26" rx="5" class="caja"/><text x="36" y="112" class="t-m t-mono" text-anchor="middle">2</text><text x="62" y="112" class="t-mono">P03</text><text x="104" y="112">Huevos (docena)</text>
+<rect x="50" y="124" width="330" height="26" rx="5" class="caja"/><text x="36" y="142" class="t-m t-mono" text-anchor="middle">3</text><text x="62" y="142" class="t-mono">P04</text><text x="104" y="142">Arroz (kilo)</text>
+<rect x="50" y="154" width="330" height="100" rx="6" class="c-red" style="stroke-width:2"/><text x="36" y="172" class="t-m t-mono" text-anchor="middle">4</text>
+<text x="62" y="174" class="t-mono k-red">"codigo": "P05"</text>
+<text x="62" y="194" class="t-mono k-red">"nombre": "Café (250 g)"</text>
+<text x="62" y="214" class="t-mono k-red">"precio": 3.80</text>
+<text x="62" y="236" class="t-mono k-red">"existencias": <tspan style="text-decoration:line-through">12</tspan> → 9</text>
+<rect x="50" y="258" width="330" height="26" rx="5" class="caja"/><text x="36" y="276" class="t-m t-mono" text-anchor="middle">5</text><text x="62" y="276" class="t-mono">P06</text><text x="104" y="276">Azúcar (kilo)</text>
+<rect x="50" y="288" width="330" height="26" rx="5" class="caja"/><text x="36" y="306" class="t-m t-mono" text-anchor="middle">6</text><text x="62" y="306" class="t-mono">P07</text><text x="104" y="306">Jabón</text>
+<rect x="50" y="318" width="330" height="26" rx="5" class="caja"/><text x="36" y="336" class="t-m t-mono" text-anchor="middle">7</text><text x="62" y="336" class="t-mono">P08</text><text x="104" y="336">Gaseosa (2 litros)</text>
+</g>
+<path d="M392 40V160" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#m14d3-a)"/>
+<text x="402" y="70" class="t t-s t-b" style="fill:var(--accent)">buscar_producto</text>
+<text x="402" y="88" class="t t-s" style="fill:var(--accent)">recorre desde</text>
+<text x="402" y="106" class="t t-s" style="fill:var(--accent)">la fila 0 hasta</text><text x="402" y="124" class="t t-s" style="fill:var(--accent)">dar con P05</text>
+<text x="560" y="24" class="t t-xs t-m">LAS VENTAS DEL DÍA: CRECEN HACIA ABAJO</text>
+<rect x="560" y="34" width="320" height="58" rx="6" class="c-enl" style="stroke-width:2"/>
+<text x="574" y="56" class="t t-s t-mono k-enl">"codigo": "P05", "cantidad": 3,</text>
+<text x="574" y="76" class="t t-s t-mono k-enl">"monto": 10.26</text>
+<rect x="560" y="100" width="320" height="34" rx="6" class="caja" style="stroke-dasharray:5 4"/>
+<text x="574" y="122" class="t t-s t-m">la próxima venta se agrega aquí</text>
+<path d="M720 138V170" class="ln ln-d" style="stroke-width:1.6" marker-end="url(#m14d3-f)"/>
+<text x="574" y="194" class="t t-s">Empieza vacía: <tspan class="t-mono">ventas = []</tspan></text>
+<text x="574" y="212" class="t t-s">cada venta registrada le agrega</text>
+<text x="574" y="230" class="t t-s">un registro con <tspan class="t-mono">append</tspan></text>
+<path d="M556 70C536 70 548 205 386 205" class="ln" style="stroke-width:1.8" marker-end="url(#m14d3-f)"/>
+<text x="462" y="232" class="t t-s t-m" text-anchor="middle">una venta,</text>
+<text x="462" y="248" class="t t-s t-m" text-anchor="middle">dos cambios</text>
+<rect x="560" y="262" width="320" height="82" rx="8" class="caja"/>
+<text x="574" y="284" class="t t-s t-b">Dos formas para dos usos</text>
+<text x="574" y="304" class="t t-s">el inventario se consulta y se corrige;</text>
+<text x="574" y="322" class="t t-s">las ventas del día solo crecen.</text>
+</svg></div><figcaption><b>Los datos de la caja.</b> A la izquierda, el inventario: una lista de 8 filas numeradas de 0 a 7, cada una un registro con sus cuatro campos; la fila 4, el café, está abierta y muestra <code>codigo: "P05"</code>, <code>nombre: "Café (250 g)"</code>, <code>precio: 3.80</code> y <code>existencias: 12 → 9</code>. A la derecha, las ventas del día: una lista que empieza vacía y crece hacia abajo, con un registro por venta (<code>codigo</code>, <code>cantidad</code>, <code>monto</code>), por ejemplo <code>P05, 3, 10.26</code>. Una flecha une la venta con la fila del café: la misma venta agrega un registro a la derecha y cambia un campo a la izquierda. Al costado del inventario, la búsqueda lineal: una flecha que recorre las filas de arriba abajo hasta encontrar P05.</figcaption></figure><div class="prose"><h3>En otros lenguajes</h3><p>El registro de un producto en JavaScript, como un objeto, y en Go, como una estructura (<code>struct</code>), con la venta de 3 cafés. En Go hay que declarar antes qué campos tiene el registro y de qué tipo es cada uno; en JavaScript y en Python, no.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">const cafe = { codigo: "P05", nombre: "Café (250 g)", precio: 3.80, existencias: 12 };</span>
+<span class="ln">cafe.existencias = cafe.existencias - 3;</span>
+<span class="ln">console.log(cafe.nombre, cafe.existencias);   // Café (250 g) 9</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">type Producto struct {</span>
+<span class="ln">	Codigo      string</span>
+<span class="ln">	Nombre      string</span>
+<span class="ln">	Precio      float64</span>
+<span class="ln">	Existencias int</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">cafe := Producto{Codigo: "P05", Nombre: "Café (250 g)", Precio: 3.80, Existencias: 12}</span>
+<span class="ln">cafe.Existencias = cafe.Existencias - 3</span>
+<span class="ln">fmt.Println(cafe.Nombre, cafe.Existencias)   // Café (250 g) 9</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un día de la caja en tu computadora</h3></div><p>Vas a correr un día completo con las ventas ya escritas en el programa. Necesitas Python 3.11 o más nuevo y el proyecto <code>caja-tienda</code> descomprimido (descárgalo de <a href="caja-tienda.zip">caja-tienda.zip</a>). Abre una terminal en la carpeta <code>caja-tienda</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py cap14_proyecto_final/01_caja_del_dia.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cap14_proyecto_final/01_caja_del_dia.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre el programa y cuenta cuántas ventas pasaron y cuántas se rechazaron.</span></li><li><span>Abre <code>cap14_proyecto_final/01_caja_del_dia.py</code> en tu editor y busca la lista <code>pedidos</code>. Compara cada pedido con su línea de salida.</span></li><li><span>Agrega al final de la lista, antes del corchete, un pedido más: <code>, ("P08", 15)</code>. Guarda y vuelve a correr.</span></li></ol><p><b>Qué observar:</b> pasan cinco ventas y se rechazan tres. El café se vende dos veces (3 y 6 unidades), así que cuando llega el pedido de 5 solo quedan 3, y se rechaza con «no alcanza: quedan 3 de Café (250 g)». El reporte dice 5 ventas, un total de 53,64 USD y el aviso de reponer el café. Con tu pedido de 15 gaseosas aparece una sexta venta y la gaseosa queda en 3: el reporte avisa que hay que reponer dos productos. En Windows, si las tildes salen como símbolos raros, es la terminal y no el programa.</p></div></section>
+<section><h2>Los errores que hay que prever</h2><div class="prose"><p>Un programa que solo funciona cuando todo sale bien es un programa a medias. La caja de verdad recibe errores todo el día: dedos que se equivocan, productos que se acaban, códigos que no existen.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una buena cajera mira el billete antes de dar el vuelto, no después. Si el billete es falso, lo devuelve y la caja queda exactamente como estaba: no anotó la venta, no entregó el producto, no sacó el vuelto. Recién cuando todo está en orden, hace todo junto.</p></div><div class="prose"><p>Estos son los errores que el enunciado obliga a prever, y dónde se atrapa cada uno:</p><div class="tbl"><table><thead><tr><th>Qué puede pasar</th><th>Ejemplo</th><th>Quién lo detecta</th></tr></thead><tbody><tr><td>Una cantidad de 0 o menos</td><td><code>P07 0</code></td><td><code>registrar_venta</code>, en su primera línea</td></tr><tr><td>Un producto que no existe</td><td><code>P09 1</code></td><td><code>buscar_producto</code>, al llegar al final de la lista</td></tr><tr><td>Más unidades de las que hay</td><td><code>P05 5</code> cuando quedan 3</td><td><code>descontar</code>, antes de restar</td></tr><tr><td>Algo que no es una cantidad</td><td><code>P05 dos</code></td><td>el programa que lee el teclado, antes de llamar a nada</td></tr><tr><td>Un día sin ventas</td><td>el reporte al abrir y cerrar</td><td><code>resumen</code>, que devuelve ceros en lugar de dividir entre 0</td></tr></tbody></table></div><p>La regla más importante está en la analogía: <b>rechazar sin cambiar nada</b>. Fíjate en el orden de <code>registrar_venta</code>. Primero comprueba la cantidad y busca el producto, que pueden fallar sin tocar nada. Después calcula el monto. Después <code>descontar</code>, que mira si alcanza <b>antes</b> de restar. Y solo al final anota la venta. Si cualquier paso lanza un error, los que siguen no se ejecutan: el inventario y la lista de ventas quedan exactamente como estaban. Si la venta se anotara primero y el descuento de existencias fallara después, el reporte contaría una venta que nunca ocurrió.</p></div><figure class="fig fig-flujo" id="14-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 610" style="min-width:680px" role="img" aria-label="Registrar una venta, con sus salidas de error, en un diagrama de flujo de arriba abajo. Empieza con venta: código y cantidad. Primer rombo: ¿cantidad mayor que 0?; si no, una flecha naranja termina en rechazada: la cantidad debe ser mayor que 0. Después, buscar el producto; rombo: ¿existe?; si no, rechazada: no existe el producto. Después, calcular el monto. Rombo: ¿alcanzan las existencias?; si no, rechazada: no alcanza. Solo después, dos cajas verdes: descontar las existencias y anotar la venta, y el final, devolver el monto. A la derecha, las tres salidas naranjas agrupadas con la nota nada cambió. Una línea punteada marca el punto desde el que el programa sí cambia los datos.">
+<defs>
+<marker id="m14d4-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+<marker id="m14d4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker>
+</defs>
+<rect x="190" y="14" width="220" height="38" rx="19" class="c-red"/>
+<text x="300" y="38" class="t t-s t-b k-red" text-anchor="middle">venta: código y cantidad</text>
+<path d="M300 52V72" class="ln" style="stroke-width:1.6" marker-end="url(#m14d4-f)"/>
+<path d="M300 76L380 106L300 136L220 106Z" class="caja"/>
+<text x="300" y="110" class="t t-s" text-anchor="middle">¿cantidad &gt; 0?</text>
+<path d="M380 106H556" class="s-warm" style="stroke-width:1.6;fill:none" marker-end="url(#m14d4-w)"/>
+<text x="396" y="98" class="t t-s k-warm">no</text>
+<path d="M300 136V156" class="ln" style="stroke-width:1.6" marker-end="url(#m14d4-f)"/>
+<text x="308" y="152" class="t t-s t-m">sí</text>
+<rect x="210" y="160" width="180" height="34" rx="6" class="caja"/>
+<text x="300" y="182" class="t t-s" text-anchor="middle">buscar el producto</text>
+<path d="M300 194V210" class="ln" style="stroke-width:1.6" marker-end="url(#m14d4-f)"/>
+<path d="M300 214L380 244L300 274L220 244Z" class="caja"/>
+<text x="300" y="248" class="t t-s" text-anchor="middle">¿existe?</text>
+<path d="M380 244H556" class="s-warm" style="stroke-width:1.6;fill:none" marker-end="url(#m14d4-w)"/>
+<text x="396" y="236" class="t t-s k-warm">no</text>
+<path d="M300 274V294" class="ln" style="stroke-width:1.6" marker-end="url(#m14d4-f)"/>
+<text x="308" y="290" class="t t-s t-m">sí</text>
+<rect x="210" y="298" width="180" height="34" rx="6" class="caja"/>
+<text x="300" y="320" class="t t-s" text-anchor="middle">calcular el monto</text>
+<path d="M300 332V348" class="ln" style="stroke-width:1.6" marker-end="url(#m14d4-f)"/>
+<path d="M300 352L390 382L300 412L210 382Z" class="caja"/>
+<text x="300" y="386" class="t t-s" text-anchor="middle">¿alcanzan las existencias?</text>
+<path d="M390 382H556" class="s-warm" style="stroke-width:1.6;fill:none" marker-end="url(#m14d4-w)"/>
+<text x="404" y="374" class="t t-s k-warm">no</text>
+<path d="M60 428H540" class="ln ln-d" style="stroke-width:1.6"/>
+<text x="60" y="446" class="t t-xs t-m">DESDE AQUÍ, EL PROGRAMA</text>
+<text x="60" y="460" class="t t-xs t-m">SÍ CAMBIA LOS DATOS</text>
+<path d="M300 412V452" class="ln" style="stroke-width:1.6" marker-end="url(#m14d4-f)"/>
+<text x="308" y="424" class="t t-s t-m">sí</text>
+<rect x="210" y="456" width="180" height="34" rx="6" class="c-enl"/>
+<text x="300" y="478" class="t t-s k-enl" text-anchor="middle">descontar las existencias</text>
+<path d="M300 490V506" class="ln" style="stroke-width:1.6" marker-end="url(#m14d4-f)"/>
+<rect x="210" y="510" width="180" height="34" rx="6" class="c-enl"/>
+<text x="300" y="532" class="t t-s k-enl" text-anchor="middle">anotar la venta</text>
+<path d="M300 544V560" class="ln" style="stroke-width:1.6" marker-end="url(#m14d4-f)"/>
+<rect x="210" y="564" width="180" height="34" rx="17" class="c-enl"/>
+<text x="300" y="586" class="t t-s t-b k-enl" text-anchor="middle">devolver el monto</text>
+<rect x="560" y="88" width="320" height="36" rx="6" class="caja s-warm" style="stroke-width:2"/>
+<text x="574" y="111" class="t t-s k-warm">rechazada: la cantidad debe ser mayor que 0</text>
+<rect x="560" y="226" width="320" height="36" rx="6" class="caja s-warm" style="stroke-width:2"/>
+<text x="574" y="249" class="t t-s k-warm">rechazada: no existe el producto P09</text>
+<rect x="560" y="364" width="320" height="36" rx="6" class="caja s-warm" style="stroke-width:2"/>
+<text x="574" y="387" class="t t-s k-warm">rechazada: no alcanza: quedan 3 de Café</text>
+<path d="M890 92V396" class="s-warm" style="stroke-width:2;fill:none"/>
+<text x="870" y="156" class="t t-s t-b k-warm" text-anchor="end">nada cambió:</text>
+<text x="870" y="174" class="t t-s k-warm" text-anchor="end">ni el inventario</text>
+<text x="870" y="192" class="t t-s k-warm" text-anchor="end">ni las ventas</text>
+<text x="870" y="300" class="t t-s t-m" text-anchor="end">cada una es un</text>
+<text x="870" y="318" class="t t-s t-m" text-anchor="end">ValueError con</text>
+<text x="870" y="336" class="t t-s t-m" text-anchor="end">su mensaje</text>
+</svg></div><figcaption><b>Registrar una venta, con sus salidas de error.</b> Un diagrama de flujo de arriba abajo. Empieza con «venta: código y cantidad». Primer rombo: «¿cantidad &gt; 0?»; si no, una flecha naranja a la derecha termina en «rechazada: la cantidad debe ser mayor que 0». Segundo paso: «buscar el producto»; rombo «¿existe?»; si no, «rechazada: no existe el producto». Tercero: «calcular el monto». Cuarto rombo: «¿alcanzan las existencias?»; si no, «rechazada: no alcanza». Solo después, dos cajas verdes: «descontar las existencias» y «anotar la venta», y el final, «devolver el monto». A la derecha, una franja que agrupa las tres salidas naranjas con la nota «nada cambió». Una línea punteada marca el punto desde el que el programa sí cambia los datos.</figcaption></figure><div class="prose"><p>¿Quién se entera de esos errores? <code>registrar_venta</code> lanza un <code>ValueError</code> con un mensaje claro y no lo atrapa: no es asunto suyo decidir qué hacer. Lo decide el programa de arriba de todo, el que habla con Amparo. Este es el bucle de <code>02_caja_interactiva.py</code>, que lee «código cantidad» hasta que escribes <code>fin</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">    partes = linea.split()</span>
+<span class="ln">    if len(partes) != 2 or not partes[1].isdigit():</span>
+<span class="ln">        print("Aviso: escribe el código y una cantidad entera, por ejemplo: P05 3")</span>
+<span class="ln">        continue</span>
+<span class="ln">    try:</span>
+<span class="ln">        monto = registrar_venta(inventario, ventas, partes[0].upper(), int(partes[1]))</span>
+<span class="ln">        print("Venta registrada:", f"{monto:.2f}", "USD")</span>
+<span class="ln">    except ValueError as error:</span>
+<span class="ln">        print("Aviso:", error)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Son las dos herramientas del capítulo 12. La primera valida la entrada antes de usarla: <code>split</code> parte la línea en palabras, y <code>isdigit</code> pregunta si la cantidad está hecha solo de dígitos, para que <code>int</code> no falle con «dos». La segunda, <code>try</code> y <code>except</code>, intenta registrar la venta y, si sale un <code>ValueError</code>, muestra su mensaje como aviso y sigue con la próxima venta en lugar de detener la caja. <code>upper</code> pasa el código a mayúsculas, para que «p05» también sirva. Cómo funcionan las excepciones de Python a fondo está en <a href="https://aaramirez.github.io/programacion-python/temario.html" target="_blank" rel="noopener">«Programación en Python»</a>, y cómo se manejan los errores en una aplicación grande, en <a href="https://aaramirez.github.io/desarrollo-de-aplicaciones/07-manejo-de-errores.html" target="_blank" rel="noopener">«Manejo de errores»</a>, de «Ingeniería de software».</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La caja interactiva, con errores a propósito</h3></div><p>Vas a pasarle a la caja cinco líneas por una tubería, como si las escribieras en el teclado, incluidas dos con errores. Abre una terminal en la carpeta <code>caja-tienda</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>"P02 2`nP09 1`nP05 dos`nP05 3`nfin" | py cap14_proyecto_final/02_caja_interactiva.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>printf 'P02 2\nP09 1\nP05 dos\nP05 3\nfin\n' | python3 cap14_proyecto_final/02_caja_interactiva.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre el comando y relaciona cada línea que empieza con <code>&gt;</code> con una de las cinco entradas.</span></li><li><span>Corre el programa sin la tubería (<code>py cap14_proyecto_final/02_caja_interactiva.py</code> en Windows, <code>python3 cap14_proyecto_final/02_caja_interactiva.py</code> en macOS y Linux) y escribe tus propias ventas, una por línea. Prueba <code>p05 3</code> en minúsculas y <code>P05 99</code>. Termina con <code>fin</code>.</span></li></ol><p><b>Qué observar:</b> con la tubería salen dos ventas registradas (2,20 y 10,26 USD) y dos avisos: «no existe el producto P09» y el de escribir una cantidad entera. Ninguno detiene la caja. El reporte dice 2 ventas y 12,46 USD: los errores no dejaron rastro. Lo que entra por la tubería no se ve en la pantalla, por eso cada <code>&gt;</code> aparece seguido directamente de la respuesta. Con <code>P05 99</code>, el aviso dice «no alcanza: quedan 12 de Café (250 g)» (o menos, si ya vendiste café).</p></div></section>
+<section><h2>Las pruebas que lo cuidan</h2><div class="prose"><p>La caja tiene 20 pruebas, en dos archivos. <code>test_inventario.py</code> cuida las 4 funciones del inventario y <code>test_caja.py</code>, las de la caja. Están elegidas con las tres familias del capítulo 13:</p><div class="tbl"><table><thead><tr><th>Función</th><th>Normal</th><th>Bordes</th><th>Inválidos</th></tr></thead><tbody><tr><td><code>calcular_monto</code></td><td>2 leches: 2.20</td><td>20,00 justos y 19,98</td><td>(no aplica: recibe un precio ya validado)</td></tr><tr><td><code>descontar</code></td><td>3 cafés: quedan 9</td><td>vender los 12 que hay: quedan 0</td><td>13 cafés: error, y siguen 12</td></tr><tr><td><code>por_reponer</code></td><td></td><td>5 cafés: todavía no; 4: reponer</td><td></td></tr><tr><td><code>registrar_venta</code></td><td>3 cafés: monto, existencias y registro</td><td></td><td>cantidad 0, P09, 13 cafés: error y nada cambia</td></tr><tr><td><code>resumen</code></td><td>las ventas del día: 6, 55.15, 25.00, 1.10 y 9.19</td><td>un día sin ventas: todo en 0</td><td></td></tr></tbody></table></div><p>Fíjate en las pruebas de los inválidos de <code>registrar_venta</code>: no se conforman con que salte el error. Después del <code>pytest.raises</code>, afirman que la lista de ventas sigue vacía y que el café sigue en 12. Así vigilan la regla de rechazar sin cambiar nada:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def test_si_no_alcanza_no_se_registra():</span>
+<span class="ln">    inventario, ventas = inventario_inicial(), []</span>
+<span class="ln">    with pytest.raises(ValueError):</span>
+<span class="ln">        registrar_venta(inventario, ventas, "P05", 13)</span>
+<span class="ln">    assert buscar_producto(inventario, "P05")["existencias"] == 12</span>
+<span class="ln">    assert ventas == []</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Y cada prueba empieza con su propio <code>inventario_inicial()</code>. Si todas compartieran un mismo inventario, el resultado de una dependería de cuáles corrieron antes, y una prueba podría pasar o fallar según el orden. Las pruebas <b>independientes</b> (<i>independent tests</i>) se pueden correr solas, en cualquier orden, y dan siempre lo mismo.</p><h3>Un cambio de requisito</h3><p>Una semana después, Amparo vuelve: «quiero premiar a los que compran por cantidad: 3 unidades o más del mismo producto, 10 % de descuento». Es un <b>cambio de requisito</b> (<i>requirement change</i>), lo más normal del mundo en un programa que se usa.</p><p>Lo primero, como siempre, es la especificación, y escribirla obliga a decidir algo que Amparo no dijo: ¿qué pasa si una venta tiene los dos descuentos? Ella decide: primero el 10 % por cantidad y después, si lo que queda llega a 20 USD, el 5 %. Con esa respuesta, <code>calcular_monto</code> gana dos líneas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def calcular_monto(precio, cantidad):</span>
+<span class="ln">    monto = precio * cantidad</span>
+<span class="ln">    if cantidad &gt;= CANTIDAD_PARA_DESCUENTO:</span>
+<span class="ln">        monto = monto * (1 - DESCUENTO_POR_CANTIDAD)</span>
+<span class="ln">    if monto &gt;= MINIMO_PARA_DESCUENTO:</span>
+<span class="ln">        monto = monto * (1 - DESCUENTO)</span>
+<span class="ln">    return round(monto, 2)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Y ahora, la pregunta de este capítulo: al correr las pruebas de antes, ¿cuáles avisan? Avisan dos: la de 3 cafés, que esperaba 11,40 y ahora da 10,26, y la de 6 cafés, que esperaba 21,66 y ahora da 19,49. Las otras siguen en verde.</p><p>Las dos pruebas rojas no encontraron un error del código. Encontraron que <b>el requisito cambió</b>: vigilaban la regla vieja, y hay que cambiarlas para que digan la nueva. Eso es distinto de una prueba que falla porque el código está mal. Cuando una prueba se pone roja, la primera pregunta es esa: ¿esta prueba dice lo que todavía se quiere? Si sí, se arregla el código. Si no, se actualiza la prueba, y se agregan las del borde nuevo: 2 unidades sin descuento por cantidad, 3 con descuento.</p></div><figure class="fig fig-esquema" id="14-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:760px" role="img" aria-label="Qué pruebas cuidan qué función, y cuáles avisan con el cambio de requisito. A la izquierda, las funciones en columna: calcular_monto, registrar_venta, resumen y reporte_del_dia, descontar, buscar_producto, por_reponer e inventario_inicial. A la derecha, las pruebas de cada una, unidas con líneas. Todas en verde, salvo dos de calcular_monto, test_tres_cafes y test_seis_cafes, en naranja, con la nota: vigilaban la regla vieja, se actualizan. Debajo, las pruebas que las reemplazan: test_dos_unidades_sin_descuento_por_cantidad, 7.60, el borde; test_tres_unidades_llevan_10_por_ciento, 10.26; y test_los_dos_descuentos, 19.49. Al pie, la pregunta ante cada prueba roja: ¿dice lo que todavía se quiere? Sí: se arregla el código. No: se actualiza la prueba.">
+<text x="20" y="22" class="t t-xs t-m">FUNCIÓN</text>
+<text x="300" y="22" class="t t-xs t-m">LAS PRUEBAS QUE LA CUIDAN (ANTES DEL CAMBIO)</text>
+<rect x="20" y="34" width="210" height="150" rx="8" class="c-tra"/>
+<text x="125" y="104" class="t t-mono t-b k-tra" text-anchor="middle">calcular_monto</text>
+<text x="125" y="124" class="t t-s k-tra" text-anchor="middle">6 pruebas</text>
+<g class="t t-s t-mono">
+<rect x="300" y="34" width="330" height="22" rx="4" class="c-enl"/><text x="310" y="50" class="k-enl">✓ test_sin_descuento</text>
+<rect x="300" y="60" width="330" height="22" rx="4" class="c-enl"/><text x="310" y="76" class="k-enl">✓ test_desde_20_lleva_5_por_ciento</text>
+<rect x="300" y="86" width="330" height="22" rx="4" class="c-enl"/><text x="310" y="102" class="k-enl">✓ test_un_centavo_debajo_de_20</text>
+<rect x="300" y="112" width="330" height="22" rx="4" class="c-enl"/><text x="310" y="128" class="k-enl">✓ test_dos_cafes</text>
+<rect x="300" y="138" width="330" height="22" rx="4" class="c-fis" style="stroke-width:2"/><text x="310" y="154" class="k-fis">✗ test_tres_cafes: 11.40</text>
+<rect x="300" y="164" width="330" height="22" rx="4" class="c-fis" style="stroke-width:2"/><text x="310" y="180" class="k-fis">✗ test_seis_cafes: 21.66</text>
+</g>
+<path d="M230 109H260V45H296M260 71H296M260 97H296M260 123H296M260 149H296M260 175H296M260 109V175" class="ln"/>
+<text x="642" y="154" class="t t-s t-b k-warm">vigilaban la regla vieja:</text>
+<text x="642" y="172" class="t t-s k-warm">se actualizan</text>
+<text x="300" y="210" class="t t-xs t-m">LAS QUE LAS REEMPLAZAN, CON LA REGLA NUEVA</text>
+<g class="t t-s t-mono">
+<rect x="300" y="218" width="580" height="22" rx="4" class="c-enl"/><text x="310" y="234" class="k-enl">✓ test_dos_unidades_sin_descuento_por_cantidad: 7.60 (el borde)</text>
+<rect x="300" y="244" width="580" height="22" rx="4" class="c-enl"/><text x="310" y="260" class="k-enl">✓ test_tres_unidades_llevan_10_por_ciento: 10.26</text>
+<rect x="300" y="270" width="580" height="22" rx="4" class="c-enl"/><text x="310" y="286" class="k-enl">✓ test_los_dos_descuentos: 19.49</text>
+</g>
+<rect x="20" y="306" width="210" height="34" rx="8" class="c-tra"/><text x="125" y="328" class="t t-s t-mono k-tra" text-anchor="middle">registrar_venta</text>
+<text x="300" y="328" class="t t-s k-enl">✓ 4 pruebas: baja el inventario; cantidad 0, P09 y 13 cafés no cambian nada</text>
+<rect x="20" y="346" width="210" height="34" rx="8" class="c-tra"/><text x="125" y="368" class="t t-s t-mono k-tra" text-anchor="middle">resumen, reporte_del_dia</text>
+<text x="300" y="368" class="t t-s k-enl">✓ 3 pruebas: las ventas del día, un día sin ventas, el aviso de reponer</text>
+<rect x="20" y="386" width="210" height="34" rx="8" class="c-red"/><text x="125" y="408" class="t t-s t-mono k-red" text-anchor="middle">inventario.py (4 funciones)</text>
+<text x="300" y="408" class="t t-s k-enl">✓ 7 pruebas: 8 productos, inventario nuevo, buscar, descontar, el borde de 5</text>
+<path d="M234 323H292M234 363H292M234 403H292" class="ln"/>
+<rect x="20" y="430" width="860" height="32" rx="8" class="caja"/>
+<text x="450" y="451" class="t t-s" text-anchor="middle"><tspan class="t-b">Ante cada prueba roja:</tspan> ¿dice lo que todavía se quiere? Sí: se arregla el código. No: se actualiza la prueba.</text>
+</svg></div><figcaption><b>Qué pruebas cuidan qué función, y cuáles avisan con el cambio.</b> A la izquierda, las funciones de la caja en columna; a la derecha, las pruebas, agrupadas por la función que cuidan, unidas con líneas. Todas en verde, salvo dos pruebas de <code>calcular_monto</code>, <code>test_tres_cafes</code> y <code>test_seis_cafes</code>, en naranja, con la nota «vigilaban la regla vieja: se actualizan». Debajo, las pruebas que las reemplazan: <code>test_tres_unidades_llevan_10_por_ciento</code> (10,26), <code>test_dos_unidades_sin_descuento_por_cantidad</code> (7,60, el borde) y <code>test_los_dos_descuentos</code> (19,49). Al pie, la pregunta ante cada prueba roja: «¿dice lo que todavía se quiere? Sí: se arregla el código. No: se actualiza la prueba».</figcaption></figure><div class="lab" id="14-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un cambio de requisito: agrega descuentos por cantidad y mira qué pruebas avisan</h3></div><p class="hint"><code>calcular_monto</code> y sus 6 pruebas, las dos en editores, con pytest corriendo dentro de la página. Empieza en verde, con la regla vieja. Pulsa «1. Cambiar calcular_monto» y corre las pruebas: mira cuáles se ponen rojas y lee por qué. Pulsa «2. Actualizar las pruebas» y córrelas otra vez. Después prueba «Un cambio mal hecho», que compara la cantidad con <code>&gt;</code>, y fíjate en qué prueba lo atrapa. Si haces los pasos al revés (primero las pruebas), ves el rojo del capítulo 13. Puedes editar el código y las pruebas a mano.</p><style>
+[id="14-lab-2"] .m14b-arch{font:700 .78rem var(--f-display);letter-spacing:.04em;color:var(--accent);margin:10px 0 4px}
+[id="14-lab-2"] .m14b-area{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:400 .8rem/1.5 var(--f-mono);background:var(--card);color:var(--ink);tab-size:4;white-space:pre;overflow:auto;resize:vertical}
+[id="14-lab-2"] .m14b-area:focus{outline:2px solid var(--accent);outline-offset:-2px}
+[id="14-lab-2"] .m14b-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:6px;margin-top:10px}
+[id="14-lab-2"] .m14b-pasos button{text-align:left}
+[id="14-lab-2"] .m14b-lista{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+[id="14-lab-2"] .m14b-lista li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px;align-items:start;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:400 .8rem/1.4 var(--f-mono)}
+[id="14-lab-2"] .m14b-lista li b{font-family:var(--f-display);text-align:center;border-radius:4px;color:var(--card);background:var(--muted)}
+[id="14-lab-2"] .m14b-lista li.m14b-ok{border-color:var(--good)}
+[id="14-lab-2"] .m14b-lista li.m14b-ok b{background:var(--good)}
+[id="14-lab-2"] .m14b-lista li.m14b-mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="14-lab-2"] .m14b-lista li.m14b-mal b{background:var(--warm)}
+[id="14-lab-2"] .m14b-lista small{display:block;color:var(--warm);overflow-wrap:anywhere;white-space:normal}
+[id="14-lab-2"] .m14b-lista span{overflow-wrap:anywhere}
+[id="14-lab-2"] details{margin-top:8px}
+[id="14-lab-2"] summary{cursor:pointer;font:600 .85rem var(--f-display);color:var(--muted)}
+[id="14-lab-2"] .m14b-pre{margin:6px 0 0;padding:8px 10px;border-radius:8px;background:var(--paper);font:400 .8rem/1.45 var(--f-mono);white-space:pre;overflow:auto;max-height:18em}
+</style>
+<p class="hint">Las pruebas corren con pytest de verdad, dentro de la página. La primera vez tarda unos segundos, porque se descargan Python y pytest.</p>
+<div class="m14b-pasos" role="group" aria-label="Pasos del cambio">
+  <button type="button" class="m14b-p1">1. Cambiar calcular_monto (regla nueva)</button>
+  <button type="button" class="m14b-p2">2. Actualizar las pruebas al requisito nuevo</button>
+  <button type="button" class="m14b-mal">Un cambio mal hecho (&gt; en lugar de &gt;=)</button>
+  <button type="button" class="m14b-ini">Volver al principio</button>
+</div>
+<p class="m14b-arch">CAJA.PY (SOLO LA FUNCIÓN QUE CAMBIA)</p>
+<textarea class="m14b-area m14b-codigo" rows="14" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código de caja.py"></textarea>
+<p class="m14b-arch">TEST_CAJA.PY</p>
+<textarea class="m14b-area m14b-pruebas" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código de test_caja.py"></textarea>
+<div class="btns" style="margin-top:10px"><button type="button" class="primary m14b-correr">Correr las pruebas</button><span class="m14b-estado hint" aria-live="polite"></span></div>
+<ul class="m14b-lista" aria-label="Resultado de cada prueba"></ul>
+<details class="m14b-det" hidden><summary>Ver el informe completo de pytest</summary><pre class="m14b-pre m14b-salida"></pre></details>
+<div class="readout texto" aria-live="polite" style="margin-top:10px"><span class="m14b-lectura">Así está la caja antes del pedido de Amparo. Corre las pruebas: todas deberían pasar.</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Todas las pruebas, y las de la regla vieja</h3></div><p>Vas a correr las 20 pruebas de la caja, después todas las del proyecto, y por último las pruebas de antes del cambio. Necesitas pytest (<code>py -m pip install -r requirements.txt</code> en Windows, <code>python3 -m pip install -r requirements.txt</code> en macOS y Linux). Abre una terminal en la carpeta <code>caja-tienda</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py -m pytest cap14_proyecto_final</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py -m pytest</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py -m pytest cap14_proyecto_final/rojo_requisito_viejo.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m pytest cap14_proyecto_final</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m pytest</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m pytest cap14_proyecto_final/rojo_requisito_viejo.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre las pruebas de la caja y cuenta los puntos.</span></li><li><span>Corre <code>pytest</code> solo, sin nombrar carpeta, y mira cuántas pruebas encuentra.</span></li><li><span>Corre el archivo de la regla vieja y lee las dos líneas <code>E</code>.</span></li></ol><p><b>Qué observar:</b> el primer comando da <code>20 passed</code>. El segundo junta las pruebas de todo el proyecto, las de este capítulo y las del 13, y da un número mayor. El tercero da <code>2 failed, 2 passed</code>: <code>test_tres_cafes</code> con <code>assert 10.26 == 11.4</code> y <code>test_seis_cafes</code> con <code>assert 19.49 == 21.66</code>. Son las pruebas que vigilaban la regla de antes, enfrentadas a la caja de ahora: no hay un error que arreglar en <code>caja.py</code>, hay dos pruebas que actualizar.</p></div></section>
+<section><h2>Pedirle a un asistente que mejore el programa y revisar con trazas y pruebas lo que propone</h2><div class="prose"><p>Hoy mucha gente programa con un asistente al lado. Sirve, y mucho, siempre que quien programa sepa revisar lo que el asistente le da.</p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina que Amparo contrata a un ayudante nuevo, rapidísimo y muy seguro de sí mismo. Le pide que pase en limpio el cuaderno, y en una hora lo tiene listo, prolijo y con buena letra. Amparo no lo guarda sin mirarlo: suma un par de columnas a mano y revisa las ventas del día más grande. Si encuentra un error, se lo muestra, y el ayudante lo corrige. El ayudante no tiene mala intención: escribe con la misma seguridad cuando acierta que cuando se equivoca.</p></div><div class="prose"><p>Un <b>asistente de programación con inteligencia artificial</b> (<i>AI coding assistant</i>) es un programa que escribe, explica o cambia código a partir de lo que le pides en lenguaje común. Son ejemplos públicos GitHub Copilot, ChatGPT, Claude y Gemini, y muchos editores, como VS Code, ya traen uno integrado. Escribe código que parece correcto, y muchas veces lo es. Pero no siempre, y lo que escribe mal se ve igual de seguro que lo que escribe bien.</p><p>Supón que le pides: «haz más corta esta función <code>calcular_monto</code>», y te propone esto (es un ejemplo escrito para este curso, del tipo de error que estas herramientas cometen, no la respuesta de un producto en particular):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def calcular_monto(precio, cantidad):</span>
+<span class="ln">    descuento = 0.10 if cantidad &gt; 3 else 0</span>
+<span class="ln">    monto = precio * cantidad * (1 - descuento)</span>
+<span class="ln">    return round(monto * 0.95 if monto &gt; 20 else monto, 2)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Son tres líneas en lugar de seis, y se leen bien. La forma <code>a if condición else b</code> es nueva: es un <code>if</code> corto que Python permite dentro de una expresión, y vale <code>a</code> si la condición es verdadera y <code>b</code> si no. ¿La aceptas? El método tiene cuatro pasos:</p><ol class="steps"><li><span><b>Leerla entera.</b> Si hay una línea que no entiendes, no la aceptes todavía: pídele al asistente que te la explique. Código que no entiendes es código que no vas a poder arreglar.</span></li><li><span><b>Correr las pruebas.</b> Con las 6 pruebas de <code>calcular_monto</code>, esta versión da <code>2 failed, 4 passed</code>. Fallan <code>test_desde_20_lleva_5_por_ciento</code>, con <code>assert 20.0 == 19.0</code>, y <code>test_tres_unidades_llevan_10_por_ciento</code>, con <code>assert 11.4 == 10.26</code>. Las pruebas de borde atraparon lo que la lectura dejó pasar.</span></li><li><span><b>Seguir con una traza el caso que falla</b>, como en el capítulo 6. Para 3 cafés:</span></li></ol><div class="tbl"><table><thead><tr><th>Línea</th><th><code>precio</code></th><th><code>cantidad</code></th><th><code>descuento</code></th><th><code>monto</code></th></tr></thead><tbody><tr><td><code>descuento = 0.10 if cantidad &gt; 3 else 0</code></td><td>3.8</td><td>3</td><td>0</td><td></td></tr><tr><td><code>monto = precio * cantidad * (1 - descuento)</code></td><td>3.8</td><td>3</td><td>0</td><td>11.4 (más exactamente, 11.399999999999999)</td></tr><tr><td><code>return round(monto * 0.95 if monto &gt; 20 else monto, 2)</code></td><td>3.8</td><td>3</td><td>0</td><td>devuelve 11.4</td></tr></tbody></table></div><p>La traza muestra dónde está el error: con 3 unidades, <code>cantidad &gt; 3</code> es falso y el descuento queda en 0. El asistente cambió <code>&gt;=</code> por <code>&gt;</code>, dos veces: también en <code>monto &gt; 20</code>, y por eso falla la prueba de los 20 USD justos.</p><ol class="steps" start="4" style="counter-reset:st 3"><li><span><b>Decidir.</b> Con pruebas en rojo, la propuesta no entra. Puedes corregir los dos <code>&gt;</code> tú mismo, o pegarle al asistente el informe de pytest y pedirle que lo arregle; después, otra vez el paso 2. Se acepta solo lo que pasa todas las pruebas y entiendes línea por línea.</span></li></ol></div><figure class="fig fig-flujo" id="14-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:720px" role="img" aria-label="Revisar lo que propone un asistente, en un flujo de arriba abajo. Pedido al asistente lleva a propuesta. Primer rombo: ¿entiendo cada línea?; si no, una flecha vuelve al asistente: pídele que la explique. Después, correr las pruebas; rombo: ¿todo verde?; si no, traza del caso que falla y, desde ahí, corregir o devolverle el informe de pytest, que vuelve a la propuesta. Si todo está en verde y se entiende, aceptar. Al costado, el ejemplo de la caja: la propuesta de tres líneas da 2 failed, 4 passed, y la traza de 3 cafés muestra descuento igual a 0, porque compara con mayor en lugar de mayor o igual.">
+<defs>
+<marker id="m14d6-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+<marker id="m14d6-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker>
+</defs>
+<rect x="150" y="14" width="200" height="36" rx="18" class="c-tra"/>
+<text x="250" y="37" class="t t-s t-b k-tra" text-anchor="middle">pedido al asistente</text>
+<path d="M250 50V68" class="ln" style="stroke-width:1.6" marker-end="url(#m14d6-f)"/>
+<rect x="160" y="72" width="180" height="34" rx="6" class="caja"/>
+<text x="250" y="94" class="t t-s" text-anchor="middle">propuesta</text>
+<path d="M250 106V124" class="ln" style="stroke-width:1.6" marker-end="url(#m14d6-f)"/>
+<path d="M250 128L340 160L250 192L160 160Z" class="caja"/>
+<text x="250" y="164" class="t t-s" text-anchor="middle">¿entiendo cada línea?</text>
+<path d="M160 160H70V32H146" class="s-warm" style="stroke-width:1.6;fill:none" marker-end="url(#m14d6-w)"/>
+<text x="64" y="90" class="t t-s k-warm" text-anchor="end">no:</text>
+<text x="64" y="106" class="t t-s k-warm" text-anchor="end">pídele que</text>
+<text x="64" y="122" class="t t-s k-warm" text-anchor="end">la explique</text>
+<path d="M250 192V212" class="ln" style="stroke-width:1.6" marker-end="url(#m14d6-f)"/>
+<text x="258" y="208" class="t t-s t-m">sí</text>
+<rect x="160" y="216" width="180" height="34" rx="6" class="c-red"/>
+<text x="250" y="238" class="t t-s k-red" text-anchor="middle">correr las pruebas</text>
+<path d="M250 250V268" class="ln" style="stroke-width:1.6" marker-end="url(#m14d6-f)"/>
+<path d="M250 272L330 302L250 332L170 302Z" class="caja"/>
+<text x="250" y="306" class="t t-s" text-anchor="middle">¿todo verde?</text>
+<path d="M330 302H396" class="s-warm" style="stroke-width:1.6;fill:none" marker-end="url(#m14d6-w)"/>
+<text x="344" y="294" class="t t-s k-warm">no</text>
+<rect x="400" y="285" width="190" height="34" rx="6" class="caja s-warm" style="stroke-width:2"/>
+<text x="495" y="307" class="t t-s k-warm" text-anchor="middle">traza del caso que falla</text>
+<path d="M495 285V250" class="s-warm" style="stroke-width:1.6;fill:none" marker-end="url(#m14d6-w)"/>
+<rect x="400" y="196" width="190" height="50" rx="6" class="caja s-warm" style="stroke-width:2"/>
+<text x="495" y="217" class="t t-s k-warm" text-anchor="middle">corregir, o devolverle</text>
+<text x="495" y="235" class="t t-s k-warm" text-anchor="middle">el informe de pytest</text>
+<path d="M495 196V89H344" class="s-warm" style="stroke-width:1.6;fill:none" marker-end="url(#m14d6-w)"/>
+<path d="M250 332V362" class="ln" style="stroke-width:1.6" marker-end="url(#m14d6-f)"/>
+<text x="258" y="352" class="t t-s t-m">sí</text>
+<rect x="150" y="366" width="200" height="40" rx="20" class="c-enl" style="stroke-width:2"/>
+<text x="250" y="391" class="t t-b k-enl" text-anchor="middle">aceptar</text>
+<text x="250" y="430" class="t t-s t-m" text-anchor="middle">solo lo que entiendes y pasa todas las pruebas</text>
+<rect x="630" y="40" width="250" height="400" rx="10" class="caja"/>
+<text x="646" y="64" class="t t-xs t-m">EL EJEMPLO DE LA CAJA</text>
+<text x="646" y="90" class="t t-s t-b">La propuesta, en 3 líneas:</text>
+<text x="646" y="110" class="t t-s t-mono">descuento = 0.10 if</text>
+<text x="646" y="126" class="t t-s t-mono" xml:space="preserve">    cantidad &gt; 3 else 0</text>
+<text x="646" y="142" class="t t-s t-mono t-m">…</text>
+<text x="646" y="158" class="t t-s t-mono">… if monto &gt; 20 …</text>
+<text x="646" y="190" class="t t-s t-b">Las pruebas:</text>
+<text x="646" y="210" class="t t-s t-mono k-warm">2 failed, 4 passed</text>
+<text x="646" y="228" class="t t-s t-m">fallan el borde de 20 USD</text>
+<text x="646" y="244" class="t t-s t-m">y el de 3 unidades</text>
+<text x="646" y="276" class="t t-s t-b">La traza de 3 cafés:</text>
+<text x="646" y="296" class="t t-s t-mono">cantidad = 3</text>
+<text x="646" y="312" class="t t-s t-mono k-warm">descuento = 0</text>
+<text x="646" y="328" class="t t-s t-mono">monto = 11.4</text>
+<text x="646" y="360" class="t t-s t-b">La causa:</text>
+<text x="646" y="380" class="t t-s"><tspan class="t-mono">&gt;</tspan> en lugar de <tspan class="t-mono">&gt;=</tspan>, dos veces</text>
+<text x="646" y="408" class="t t-s t-m">con los dos <tspan class="t-mono">&gt;=</tspan>: 6 passed</text>
+</svg></div><figcaption><b>Revisar lo que propone un asistente.</b> Un flujo de arriba abajo. «Pedido al asistente» lleva a «propuesta». Primer rombo: «¿entiendo cada línea?»; si no, una flecha vuelve al asistente con «pídele que la explique». Segundo paso: «correr las pruebas»; rombo «¿todo verde?»; si no, «traza del caso que falla» y, desde ahí, «corregir o devolverle el informe de pytest», que vuelve a la propuesta. Si todo está en verde y se entiende, «aceptar». Al costado, el ejemplo de la caja: la propuesta de tres líneas da <code>2 failed, 4 passed</code>, y la traza de 3 cafés muestra <code>descuento = 0</code>.</figcaption></figure><div class="prose"><p>Fíjate en lo que hizo posible la revisión: las pruebas ya estaban. Sin ellas, la versión corta habría parecido mejor, y la diferencia habría aparecido semanas después, en una venta de 20 USD justos que no llevó su descuento. Un asistente vuelve más rápido a quien ya sabe especificar, probar y leer una traza; a quien no sabe, lo vuelve más rápido para equivocarse. Hay una precaución más: lo que le pegas a un asistente en línea sale de tu computadora, así que nunca le pegues contraseñas, datos de clientes ni código que tu empresa no permita compartir. Cómo se trabaja con un asistente en un proyecto de verdad está en <a href="https://aaramirez.github.io/desarrollo-de-aplicaciones/11-programar-con-ia.html" target="_blank" rel="noopener">«Programar con IA»</a>, de «Ingeniería de software».</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Pon a prueba la propuesta del asistente</h3></div><p>Vas a pegar la propuesta del asistente en el laboratorio «Un cambio de requisito» y a correr las pruebas.</p><ol class="steps"><li><span>En el laboratorio de la sección anterior, pulsa «2. Actualizar las pruebas al requisito nuevo»: las pruebas quedan con la regla del 10 % por cantidad.</span></li><li><span>Borra todo el código del recuadro <code>caja.py</code> y pega la propuesta del asistente, las cuatro líneas que empiezan con <code>def calcular_monto</code>.</span></li><li><span>Pulsa «Correr las pruebas» y lee las dos pruebas rojas.</span></li><li><span>En el código pegado, cambia los dos <code>&gt;</code> por <code>&gt;=</code> y vuelve a correr.</span></li></ol><p><b>Qué observar:</b> con la propuesta tal cual, 4 pasan y 2 fallan: <code>test_desde_20_lleva_5_por_ciento</code> (<code>assert 20.0 == 19.0</code>) y <code>test_tres_unidades_llevan_10_por_ciento</code> (<code>assert 11.4 == 10.26</code>). Con los dos <code>&gt;=</code>, las 6 pasan: la versión corta ahora cumple la especificación, y puedes decidir si te gusta más que la larga. Las pruebas no dicen cuál es más clara de leer; eso lo decides tú.</p></div></section>
+<section><h2>Lo que sigue: elegir un lenguaje y su curso (Python, JavaScript, Go o Rust)</h2><div class="prose"><p>Terminaste el curso. Lo que aprendiste no es Python: es lo que todos los lenguajes tienen en común. Python fue el vehículo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Quien aprende a manejar en un carro puede manejar otro: el tablero cambia, las palancas están en otro lugar, pero frenar antes de la curva, mirar los espejos y respetar el semáforo son lo mismo en todos. Aprender un segundo lenguaje se parece más a cambiar de carro que a aprender a manejar otra vez.</p></div><div class="prose"><p>Esta tabla pone lado a lado algunas ideas del curso en los cuatro lenguajes que siguen. Cambia la forma de escribirlas; la idea es la misma.</p><div class="tbl"><table><thead><tr><th>Idea</th><th>Python</th><th>JavaScript</th><th>Go</th><th>Rust</th></tr></thead><tbody><tr><td>Variable</td><td><code>total = 0</code></td><td><code>let total = 0;</code></td><td><code>total := 0</code></td><td><code>let mut total = 0;</code></td></tr><tr><td>Decisión</td><td><code>if monto &gt;= 20:</code></td><td><code>if (monto &gt;= 20) {</code></td><td><code>if monto &gt;= 20 {</code></td><td><code>if monto &gt;= 20.0 {</code></td></tr><tr><td>Bucle por cada elemento</td><td><code>for v in ventas:</code></td><td><code>for (const v of ventas) {</code></td><td><code>for _, v := range ventas {</code></td><td><code>for v in &amp;ventas {</code></td></tr><tr><td>Función</td><td><code>def total(ventas):</code></td><td><code>function total(ventas) {</code></td><td><code>func total(ventas []float64) float64 {</code></td><td><code>fn total(ventas: &amp;[f64]) -&gt; f64 {</code></td></tr><tr><td>Prueba</td><td><code>def test_…():</code> con pytest</td><td><code>test("…", () =&gt; {…})</code></td><td><code>func TestX(t *testing.T)</code></td><td><code>#[test] fn …()</code></td></tr></tbody></table></div><p>¿Cuál sigue? Depende de lo que quieras construir:</p><ul><li><b>Python</b>, si quieres seguir con el mismo lenguaje: automatizar tareas, analizar datos, inteligencia artificial y servidores. Su curso entra en lo propio de Python, como las listas y los diccionarios a fondo, las excepciones, los entornos virtuales y pip: <a href="https://aaramirez.github.io/programacion-python/temario.html" target="_blank" rel="noopener">«Programación en Python»</a>.</li><li><b>JavaScript</b>, si te interesa la web: es el lenguaje que corre en todos los navegadores, y con Node.js también en servidores: <a href="https://aaramirez.github.io/javascript/temario.html" target="_blank" rel="noopener">«JavaScript»</a>.</li><li><b>Go</b>, si te interesan los servicios y las herramientas de infraestructura: un lenguaje compilado y simple, muy usado en la nube: <a href="https://aaramirez.github.io/go/temario.html" target="_blank" rel="noopener">«Go»</a>.</li><li><b>Rust</b>, si quieres velocidad y control de la memoria sin sus errores típicos: <a href="https://aaramirez.github.io/rust/temario.html" target="_blank" rel="noopener">«Rust»</a>.</li></ul><p>Si lo que te picó fue la eficiencia de los algoritmos, sigue con <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">«Algoritmos y estructuras de datos»</a>; si fue cómo trabaja un equipo que construye software, con <a href="https://aaramirez.github.io/desarrollo-de-aplicaciones/temario.html" target="_blank" rel="noopener">«Ingeniería de software»</a>, que empieza donde termina este capítulo.</p></div><div class="ml"><b>En la práctica</b><p><b>Así se construye el software de verdad.</b> El ciclo de este capítulo no es un ejercicio escolar: es el de cualquier equipo. Alguien del negocio escribe lo que necesita, como Amparo. El equipo lo parte en tareas pequeñas, cada una con su función o su módulo. Cada cambio llega con sus pruebas, y otra persona lo revisa antes de mezclarlo: lee el código, corre las pruebas y pregunta lo que no entiende, igual que con la propuesta del asistente. Un servidor de integración continua corre todas las pruebas con cada cambio. Y los requisitos cambian todo el tiempo: el descuento por cantidad de Amparo es la versión pequeña de lo que en una empresa llega cada semana. Las pruebas son las que permiten cambiar rápido sin romper lo que ya funcionaba.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Pensar, dividir, escribir, probar: el ciclo de cualquier programa, en cualquier lenguaje.</b> Todo programa empieza por un enunciado en palabras, que se lee como entrada, proceso y salida. El análisis descendente lo parte en un árbol de funciones, cada una con una tarea y un nombre que la dice, repartidas en módulos según de qué se ocupan; calcular y mostrar quedan separados. Los datos se eligen según su uso: el inventario como una lista de registros que se consulta y se corrige, y las ventas como una lista que solo crece. Los errores se prevén uno por uno, y la regla es rechazar sin cambiar nada: primero se comprueba todo, y solo al final se modifican los datos. Las funciones lanzan errores con mensajes claros, y el programa de arriba de todo decide qué hacer con ellos. Las pruebas, independientes y elegidas en las tres familias, cuidan cada función; cuando un requisito cambia, la pregunta ante cada prueba roja es si todavía dice lo que se quiere. Lo que propone un asistente se acepta solo si lo entiendes y pasa las pruebas, y una traza muestra por qué falla cuando falla. Y nada de esto es de Python: es lo que vas a usar en el próximo lenguaje.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué <code>registrar_venta</code> anota la venta en la lista al final, y no al principio?</summary><p>Para rechazar sin cambiar nada: si un paso anterior falla (el producto no existe o no alcanza), la venta nunca se anota y el inventario no se toca. Anotada primero, el reporte contaría una venta que no ocurrió.</p></details><details><summary>¿Por qué el inventario lo arma una función, <code>inventario_inicial</code>, y no una variable fija?</summary><p>Porque cada llamada devuelve un inventario nuevo, con las existencias del principio. Así cada prueba empieza su propio día y no depende de lo que vendieron las otras.</p></details><details><summary>¿Por qué <code>texto_del_reporte</code> devuelve el texto en lugar de imprimirlo?</summary><p>Para separar calcular de mostrar: lo que devuelve se puede comparar en una prueba, y el mismo texto puede ir a la pantalla, a una página o a un ticket sin cambiar los cálculos.</p></details><details><summary>Con la regla nueva, <code>test_tres_cafes</code> esperaba 11,40 y falla. ¿Hay que arreglar <code>calcular_monto</code>?</summary><p>No. La prueba vigilaba la regla vieja; el requisito cambió y la prueba debe cambiar con él, para esperar 10,26. Se arregla el código solo cuando la prueba dice algo que todavía se quiere.</p></details><details><summary>¿Cuánto paga quien compra 6 cafés con las dos reglas, y en qué orden se aplican?</summary><p>19,49 USD. Primero el 10 % por cantidad (22,80 pasa a 20,52) y después, como lo que queda llega a 20 USD, el 5 % (20,52 pasa a 19,49).</p></details><details><summary>La propuesta del asistente se lee bien y es más corta. ¿Qué dos cosas tiene que cumplir para aceptarla?</summary><p>Que la entiendas línea por línea y que pase todas las pruebas. La del ejemplo falla dos, porque cambió <code>&gt;=</code> por <code>&gt;</code>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la revisión de código (<i>code review</i>) y qué miran los equipos cuando revisan un cambio ajeno?<small>Pista: busca «code review buenas prácticas» o la guía de revisión de código de Google.</small></li><li>¿Qué son las historias de usuario y en qué se parecen al enunciado de Amparo?<small>Pista: busca «historia de usuario criterios de aceptación».</small></li><li>¿Qué es una transacción en una base de datos y qué tiene que ver con «rechazar sin cambiar nada»?<small>Pista: busca «transacción ACID atomicidad».</small></li><li>¿Cómo genera código un asistente de programación y por qué puede equivocarse con tanta seguridad?<small>Pista: busca «modelos de lenguaje alucinaciones código».</small></li><li>¿Por qué los sistemas que manejan dinero no guardan los montos como números reales y qué usan en su lugar?<small>Pista: busca «decimal Python dinero» o «centavos enteros».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener">El tutorial de Python <small>el tutorial oficial, para seguir con Python después de este curso, en español</small></a><a class="vid" href="https://developer.mozilla.org/es/docs/Learn_web_development/Core/Scripting" target="_blank" rel="noopener">Primeros pasos con JavaScript <small>el módulo de MDN para empezar con JavaScript en el navegador, en español</small></a><a class="vid" href="https://go.dev/tour/" target="_blank" rel="noopener">Un recorrido por Go <small>el tour interactivo oficial de Go, que corre en el navegador, en inglés</small></a><a class="vid" href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener">El libro de Rust <small>el libro oficial del lenguaje, con un capítulo sobre cómo escribir pruebas, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="14-lab-1"]');
+  if(!raiz)return;
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const $=s=>raiz.querySelector(s);
+  const INVENTARIO=/*@INVENTARIO_PY*/String.raw`"""El inventario de Tienda Amparo: los productos, sus precios y sus existencias.
+
+El inventario es una lista de registros, uno por producto, como en el capítulo 9: código, nombre, precio en USD
+y existencias. Las pruebas están en test_inventario.py.
+"""
+
+EXISTENCIAS_MINIMAS = 5  # por debajo de esto, hay que reponer
+
+
+def inventario_inicial():
+    """Un inventario nuevo con los 8 productos de la tienda. Cada llamada devuelve uno nuevo."""
+    return [
+        {"codigo": "P01", "nombre": "Pan", "precio": 0.25, "existencias": 120},
+        {"codigo": "P02", "nombre": "Leche", "precio": 1.10, "existencias": 30},
+        {"codigo": "P03", "nombre": "Huevos (docena)", "precio": 2.40, "existencias": 15},
+        {"codigo": "P04", "nombre": "Arroz (kilo)", "precio": 1.35, "existencias": 40},
+        {"codigo": "P05", "nombre": "Café (250 g)", "precio": 3.80, "existencias": 12},
+        {"codigo": "P06", "nombre": "Azúcar (kilo)", "precio": 1.20, "existencias": 25},
+        {"codigo": "P07", "nombre": "Jabón", "precio": 0.90, "existencias": 20},
+        {"codigo": "P08", "nombre": "Gaseosa (2 litros)", "precio": 1.75, "existencias": 18},
+    ]
+
+
+def buscar_producto(inventario, codigo):
+    """El registro del producto con ese código (búsqueda lineal, como en el capítulo 10).
+
+    Si el código no existe, lanza ValueError.
+    """
+    for producto in inventario:
+        if producto["codigo"] == codigo:
+            return producto
+    raise ValueError("no existe el producto " + codigo)
+
+
+def descontar(inventario, codigo, cantidad):
+    """Resta la cantidad vendida de las existencias del producto.
+
+    Supone: cantidad es un entero mayor que 0. Si el producto no existe o no alcanzan las existencias,
+    lanza ValueError y no cambia nada.
+    """
+    producto = buscar_producto(inventario, codigo)
+    if cantidad > producto["existencias"]:
+        raise ValueError("no alcanza: quedan " + str(producto["existencias"]) + " de " + producto["nombre"])
+    producto["existencias"] = producto["existencias"] - cantidad
+
+
+def por_reponer(inventario):
+    """Los registros de los productos con existencias por debajo del mínimo, en el orden del inventario."""
+    bajos = []
+    for producto in inventario:
+        if producto["existencias"] < EXISTENCIAS_MINIMAS:
+            bajos.append(producto)
+    return bajos
+`;
+  const CAJA=/*@CAJA_PY*/String.raw`"""La caja de Tienda Amparo: registrar ventas, calcular el monto y armar el reporte del día.
+
+Usa inventario.py para los productos. Las ventas del día son una lista de registros, uno por venta, con el
+código, la cantidad y el monto. Las pruebas están en test_caja.py.
+"""
+from inventario import buscar_producto, descontar, por_reponer
+
+MINIMO_PARA_DESCUENTO = 20  # USD: desde este monto, la venta lleva 5 % de descuento
+DESCUENTO = 0.05
+CANTIDAD_PARA_DESCUENTO = 3  # unidades del mismo producto: desde aquí, 10 % de descuento
+DESCUENTO_POR_CANTIDAD = 0.10
+
+
+def calcular_monto(precio, cantidad):
+    """Lo que paga el cliente por una cantidad de un producto.
+
+    Primero, el 10 % por cantidad si son 3 unidades o más. Después, el 5 % si lo que queda llega a 20 USD.
+    Devuelve el monto redondeado a dos decimales.
+    """
+    monto = precio * cantidad
+    if cantidad >= CANTIDAD_PARA_DESCUENTO:
+        monto = monto * (1 - DESCUENTO_POR_CANTIDAD)
+    if monto >= MINIMO_PARA_DESCUENTO:
+        monto = monto * (1 - DESCUENTO)
+    return round(monto, 2)
+
+
+def registrar_venta(inventario, ventas, codigo, cantidad):
+    """Registra una venta: calcula el monto, baja el inventario y agrega el registro a ventas.
+
+    Supone: cantidad es un entero. Lanza ValueError si la cantidad es 0 o menos, si el producto no existe
+    o si no alcanzan las existencias; en esos casos no cambia nada. Devuelve el monto.
+    """
+    if cantidad <= 0:
+        raise ValueError("la cantidad debe ser mayor que 0")
+    producto = buscar_producto(inventario, codigo)
+    monto = calcular_monto(producto["precio"], cantidad)
+    descontar(inventario, codigo, cantidad)
+    ventas.append({"codigo": codigo, "cantidad": cantidad, "monto": monto})
+    return monto
+
+
+def resumen(montos):
+    """Número de ventas, total, mayor, menor y promedio de una lista de montos (0 si está vacía)."""
+    if len(montos) == 0:
+        return {"ventas": 0, "total": 0, "mayor": 0, "menor": 0, "promedio": 0}
+    total = round(sum(montos), 2)
+    return {"ventas": len(montos), "total": total, "mayor": max(montos), "menor": min(montos),
+            "promedio": round(total / len(montos), 2)}
+
+
+def reporte_del_dia(ventas, inventario):
+    """El resumen de las ventas del día y los productos por reponer."""
+    montos = []
+    for venta in ventas:
+        montos.append(venta["monto"])
+    reporte = resumen(montos)
+    reporte["por_reponer"] = por_reponer(inventario)
+    return reporte
+
+
+def texto_del_reporte(reporte):
+    """El reporte listo para mostrar, una línea por dato. No imprime: devuelve el texto."""
+    lineas = [
+        "Reporte del día",
+        "Ventas: " + str(reporte["ventas"]),
+        f"Total: {reporte['total']:.2f} USD",
+        f"Mayor: {reporte['mayor']:.2f} USD",
+        f"Menor: {reporte['menor']:.2f} USD",
+        f"Promedio: {reporte['promedio']:.2f} USD",
+    ]
+    for producto in reporte["por_reponer"]:
+        lineas.append("Reponer: " + producto["nombre"] + ", quedan " + str(producto["existencias"]))
+    return "\n".join(lineas)
+`;
+  const T_INVENTARIO=/*@TEST_INVENTARIO_PY*/String.raw`"""Las pruebas de inventario.py. Desde la raíz del proyecto: python -m pytest cap14_proyecto_final"""
+import pytest
+
+from inventario import buscar_producto, descontar, inventario_inicial, por_reponer
+
+
+def test_el_inventario_tiene_los_8_productos():
+    inventario = inventario_inicial()
+    assert len(inventario) == 8
+    assert inventario[4] == {"codigo": "P05", "nombre": "Café (250 g)", "precio": 3.80, "existencias": 12}
+
+
+def test_cada_inventario_es_nuevo():
+    primero = inventario_inicial()
+    descontar(primero, "P01", 10)
+    assert buscar_producto(inventario_inicial(), "P01")["existencias"] == 120
+
+
+def test_buscar_un_producto_que_no_existe():
+    with pytest.raises(ValueError):
+        buscar_producto(inventario_inicial(), "P09")
+
+
+def test_descontar_baja_las_existencias():
+    inventario = inventario_inicial()
+    descontar(inventario, "P05", 3)
+    assert buscar_producto(inventario, "P05")["existencias"] == 9
+
+
+def test_descontar_todo_lo_que_hay():
+    inventario = inventario_inicial()
+    descontar(inventario, "P05", 12)
+    assert buscar_producto(inventario, "P05")["existencias"] == 0
+
+
+def test_si_no_alcanza_no_cambia_nada():
+    inventario = inventario_inicial()
+    with pytest.raises(ValueError):
+        descontar(inventario, "P05", 13)
+    assert buscar_producto(inventario, "P05")["existencias"] == 12
+
+
+def test_por_reponer_en_el_borde():
+    inventario = inventario_inicial()
+    descontar(inventario, "P05", 7)  # quedan 5: todavía no
+    assert por_reponer(inventario) == []
+    descontar(inventario, "P05", 1)  # quedan 4: hay que reponer
+    assert por_reponer(inventario) == [buscar_producto(inventario, "P05")]
+`;
+  const T_CAJA=/*@TEST_CAJA_PY*/String.raw`"""Las pruebas de caja.py. Desde la raíz del proyecto: python -m pytest cap14_proyecto_final"""
+import pytest
+
+from caja import calcular_monto, registrar_venta, reporte_del_dia, resumen
+from inventario import buscar_producto, inventario_inicial
+
+
+# calcular_monto: el caso normal, los bordes y los dos descuentos
+def test_sin_descuento():
+    assert calcular_monto(1.10, 2) == 2.20
+
+
+def test_desde_20_lleva_5_por_ciento():
+    assert calcular_monto(10.00, 2) == 19.00
+
+
+def test_un_centavo_debajo_de_20():
+    assert calcular_monto(9.99, 2) == 19.98
+
+
+def test_dos_unidades_sin_descuento_por_cantidad():
+    assert calcular_monto(3.80, 2) == 7.60
+
+
+def test_tres_unidades_llevan_10_por_ciento():
+    assert calcular_monto(3.80, 3) == 10.26
+
+
+def test_los_dos_descuentos():
+    assert calcular_monto(3.80, 6) == 19.49
+
+
+# registrar_venta: lo que cambia y lo que no cambia si algo sale mal
+def test_registrar_venta_baja_el_inventario():
+    inventario, ventas = inventario_inicial(), []
+    monto = registrar_venta(inventario, ventas, "P05", 3)
+    assert monto == 10.26
+    assert buscar_producto(inventario, "P05")["existencias"] == 9
+    assert ventas == [{"codigo": "P05", "cantidad": 3, "monto": 10.26}]
+
+
+def test_cantidad_cero_se_rechaza():
+    inventario, ventas = inventario_inicial(), []
+    with pytest.raises(ValueError):
+        registrar_venta(inventario, ventas, "P02", 0)
+    assert ventas == []
+
+
+def test_producto_que_no_existe():
+    with pytest.raises(ValueError):
+        registrar_venta(inventario_inicial(), [], "P09", 1)
+
+
+def test_si_no_alcanza_no_se_registra():
+    inventario, ventas = inventario_inicial(), []
+    with pytest.raises(ValueError):
+        registrar_venta(inventario, ventas, "P05", 13)
+    assert buscar_producto(inventario, "P05")["existencias"] == 12
+    assert ventas == []
+
+
+# resumen y reporte del día
+def test_resumen_del_dia_de_ejemplo():
+    datos = resumen([12.50, 3.75, 8.20, 1.10, 25.00, 4.60])
+    assert datos == {"ventas": 6, "total": 55.15, "mayor": 25.00, "menor": 1.10, "promedio": 9.19}
+
+
+def test_resumen_sin_ventas():
+    assert resumen([]) == {"ventas": 0, "total": 0, "mayor": 0, "menor": 0, "promedio": 0}
+
+
+def test_reporte_avisa_lo_que_hay_que_reponer():
+    inventario, ventas = inventario_inicial(), []
+    registrar_venta(inventario, ventas, "P05", 3)
+    registrar_venta(inventario, ventas, "P05", 6)
+    reporte = reporte_del_dia(ventas, inventario)
+    assert reporte["ventas"] == 2
+    assert reporte["total"] == 29.75
+    assert len(reporte["por_reponer"]) == 1
+    assert reporte["por_reponer"][0]["codigo"] == "P05"
+`;
+  const REGLA='    if cantidad >= CANTIDAD_PARA_DESCUENTO:\n        monto = monto * (1 - DESCUENTO_POR_CANTIDAD)\n';
+  const VIEJAS=[['def test_tres_unidades_llevan_10_por_ciento():\n    assert calcular_monto(3.80, 3) == 10.26','def test_tres_cafes():\n    assert calcular_monto(3.80, 3) == 11.40'],
+    ['def test_los_dos_descuentos():\n    assert calcular_monto(3.80, 6) == 19.49','def test_seis_cafes():\n    assert calcular_monto(3.80, 6) == 21.66'],
+    ['    assert monto == 10.26','    assert monto == 11.40'],['"monto": 10.26}','"monto": 11.40}'],
+    ['    assert reporte["total"] == 29.75','    assert reporte["total"] == 33.06']];
+  const DEL_TEXTO=[['P02',2],['P05',3],['P03',9],['P05',6],['P01',10],['P05',5],['P09',1],['P07',0]];
+  const PRODUCTOS=[['P01','Pan',0.25,120],['P02','Leche',1.10,30],['P03','Huevos (docena)',2.40,15],['P04','Arroz (kilo)',1.35,40],
+    ['P05','Café (250 g)',3.80,12],['P06','Azúcar (kilo)',1.20,25],['P07','Jabón',0.90,20],['P08','Gaseosa (2 litros)',1.75,18]];
+  const MAX={};PRODUCTOS.forEach(p=>{MAX[p[0]]=p[3];});
+  const sel=$('.m14a-prod'),cant=$('.m14a-cant'),regla=$('.m14a-cantidad'),lectura=$('.m14a-lectura'),est=$('.m14a-estado');
+  sel.innerHTML=PRODUCTOS.map(p=>'<option value="'+p[0]+'">'+p[0]+' · '+p[1]+' · '+p[2].toFixed(2)+'</option>').join('')+'<option value="P09">P09 · (no existe)</option>';
+  sel.value='P05';
+  let pedidos=[],anterior=null;
+  const caja=()=>regla.checked?CAJA:CAJA.replace(REGLA,'');
+  function pruebasCaja(){if(regla.checked)return T_CAJA;let t=T_CAJA;VIEJAS.forEach(v=>{t=t.replace(v[0],v[1]);});return t;}
+  const nombres=()=>(T_INVENTARIO+'\n'+pruebasCaja()).match(/^def (test_\w+)/gm).map(s=>s.slice(4));
+  function pintarPruebas(r){$('.m14a-lista').innerHTML=nombres().map(n=>{const e=r?r[n]:null;return '<li class="'+(e===undefined||e===null?'':(e?'m14a-ok':'m14a-mal'))+'">'+(e===undefined||e===null?'· ':(e?'✓ ':'✗ '))+n+'</li>';}).join('');}
+  function pintarInv(inv,cambio){
+    $('.m14a-inv').innerHTML=inv.map(p=>{const bajo=p.existencias<5;
+      return '<tr class="'+(bajo?'m14a-bajo ':'')+(cambio&&cambio.indexOf(p.codigo)>=0?'m14a-cambio':'')+'"><td>'+p.codigo+'</td><td class="m14a-nom">'+FP.esc(p.nombre)+'</td><td style="width:32%"><div class="m14a-barra"><i style="width:'+Math.round(100*p.existencias/MAX[p.codigo])+'%"></i></div></td><td class="m14a-num">'+p.existencias+(bajo?' ⚠':'')+'</td></tr>';}).join('');}
+  const DRIVER='\nimport json\n_inv = inventario_inicial()\n_ventas = []\n_res = []\nfor _c, _n in PEDIDOS:\n    try:\n        _res.append({"codigo": _c, "cantidad": _n, "monto": registrar_venta(_inv, _ventas, _c, _n)})\n    except ValueError as _e:\n        _res.append({"codigo": _c, "cantidad": _n, "error": str(_e)})\nprint(json.dumps({"inventario": _inv, "resultados": _res, "texto": texto_del_reporte(reporte_del_dia(_ventas, _inv))}))\n';
+  function programa(){return INVENTARIO+'\n'+caja().replace('from inventario import buscar_producto, descontar, por_reponer\n','')+'\nPEDIDOS = '+JSON.stringify(pedidos)+'\n'+DRIVER;}
+  async function correr(nuevo){
+    raiz.querySelectorAll('.btns button').forEach(b=>b.disabled=true);
+    try{
+      const r=await FP.correr(programa(),{},t=>{lectura.textContent=t;});
+      if(r.error){lectura.innerHTML='<span class="warn">El programa falló:</span> '+FP.esc(r.error.texto);return;}
+      const d=JSON.parse(r.salida);
+      const viejo=anterior?anterior.inventario:null;
+      const cambio=viejo?d.inventario.filter((p,i)=>p.existencias!==viejo[i].existencias).map(p=>p.codigo):[];
+      pintarInv(d.inventario,cambio);anterior=d;
+      $('.m14a-ventas').innerHTML=d.resultados.map(v=>v.error!==undefined?'<li class="m14a-no">'+v.codigo+' × '+v.cantidad+': rechazada ('+FP.esc(v.error)+')</li>':'<li>'+v.codigo+' × '+v.cantidad+' → '+v.monto.toFixed(2)+' USD</li>').join('');
+      $('.m14a-rep').textContent=d.resultados.length?d.texto:'Todavía no hay ventas.';
+      const u=d.resultados[d.resultados.length-1];
+      if(nuevo==='uno'&&u){
+        if(u.error!==undefined)lectura.innerHTML='<span class="warn">Venta rechazada:</span> '+FP.esc(u.error)+'. <code>registrar_venta</code> lanzó un <code>ValueError</code> antes de tocar nada: el inventario y la lista de ventas quedaron como estaban.';
+        else{const p=d.inventario.find(x=>x.codigo===u.codigo);
+          lectura.innerHTML='<span class="ok">'+u.codigo+' × '+u.cantidad+' → '+u.monto.toFixed(2)+' USD.</span> Quedan '+p.existencias+' de '+FP.esc(p.nombre)+'.'+(p.existencias<5?' <span class="warn">Por debajo de 5: el reporte avisa que hay que reponer.</span>':'')+(u.cantidad>=3&&regla.checked?' Lleva el 10 % por cantidad.':'')+(u.cantidad>=3&&!regla.checked?' Sin la regla nueva, 3 o más unidades no tienen descuento por cantidad.':'');}
+      }else if(nuevo==='ejemplo')lectura.innerHTML='Las ocho ventas del texto: cinco pasan y tres se rechazan (el café ya no alcanza, P09 no existe y una cantidad de 0). El total del día es '+(regla.checked?'53,64':'58,28')+' USD '+(regla.checked?'con':'sin')+' la regla nueva, y el café queda en 3: hay que reponer.';
+      else if(nuevo==='regla')lectura.innerHTML='Las mismas ventas, con la regla '+(regla.checked?'nueva: las de 3 unidades o más bajan un 10 %.':'vieja: sin descuento por cantidad.')+' El inventario no cambia: la regla toca el monto, no las existencias. Las pruebas también cambian de versión: córrelas otra vez.';
+    }catch(e){lectura.textContent=e.message;}
+    finally{raiz.querySelectorAll('.btns button').forEach(b=>b.disabled=false);}}
+  async function probar(){
+    const b=$('.m14a-probar');b.disabled=true;est.textContent='Preparando…';
+    try{
+      const py=await FP.cargar(t=>{est.textContent=t;});
+      py.runPython("import sys\nsys.modules.pop('inventario', None)");
+      const res=await FP.pruebas({'inventario.py':INVENTARIO,'caja.py':caja(),'test_inventario.py':T_INVENTARIO,'test_caja.py':pruebasCaja()},t=>{est.textContent=t;});
+      const mal={};res.salida.split('\n').forEach(l=>{const f=l.match(/^FAILED \S+::(test_\w+)/);if(f)mal[f[1]]=1;});
+      const r={};nombres().forEach(n=>{r[n]=!mal[n];});pintarPruebas(r);
+      const m=res.salida.match(/(\d+) passed/),f=res.salida.match(/(\d+) failed/);
+      est.textContent=(m?m[1]:0)+' pasaron, '+(f?f[1]:0)+' fallaron ('+(regla.checked?'con':'sin')+' la regla nueva).';
+    }catch(e){est.textContent=e.message;}
+    finally{b.disabled=false;}}
+  $('.m14a-reg').addEventListener('click',()=>{const n=parseInt(cant.value,10);
+    if(isNaN(n)){lectura.innerHTML='<span class="warn">Escribe una cantidad entera.</span>';return;}
+    pedidos.push([sel.value,n]);correr('uno');});
+  $('.m14a-ejemplo').addEventListener('click',()=>{pedidos=DEL_TEXTO.map(p=>p.slice());anterior=null;correr('ejemplo');});
+  $('.m14a-nuevo').addEventListener('click',()=>{pedidos=[];anterior=null;pintarInv(PRODUCTOS.map(p=>({codigo:p[0],nombre:p[1],existencias:p[3]})));$('.m14a-ventas').innerHTML='';$('.m14a-rep').textContent='Todavía no hay ventas.';lectura.textContent='Día nuevo: el inventario vuelve a como empezó.';});
+  regla.addEventListener('change',()=>{$('.m14a-cod').textContent=caja();pintarPruebas(null);est.textContent='Sin correr.';if(pedidos.length)correr('regla');});
+  $('.m14a-probar').addEventListener('click',probar);
+  $('.m14a-cod').textContent=caja();
+  pintarInv(PRODUCTOS.map(p=>({codigo:p[0],nombre:p[1],existencias:p[3]})));pintarPruebas(null);
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="14-lab-2"]');
+  if(!raiz)return;
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const $=s=>raiz.querySelector(s);
+  const CAB='MINIMO_PARA_DESCUENTO = 20  # USD\nDESCUENTO = 0.05\n';
+  const DEF='\n\ndef calcular_monto(precio, cantidad):\n    """Lo que paga el cliente por una cantidad de un producto."""\n    monto = precio * cantidad\n';
+  const FIN='    if monto >= MINIMO_PARA_DESCUENTO:\n        monto = monto * (1 - DESCUENTO)\n    return round(monto, 2)\n';
+  const CAB2=CAB+'CANTIDAD_PARA_DESCUENTO = 3  # unidades\nDESCUENTO_POR_CANTIDAD = 0.10\n';
+  const C={
+    vieja:CAB+DEF+FIN,
+    nueva:CAB2+DEF+'    if cantidad >= CANTIDAD_PARA_DESCUENTO:\n        monto = monto * (1 - DESCUENTO_POR_CANTIDAD)\n'+FIN,
+    mal:CAB2+DEF+'    if cantidad > CANTIDAD_PARA_DESCUENTO:\n        monto = monto * (1 - DESCUENTO_POR_CANTIDAD)\n'+FIN};
+  const COMUN='from caja import calcular_monto\n\n\ndef test_sin_descuento():\n    assert calcular_monto(1.10, 2) == 2.20\n\n\ndef test_desde_20_lleva_5_por_ciento():\n    assert calcular_monto(10.00, 2) == 19.00\n\n\ndef test_un_centavo_debajo_de_20():\n    assert calcular_monto(9.99, 2) == 19.98\n';
+  const T={
+    vieja:COMUN+'\n\ndef test_dos_cafes():\n    assert calcular_monto(3.80, 2) == 7.60\n\n\ndef test_tres_cafes():\n    assert calcular_monto(3.80, 3) == 11.40\n\n\ndef test_seis_cafes():\n    assert calcular_monto(3.80, 6) == 21.66\n',
+    nueva:COMUN+'\n\ndef test_dos_unidades_sin_descuento_por_cantidad():\n    assert calcular_monto(3.80, 2) == 7.60\n\n\ndef test_tres_unidades_llevan_10_por_ciento():\n    assert calcular_monto(3.80, 3) == 10.26\n\n\ndef test_los_dos_descuentos():\n    assert calcular_monto(3.80, 6) == 19.49\n'};
+  const LEE={
+    'vieja|vieja':'<span class="ok">Verde: 6 de 6.</span> Así estaba la caja antes del pedido de Amparo. Ahora pulsa «1. Cambiar calcular_monto» y vuelve a correr las pruebas.',
+    'nueva|vieja':'<span class="warn">Rojo en 2 de 6: test_tres_cafes y test_seis_cafes.</span> Estas dos pruebas vigilaban la regla vieja: esperaban 11,40 y 21,66, y la caja ahora da 10,26 y 19,49. No encontraron un error del código: avisan que el requisito cambió, y que ellas también deben cambiar. Fíjate en las otras cuatro: siguen en verde, así que el cambio no tocó lo que no debía (desde 20 USD sigue habiendo 5 %). Pulsa «2. Actualizar las pruebas».',
+    'nueva|nueva':'<span class="ok">Verde: 6 de 6, con el requisito nuevo.</span> Las pruebas nuevas vigilan el borde de la regla (2 unidades sin descuento, 3 con descuento) y la combinación de los dos descuentos: 6 cafés pagan 19,49. Prueba ahora «Un cambio mal hecho».',
+    'mal|nueva':'<span class="warn">Rojo en 1 de 6: test_tres_unidades_llevan_10_por_ciento.</span> Esta prueba no vigila una regla vieja: vigila la nueva, y falló porque el código está mal. Con <code>&gt;</code>, 3 unidades no llevan descuento (dan 11,40 y no 10,26). Esa es la diferencia que hay que aprender a ver: una prueba de la regla vieja se actualiza; una de la regla nueva que falla encontró un error, y se arregla el código.',
+    'mal|vieja':'<span class="warn">Rojo en 1 de 6: test_seis_cafes.</span> Curioso: test_tres_cafes sigue en verde, porque con <code>&gt;</code> 3 unidades se quedan sin descuento, como en la regla vieja. Con las pruebas viejas, el error del borde pasa sin que nadie lo vea. Pulsa «2. Actualizar las pruebas» y corre otra vez.',
+    'vieja|nueva':'<span class="warn">Rojo en 2 de 6.</span> Las pruebas ya piden la regla nueva y el código todavía no la tiene. Es el rojo del capítulo 13: escribir primero la prueba y verla fallar. Pulsa «1. Cambiar calcular_monto» y corre otra vez.'};
+  const area=$('.m14b-codigo'),tes=$('.m14b-pruebas'),lista=$('.m14b-lista'),est=$('.m14b-estado'),lectura=$('.m14b-lectura'),btn=$('.m14b-correr');
+  const nombresDe=t=>(t.match(/^def (test_\w+)/gm)||[]).map(s=>s.slice(4));
+  const cual=(obj,v)=>Object.keys(obj).find(k=>obj[k]===v);
+  function pintar(r){const ns=nombresDe(tes.value);
+    lista.innerHTML=ns.map(n=>{const e=r?r[n]:null;
+      return '<li class="'+(e?(e.ok?'m14b-ok':'m14b-mal'):'')+'"><b role="img" aria-label="'+(e?(e.ok?'pasó':'falló'):'sin correr')+'">'+(e?(e.ok?'✓':'✗'):'·')+'</b><span>'+n+(e&&!e.ok&&e.detalle?'<small>'+FP.esc(e.detalle)+'</small>':'')+'</span></li>';}).join('');}
+  function analizar(salida,nombres){
+    const lin=salida.split('\n'),fallas={};let actual=null;
+    lin.forEach(l=>{const h=l.match(/^_{2,} (test_\w+) _{2,}$/);if(h){actual=h[1];fallas[actual]=fallas[actual]||'';return;}
+      if(actual&&!fallas[actual]&&/^E\s+/.test(l))fallas[actual]=l.replace(/^E\s+/,'').trim();});
+    lin.forEach(l=>{const f=l.match(/^FAILED \S+::(test_\w+)/);if(f&&!(f[1] in fallas))fallas[f[1]]='';});
+    const r={};nombres.forEach(n=>{r[n]=(n in fallas)?{ok:false,detalle:fallas[n]}:{ok:true};});
+    const num=k=>{const m=salida.match(new RegExp('(\\d+) '+k));return m?+m[1]:0;};
+    return {r,pasaron:num('passed'),fallaron:num('failed'),errores:num('error')};}
+  async function correr(){
+    btn.disabled=true;est.textContent='Preparando…';
+    try{
+      await FP.cargar(t=>{est.textContent=t;});
+      const res=await FP.pruebas({'caja.py':area.value,'test_caja.py':tes.value},t=>{est.textContent=t;});
+      $('.m14b-salida').textContent=res.salida;$('.m14b-det').hidden=false;
+      const ns=nombresDe(tes.value),a=analizar(res.salida,ns);
+      if(a.errores&&!a.pasaron&&!a.fallaron){pintar(null);est.textContent='pytest no pudo cargar las pruebas.';
+        lectura.innerHTML='<span class="warn">Ninguna prueba llegó a correr.</span> Hay un error de sintaxis o de sangría en lo que editaste. Abre el informe completo: la línea que empieza con <code>E</code> dice dónde.';return;}
+      pintar(a.r);est.textContent=a.pasaron+' pasaron, '+a.fallaron+' fallaron.';
+      const k=cual(C,area.value)+'|'+cual(T,tes.value);
+      lectura.innerHTML=LEE[k]||(a.fallaron?'<span class="warn">Rojo en '+a.fallaron+' de '+ns.length+'.</span> Para cada prueba roja, pregúntate: ¿vigila una regla que ya no vale (se actualiza la prueba) o una que sí vale (se arregla el código)?':'<span class="ok">Verde: '+a.pasaron+' de '+ns.length+'.</span> Tu versión cumple todo lo que estas pruebas vigilan.');
+    }catch(e){est.textContent=e.message;}
+    finally{btn.disabled=false;}}
+  function poner(c,t,msg){if(c)area.value=C[c];if(t)tes.value=T[t];pintar(null);$('.m14b-det').hidden=true;est.textContent='';lectura.innerHTML=msg;}
+  $('.m14b-p1').addEventListener('click',()=>poner('nueva',null,'<code>calcular_monto</code> ahora aplica primero el 10 % desde 3 unidades y después el 5 % si lo que queda llega a 20 USD. Las pruebas no cambiaron. Córrelas: ¿cuáles avisan?'));
+  $('.m14b-p2').addEventListener('click',()=>poner(null,'nueva','Las pruebas ahora dicen lo que Amparo pidió: 3 cafés pagan 10,26 y 6 cafés, 19,49. Córrelas.'));
+  $('.m14b-mal').addEventListener('click',()=>poner('mal',null,'Este cambio compara la cantidad con <code>&gt;</code>. Corre las pruebas.'));
+  $('.m14b-ini').addEventListener('click',()=>poner('vieja','vieja','Así está la caja antes del pedido de Amparo. Corre las pruebas: todas deberían pasar.'));
+  [area,tes].forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();t.setRangeText('    ',t.selectionStart,t.selectionEnd,'end');}}));
+  tes.addEventListener('input',()=>pintar(null));
+  btn.addEventListener('click',correr);
+  area.value=C.vieja;tes.value=T.vieja;pintar(null);
+})();
+</script>
+</body>
+</html>

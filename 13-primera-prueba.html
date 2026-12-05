@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Primera prueba · Fundamentos de programación · Fundamentos de programación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lo que vale en cualquier lenguaje: qué es un algoritmo, valores y variables, condiciones, bucles, funciones, colecciones, recursión, errores y una primera prueba, con ejemplos en Python que corren en la misma página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="primera-prueba">
+<header class="topbar"><a class="brand" href="index.html">Fundamentos de <b>programación</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 13 DE 14</span><h1>Especificar y probar: tu primera prueba</h1><p class="lede">Hasta ahora, para saber si un programa funcionaba, lo corrías y mirabas el resultado. Eso sirve una vez, pero no cada vez que cambias algo. En este capítulo escribes primero qué debe hacer una función, con lo que recibe, lo que devuelve y lo que supone, y después un programa que lo comprueba por ti: tu primera prueba automática, con assert y con pytest. Aprendes a elegir los casos que vale la pena probar, a leer el informe cuando una prueba falla y a trabajar en el ciclo rojo y verde, siempre con las funciones de la caja de Amparo.</p></header>
+<section><h2>Especificar: qué recibe una función, qué devuelve y qué supone (precondición y postcondición)</h2><div class="prose"><p>En el capítulo 12 viste cómo encontrar un error después de que aparece. Este capítulo da la vuelta: decir con precisión qué debe hacer cada función, y dejar un programa que avise apenas deje de hacerlo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Cuando Amparo le encarga pan al panadero, no le dice «tráeme pan». Le dice: «cincuenta panes, el sábado a las seis, a 0,20 cada uno, y te pago al recibirlos». El encargo dice qué entrega el panadero, cuándo y a qué precio, y también lo que supone: que Amparo paga. Si ella no paga, el panadero ya no está obligado a nada. Con ese papel en la mano, cualquiera de los dos puede comprobar el sábado si se cumplió lo acordado.</p></div><div class="prose"><p>Una función también puede tener su encargo por escrito. Se llama <b>especificación</b> (<i>specification</i>): la descripción de qué hace una función, sin decir cómo lo hace. Tiene tres partes:</p><ul><li><b>Qué recibe</b>: sus parámetros y de qué tipo son.</li><li><b>Qué supone</b>: la <b>precondición</b> (<i>precondition</i>), lo que debe ser cierto antes de llamarla. Si quien la llama no la cumple, la función no promete nada.</li><li><b>Qué devuelve</b>: la <b>postcondición</b> (<i>postcondition</i>), lo que será cierto cuando termine, siempre que se haya cumplido la precondición.</li></ul><p>Las dos juntas forman un <b>contrato</b> (<i>contract</i>) entre la función y quien la usa. Este es el de la función que calcula lo que paga un cliente en la caja de Amparo. En Python, la especificación se escribe en la <b>cadena de documentación</b> (<i>docstring</i>): el texto entre comillas triples justo debajo del <code>def</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def precio_con_descuento(monto):</span>
+<span class="ln">    """Lo que paga el cliente por una venta.</span>
+<span class="ln"></span>
+<span class="ln">    Recibe: monto, el valor de la venta en USD.</span>
+<span class="ln">    Supone: monto es mayor que 0. Si no, lanza ValueError.</span>
+<span class="ln">    Devuelve: el monto con 5 % de descuento si es de 20 USD o más,</span>
+<span class="ln">    y el monto tal cual si es menor, redondeado a dos decimales.</span>
+<span class="ln">    """</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Fíjate en lo que la especificación <b>no</b> dice: no dice si se usa un <code>if</code> o dos, ni en qué orden se hacen las cuentas. Quien llama a la función solo necesita el contrato. Quien la escribe puede cambiar el cómo, siempre que cumpla lo prometido.</p></div><figure class="fig fig-esquema" id="13-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:720px" role="img" aria-label="El contrato de una función. En el centro, la caja precio_con_descuento. A la izquierda entra monto, con la precondición: monto mayor que 0. A la derecha sale lo que paga el cliente, con la postcondición: 5 % menos si el monto es de 20 o más, igual si es menor, redondeado a dos decimales. Debajo, cuatro ejemplos: 12.50 da 12.50, 25.00 da 23.75 y 20.00 da 19.00 cumplen el contrato; 0 rompe la precondición y la función lo rechaza con ValueError. Arriba, la nota: la especificación dice qué hace la función; el código de adentro es el cómo, y puede cambiar.">
+<defs>
+<marker id="m13d1-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+</defs>
+<text x="450" y="24" class="t t-xs t-m" text-anchor="middle">LA ESPECIFICACIÓN DICE QUÉ; EL CÓDIGO DE ADENTRO ES EL CÓMO</text>
+<text x="20" y="52" class="t t-xs t-m">RECIBE</text>
+<rect x="20" y="60" width="220" height="44" rx="8" class="c-red"/>
+<text x="130" y="87" class="t t-mono k-red" text-anchor="middle">monto (USD)</text>
+<rect x="20" y="114" width="220" height="56" rx="8" class="caja" style="stroke-dasharray:5 4"/>
+<text x="34" y="136" class="t t-s t-b">Supone (precondición)</text>
+<text x="34" y="157" class="t t-mono">monto &gt; 0</text>
+<rect x="300" y="60" width="300" height="110" rx="10" class="c-tra"/>
+<text x="450" y="98" class="t t-b t-mono k-tra" text-anchor="middle">precio_con_descuento</text>
+<text x="450" y="124" class="t t-s t-m" text-anchor="middle">el cómo: un if, la cuenta y round</text>
+<text x="450" y="144" class="t t-s t-m" text-anchor="middle">puede cambiar si cumple el contrato</text>
+<path d="M244 82H294" class="ln" style="stroke-width:2" marker-end="url(#m13d1-f)"/>
+<path d="M604 82H654" class="ln" style="stroke-width:2" marker-end="url(#m13d1-f)"/>
+<text x="660" y="52" class="t t-xs t-m">DEVUELVE</text>
+<rect x="660" y="60" width="220" height="44" rx="8" class="c-enl"/>
+<text x="770" y="87" class="t k-enl" text-anchor="middle">lo que paga el cliente</text>
+<rect x="660" y="114" width="220" height="86" rx="8" class="caja" style="stroke-dasharray:5 4"/>
+<text x="674" y="136" class="t t-s t-b">Promete (postcondición)</text>
+<text x="674" y="155" class="t t-s">5 % menos si monto ≥ 20</text>
+<text x="674" y="171" class="t t-s">igual si es menor</text>
+<text x="674" y="186" class="t t-s">redondeado a dos decimales</text>
+<text x="20" y="226" class="t t-xs t-m">EJEMPLOS</text>
+<rect x="20" y="236" width="200" height="40" rx="8" class="c-enl"/><text x="120" y="261" class="t t-mono k-enl" text-anchor="middle">12.50 → 12.50</text>
+<text x="120" y="298" class="t t-s t-m" text-anchor="middle">cumple: sin descuento</text>
+<rect x="240" y="236" width="200" height="40" rx="8" class="c-enl"/><text x="340" y="261" class="t t-mono k-enl" text-anchor="middle">25.00 → 23.75</text>
+<text x="340" y="298" class="t t-s t-m" text-anchor="middle">cumple: 5 % menos</text>
+<rect x="460" y="236" width="200" height="40" rx="8" class="c-enl"/><text x="560" y="261" class="t t-mono k-enl" text-anchor="middle">20.00 → 19.00</text>
+<text x="560" y="298" class="t t-s t-m" text-anchor="middle">cumple: el borde lleva descuento</text>
+<rect x="680" y="236" width="200" height="40" rx="8" class="caja s-warm" style="stroke-width:2"/><text x="780" y="261" class="t t-mono k-warm" text-anchor="middle">0 → ValueError</text>
+<text x="780" y="298" class="t t-s t-m" text-anchor="middle">rompe la precondición:</text>
+<text x="780" y="314" class="t t-s t-m" text-anchor="middle">la función lo rechaza</text>
+</svg></div><figcaption><b>El contrato de una función.</b> En el centro, una caja con el nombre <code>precio_con_descuento</code>. A la izquierda entra <code>monto</code>, con la precondición en un recuadro: «monto &gt; 0». A la derecha sale el resultado, con la postcondición: «con 5 % menos si monto ≥ 20; igual si es menor; dos decimales». Debajo, tres ejemplos que cumplen el contrato (12,50 → 12,50; 25,00 → 23,75; 20,00 → 19,00) y uno que rompe la precondición (0), que la función rechaza con <code>ValueError</code>. Arriba, una nota: la especificación dice qué; el código de adentro es el cómo, y puede cambiar.</figcaption></figure><div class="prose"><p>Esta función no se queda callada cuando le pasan un monto de 0: lo rechaza con un error, como viste en el capítulo 12. Las primeras líneas de su cuerpo son estas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">    if monto &lt;= 0:</span>
+<span class="ln">        raise ValueError("una venta debe ser mayor que 0")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>raise</code> <b>lanza</b> (<i>raise</i>) un error a propósito: detiene la función y le avisa a quien la llamó, con un mensaje. Así, una venta de 0 no pasa en silencio. Cómo se atrapa y se maneja ese error en Python está en <a href="https://aaramirez.github.io/programacion-python/temario.html" target="_blank" rel="noopener">«Programación en Python»</a>.</p><p>Escribir la especificación antes que el código tiene un efecto que sorprende: obliga a decidir cosas que de otro modo nadie decide. ¿Una venta de 20 USD justos lleva descuento? ¿Qué promedio tiene un día sin ventas? Amparo responde: los 20 USD justos sí llevan descuento («de 20 o más», dice su cuaderno), y un día sin ventas tiene promedio 0. Esas respuestas van a la especificación, y de ahí, como vas a ver, a las pruebas.</p></div></section>
+<section><h2>Por qué probar con código y no solo a mano</h2><div class="prose"><p>En el capítulo 6 seguiste programas a mano, con una tabla de traza. Es la mejor forma de entender un programa. Pero para comprobar que sigue funcionando después de cada cambio, hay una mejor.</p></div><div class="analogia"><b>Imagínalo así</b><p>Antes de despegar, los pilotos recorren una lista de verificación impresa: combustible, frenos, aletas, puertas. No es que no sepan pilotear. Es que la memoria falla cuando una tarea se repite cientos de veces, y la lista no. Una prueba automática es la lista del piloto, escrita para que la recorra la computadora.</p></div><div class="prose"><p>Así se prueba a mano: un programa muestra resultados y tú los comparas con lo que esperabas.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">from ventas import precio_con_descuento</span>
+<span class="ln"></span>
+<span class="ln">print("12.50 -&gt;", precio_con_descuento(12.50), "(esperaba 12.5)")</span>
+<span class="ln">print("25.00 -&gt;", precio_con_descuento(25.00), "(esperaba 23.75)")</span>
+<span class="ln">print("20.00 -&gt;", precio_con_descuento(20.00), "(esperaba 19.0)")</span>
+<span class="ln">print("19.99 -&gt;", precio_con_descuento(19.99), "(esperaba 19.99)")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">12.50 -&gt; 12.5 (esperaba 12.5)</span>
+<span class="ln">25.00 -&gt; 23.75 (esperaba 23.75)</span>
+<span class="ln">20.00 -&gt; 19.0 (esperaba 19.0)</span>
+<span class="ln">19.99 -&gt; 19.99 (esperaba 19.99)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Funciona, pero la comparación la haces tú, con los ojos. Con cuatro líneas es fácil. Con cuarenta, después del décimo cambio del día, un 19.9 donde decía 19.0 pasa sin que lo notes. Y el problema más serio no es el de hoy: es que mañana alguien cambia una línea para arreglar otra cosa, y lo que funcionaba deja de funcionar. Eso tiene nombre: una <b>regresión</b> (<i>regression</i>), algo que andaba bien y se rompió por un cambio en otra parte.</p><p>Una <b>prueba automática</b> (<i>automated test</i>) es un programa que llama a otro con datos elegidos, compara el resultado con el esperado y dice si coinciden. La comparación la hace la computadora, que no se cansa ni se distrae, y que puede repetir cien comprobaciones en una fracción de segundo cada vez que cambias algo.</p></div><figure class="fig fig-comparacion" id="13-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 340" style="min-width:720px" role="img" aria-label="Probar a mano y probar con código, en dos columnas. A mano: el programa imprime resultados, una persona los lee y los compara con lo que esperaba, y después de cada cambio hay que hacerlo todo otra vez; el ojo se cansa y un 19.9 pasa por 19.0. Con código: cada caso guarda su valor esperado en una afirmación, la computadora compara y responde con una sola línea, 11 passed, o señala cuál falló. Abajo, la pregunta de cada una: a mano, ¿funciona ahora?; con código, ¿sigue funcionando después de cada cambio?">
+<text x="20" y="26" class="t t-xs t-m">A MANO</text>
+<text x="470" y="26" class="t t-xs t-m">CON CÓDIGO</text>
+<rect x="20" y="38" width="410" height="66" rx="8" class="caja"/>
+<text x="34" y="58" class="t t-s t-b">1. El programa imprime</text>
+<text x="34" y="78" class="t t-s t-mono">25.00 -&gt; 23.75 (esperaba 23.75)</text>
+<text x="34" y="94" class="t t-s t-mono">20.00 -&gt; 19.0 (esperaba 19.0)</text>
+<rect x="20" y="114" width="410" height="50" rx="8" class="caja"/>
+<text x="34" y="134" class="t t-s t-b">2. Una persona lee y compara, línea por línea</text>
+<text x="34" y="152" class="t t-s t-m">la comparación la hacen los ojos</text>
+<rect x="20" y="174" width="410" height="50" rx="8" class="caja"/>
+<text x="34" y="194" class="t t-s t-b">3. Después de cada cambio: otra vez todo</text>
+<text x="34" y="212" class="t t-s t-m">cuatro casos hoy, cuarenta mañana</text>
+<rect x="20" y="234" width="410" height="40" rx="8" class="caja s-warm" style="stroke-width:2"/>
+<text x="34" y="259" class="t t-s k-warm">el ojo se cansa: un 19.9 pasa por 19.0</text>
+<rect x="470" y="38" width="410" height="66" rx="8" class="c-red"/>
+<text x="484" y="58" class="t t-s t-b k-red">1. Cada caso guarda su valor esperado</text>
+<text x="484" y="78" class="t t-s t-mono">assert precio_con_descuento(25.00) == 23.75</text>
+<text x="484" y="94" class="t t-s t-mono">assert precio_con_descuento(20.00) == 19.00</text>
+<rect x="470" y="114" width="410" height="50" rx="8" class="c-red"/>
+<text x="484" y="134" class="t t-s t-b k-red">2. La computadora compara</text>
+<text x="484" y="152" class="t t-s t-m">no se cansa ni se distrae</text>
+<rect x="470" y="174" width="410" height="50" rx="8" class="c-red"/>
+<text x="484" y="194" class="t t-s t-b k-red">3. Después de cada cambio: un comando</text>
+<text x="484" y="212" class="t t-s t-m">las mismas comprobaciones, en milésimas de segundo</text>
+<rect x="470" y="234" width="410" height="40" rx="8" class="c-enl"/>
+<text x="484" y="259" class="t t-s t-mono k-enl">11 passed</text>
+<text x="570" y="259" class="t t-s t-m">o el nombre exacto del caso que falló</text>
+<path d="M20 296H880" class="ln ln-d"/>
+<text x="225" y="322" class="t t-b" text-anchor="middle">¿Funciona ahora?</text>
+<text x="675" y="322" class="t t-b" text-anchor="middle">¿Sigue funcionando después de cada cambio?</text>
+</svg></div><figcaption><b>Probar a mano y probar con código.</b> Dos columnas. A la izquierda, «a mano»: el programa imprime resultados, una persona los lee y los compara con lo que esperaba, y después de cada cambio hay que volver a hacerlo todo; el ojo se cansa y un 19.9 pasa por 19.0. A la derecha, «con código»: la prueba guarda el valor esperado junto a cada caso, la computadora compara y responde con una sola línea, «11 passed», o señala exactamente cuál falló. Abajo, la pregunta que responde cada una: a mano, «¿funciona ahora?»; con código, «¿sigue funcionando después de cada cambio?».</figcaption></figure></section>
+<section><h2><code>assert</code>: afirmar lo que debería ser cierto</h2><div class="prose"><p>El primer paso para que la computadora compare es una instrucción que ya conoces del capítulo 6: <code>assert</code>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Cuando Amparo cierra la caja, cuenta los billetes y dice en voz alta: «aquí tiene que haber 55,15». Si hay eso, sigue con lo suyo sin decir nada más. Si no, se detiene y no se va a su casa hasta saber por qué. <code>assert</code> hace lo mismo: afirma algo, y si no se cumple, detiene el programa.</p></div><div class="prose"><p>Una <b>afirmación</b> (<i>assertion</i>) es la instrucción <code>assert</code> seguida de una condición. Si la condición es verdadera, no pasa nada y el programa sigue. Si es falsa, el programa se detiene con un <code>AssertionError</code>. En el capítulo 6 usaste <code>assert</code> <i>dentro</i> de un programa, para escribir lo que debía ser cierto en un punto. Aquí lo usas <i>desde afuera</i>: para comprobar que una función cumple su contrato.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">from ventas import precio_con_descuento</span>
+<span class="ln"></span>
+<span class="ln">assert precio_con_descuento(12.50) == 12.50</span>
+<span class="ln">assert precio_con_descuento(25.00) == 23.75</span>
+<span class="ln">assert precio_con_descuento(20.00) == 19.00</span>
+<span class="ln">assert precio_con_descuento(19.99) == 19.99</span>
+<span class="ln">print("Las 4 afirmaciones se cumplen.")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Las 4 afirmaciones se cumplen.</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ahora el programa compara por ti, y solo habla si algo está mal. Para ver cómo habla, este otro tiene un error a propósito: la función compara con <code>&gt;</code> en lugar de <code>&gt;=</code>, así que una venta de 20 USD justos se queda sin descuento.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def precio_con_descuento(monto):</span>
+<span class="ln">    if monto &gt; 20:</span>
+<span class="ln">        return round(monto * 0.95, 2)</span>
+<span class="ln">    return round(monto, 2)</span>
+<span class="ln"></span>
+<span class="ln">assert precio_con_descuento(25.00) == 23.75</span>
+<span class="ln">assert precio_con_descuento(20.00) == 19.00, "una venta de 20 USD debe llevar descuento"</span>
+<span class="ln">print("Esta línea no se llega a ejecutar.")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Traceback (most recent call last):</span>
+<span class="ln">  File "...\03_afirmacion_que_falla.py", line 9, in &lt;module&gt;</span>
+<span class="ln">    assert precio_con_descuento(20.00) == 19.00, "una venta de 20 USD debe llevar descuento"</span>
+<span class="ln">           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>
+<span class="ln">AssertionError: una venta de 20 USD debe llevar descuento</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La primera afirmación pasa: 25,00 sigue llevando descuento. La segunda falla, y el mensaje que escribiste después de la coma aparece en la última línea. Es la línea que conviene leer primero, como aprendiste en el capítulo 12.</p><p>Fíjate en que las afirmaciones comparan con números redondeados. Como viste en el capítulo 3, los números reales se guardan en binario y algunos no caben exactos: <code>0.1 + 0.2</code> da <code>0.30000000000000004</code>. Por eso la especificación de la caja dice «redondeado a dos decimales», y las pruebas comparan contra esos dos decimales.</p><p>Una advertencia que vale para siempre. Python puede correr un programa en <b>modo optimizado</b> (<i>optimized mode</i>), con la opción <code>-O</code>, y en ese modo <b>se salta todas las instrucciones <code>assert</code></b>, como si no estuvieran. Lo dice la referencia del lenguaje. Por eso <code>assert</code> sirve para comprobar el programa mientras lo escribes y lo pruebas, pero no para validar lo que escribe el usuario: esa validación va con un <code>if</code> y un <code>raise</code>, como en <code>precio_con_descuento</code>, que funciona igual con <code>-O</code> o sin él.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Las afirmaciones en tu computadora, con y sin <code>-O</code></h3></div><p>Necesitas Python 3.11 o más nuevo y el proyecto <code>caja-tienda</code> descomprimido (descárgalo de <a href="caja-tienda.zip">caja-tienda.zip</a>). Abre una terminal en la carpeta <code>caja-tienda</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py cap13_primera_prueba/02_afirmaciones.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py cap13_primera_prueba/03_afirmacion_que_falla.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py -O cap13_primera_prueba/03_afirmacion_que_falla.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cap13_primera_prueba/02_afirmaciones.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 cap13_primera_prueba/03_afirmacion_que_falla.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -O cap13_primera_prueba/03_afirmacion_que_falla.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre el primero y lee su única línea de salida.</span></li><li><span>Corre el segundo y busca en el mensaje el número de línea y el texto después de <code>AssertionError</code>.</span></li><li><span>Corre el segundo otra vez, ahora con <code>-O</code>.</span></li></ol><p><b>Qué observar:</b> el primero dice «Las 4 afirmaciones se cumplen.». El segundo se detiene en la línea 9 con <code>AssertionError: una venta de 20 USD debe llevar descuento</code>. Con <code>-O</code>, el mismo programa no se detiene: imprime «Esta línea no se llega a ejecutar.», que esta vez sí se ejecutó, porque Python se saltó las dos afirmaciones. El error de la función sigue ahí; solo dejó de haber quien lo vigile.</p></div></section>
+<section><h2>Una prueba automática con pytest: archivos y funciones <code>test_</code></h2><div class="prose"><p>Un archivo lleno de <code>assert</code> tiene un problema: se detiene en la primera que falla, y no sabes nada de las demás. Hace falta alguien que corra cada comprobación por separado y al final entregue un informe.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un inspector recorre un edificio con una planilla: revisa la puerta de emergencia, los extintores, las luces y la escalera, uno por uno. Si un extintor está vencido, lo anota y sigue con lo demás; no se va del edificio en el primero que falla. Al final entrega el informe: cuántas cosas revisó, cuántas pasaron y cuáles fallaron, con el detalle de cada una.</p></div><div class="prose"><p>Ese inspector se llama <b>marco de pruebas</b> (<i>test framework</i>): un programa que encuentra las pruebas, las corre una por una y da el informe. El más usado en Python es <b>pytest</b>, libre y gratuito. La biblioteca estándar trae otro, <code>unittest</code>, y cada lenguaje tiene los suyos; la idea es la misma en todos.</p><p>pytest se basa en dos convenciones de nombres, que dice su documentación:</p><ul><li>Busca los archivos que se llaman <code>test_*.py</code> (o <code>*_test.py</code>).</li><li>Dentro de ellos, corre cada función cuyo nombre empieza con <code>test</code>.</li></ul><p>Cada una de esas funciones es <b>una prueba</b> (<i>a test</i>): llama a la función que se prueba y afirma con <code>assert</code> lo que debe dar. Si la función de prueba termina sin error, la prueba <b>pasa</b>. Si un <code>assert</code> falla o salta cualquier otro error, la prueba <b>falla</b>, y pytest sigue con la siguiente. Así empieza <code>test_ventas.py</code>, el archivo de pruebas de <code>ventas.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">from ventas import precio_con_descuento</span>
+<span class="ln"></span>
+<span class="ln">def test_venta_chica_sin_descuento():</span>
+<span class="ln">    assert precio_con_descuento(12.50) == 12.50</span>
+<span class="ln"></span>
+<span class="ln">def test_venta_grande_con_descuento():</span>
+<span class="ln">    assert precio_con_descuento(25.00) == 23.75</span>
+<span class="ln"></span>
+<span class="ln">def test_justo_20_lleva_descuento():</span>
+<span class="ln">    assert precio_con_descuento(20.00) == 19.00</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Los nombres son largos a propósito: cuando una prueba falla, su nombre es lo primero que lees, y tiene que decir qué caso se rompió. Nadie llama a estas funciones desde el programa. Las encuentra y las llama pytest.</p></div><figure class="fig fig-flujo" id="13-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:760px" role="img" aria-label="Cómo pytest encuentra y corre las pruebas, en cuatro pasos de izquierda a derecha. Uno, la carpeta: de ventas.py, test_ventas.py, 02_afirmaciones.py y rojo_dia_sin_ventas.py, pytest elige solo test_ventas.py, el que empieza con test_. Dos, dentro de ese archivo, las funciones que empiezan con test, cada una como una ficha. Tres, pytest llama a cada ficha por separado: las que terminan sin error se marcan con un punto y la que falla con una F, sin detener a las demás. Cuatro, el informe: la fila de puntos, el detalle de lo que falló y la línea final, 1 failed, 10 passed.">
+<defs>
+<marker id="m13d3-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+</defs>
+<text x="20" y="24" class="t t-xs t-m">1 · LA CARPETA</text>
+<rect x="20" y="34" width="170" height="200" rx="8" class="caja"/>
+<text x="32" y="62" class="t t-s t-mono t-m">ventas.py</text>
+<rect x="28" y="74" width="154" height="28" rx="6" class="c-red"/>
+<text x="36" y="93" class="t t-s t-mono k-red t-b">test_ventas.py</text>
+<text x="32" y="124" class="t t-s t-mono t-m">02_afirmaciones.py</text>
+<text x="32" y="150" class="t t-s t-mono t-m">rojo_dia_sin_</text>
+<text x="32" y="165" class="t t-s t-mono t-m">ventas.py</text>
+<text x="32" y="200" class="t t-s t-m">solo los que empiezan</text>
+<text x="32" y="216" class="t t-s t-m">con test_</text>
+<path d="M194 88H214" class="ln" style="stroke-width:2" marker-end="url(#m13d3-f)"/>
+<text x="220" y="24" class="t t-xs t-m">2 · LAS FUNCIONES TEST</text>
+<rect x="220" y="34" width="250" height="200" rx="8" class="caja"/>
+<rect x="230" y="46" width="230" height="28" rx="6" class="c-tra"/><text x="238" y="65" class="t t-s t-mono k-tra">test_venta_chica_sin_descuento</text>
+<rect x="230" y="82" width="230" height="28" rx="6" class="c-tra"/><text x="238" y="101" class="t t-s t-mono k-tra">test_venta_grande_con_descuento</text>
+<rect x="230" y="118" width="230" height="28" rx="6" class="c-tra"/><text x="238" y="137" class="t t-s t-mono k-tra">test_justo_20_lleva_descuento</text>
+<text x="238" y="170" class="t t-s t-m">… y 8 fichas más</text>
+<text x="238" y="200" class="t t-s t-m">nadie las llama desde</text>
+<text x="238" y="216" class="t t-s t-m">el programa: las llama pytest</text>
+<path d="M474 88H494" class="ln" style="stroke-width:2" marker-end="url(#m13d3-f)"/>
+<text x="500" y="24" class="t t-xs t-m">3 · UNA POR UNA</text>
+<rect x="500" y="34" width="170" height="200" rx="8" class="caja"/>
+<circle cx="526" cy="62" r="10" class="c-enl"/><text x="526" y="66" class="t t-s k-enl t-b" text-anchor="middle">.</text><text x="544" y="66" class="t t-s">pasó</text>
+<circle cx="526" cy="92" r="10" class="c-enl"/><text x="526" y="96" class="t t-s k-enl t-b" text-anchor="middle">.</text><text x="544" y="96" class="t t-s">pasó</text>
+<circle cx="526" cy="122" r="10" class="c-fis"/><text x="526" y="126" class="t t-s k-fis t-b" text-anchor="middle">F</text><text x="544" y="126" class="t t-s">falló</text>
+<circle cx="526" cy="152" r="10" class="c-enl"/><text x="526" y="156" class="t t-s k-enl t-b" text-anchor="middle">.</text><text x="544" y="156" class="t t-s">pasó: siguió</text>
+<text x="512" y="196" class="t t-s t-m">una que falla no</text>
+<text x="512" y="212" class="t t-s t-m">detiene a las demás</text>
+<path d="M674 88H694" class="ln" style="stroke-width:2" marker-end="url(#m13d3-f)"/>
+<text x="700" y="24" class="t t-xs t-m">4 · EL INFORME</text>
+<rect x="700" y="34" width="180" height="200" rx="8" class="caja"/>
+<text x="712" y="62" class="t t-s t-mono">..F........</text>
+<text x="712" y="94" class="t t-s t-mono k-fis">FAILED</text>
+<text x="712" y="110" class="t t-s t-mono k-fis">test_justo_20…</text>
+<text x="712" y="126" class="t t-s t-mono">E assert 20.0 == 19.0</text>
+<rect x="708" y="150" width="164" height="28" rx="6" class="caja"/>
+<text x="716" y="169" class="t t-s t-mono t-b">1 failed, 10 passed</text>
+<text x="712" y="210" class="t t-s t-m">qué falló y por qué</text>
+<rect x="20" y="256" width="860" height="56" rx="8" class="caja"/>
+<text x="36" y="280" class="t t-s"><tspan class="t-b">La regla de los nombres:</tspan> archivos test_*.py (o *_test.py) y, adentro, funciones que empiezan con test.</text>
+<text x="36" y="300" class="t t-s t-m">Un archivo que no sigue la regla, como rojo_dia_sin_ventas.py, solo se corre si lo nombras en el comando.</text>
+</svg></div><figcaption><b>Cómo pytest encuentra y corre las pruebas.</b> De izquierda a derecha, en cuatro pasos. Primero, la carpeta del proyecto, con <code>ventas.py</code>, <code>test_ventas.py</code> y <code>02_afirmaciones.py</code>; pytest elige solo el archivo que empieza con <code>test_</code>. Segundo, dentro de <code>test_ventas.py</code>, las funciones que empiezan con <code>test</code>, cada una como una ficha. Tercero, pytest llama a cada ficha por separado: las que terminan sin error se marcan con un punto verde y la que falla con una F naranja, sin detener a las demás. Cuarto, el informe: una fila de puntos, el detalle de lo que falló y la línea final, por ejemplo «1 failed, 10 passed».</figcaption></figure><div class="prose"><p>Para el caso inválido hace falta afirmar lo contrario: que la función <b>se niegue</b>. pytest trae para eso <code>pytest.raises</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import pytest</span>
+<span class="ln"></span>
+<span class="ln">def test_venta_cero_se_rechaza():</span>
+<span class="ln">    with pytest.raises(ValueError):</span>
+<span class="ln">        precio_con_descuento(0)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Se lee así: «dentro de este bloque, espero un <code>ValueError</code>». La palabra <code>with</code> abre un bloque con sangría, como un <code>if</code>. Si la función lanza el error, la prueba pasa. Si devuelve un precio como si nada, la prueba falla con el mensaje <code>DID NOT RAISE</code> («no lanzó el error»).</p><p>El archivo completo tiene 11 pruebas. Al correrlas, pytest muestra un punto por cada prueba que pasa y termina con el resumen:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">...........                                                              [100%]</span>
+<span class="ln">11 passed in 0.02s</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Cuando una falla, el punto se vuelve una <code>F</code> y aparece el detalle. Esta es la salida de <code>rojo_contar_con_descuento.py</code>, un archivo con un error a propósito en otra función de la caja, <code>contar_con_descuento</code>, que cuenta cuántas ventas del día llevaron descuento:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">.F                                                                       [100%]</span>
+<span class="ln">================================== FAILURES ===================================</span>
+<span class="ln">____________________ test_contar_con_descuento_en_el_borde ____________________</span>
+<span class="ln"></span>
+<span class="ln">    def test_contar_con_descuento_en_el_borde():</span>
+<span class="ln">&gt;       assert contar_con_descuento([20.00, 19.99]) == 1</span>
+<span class="ln">E       assert 0 == 1</span>
+<span class="ln">E        +  where 0 = contar_con_descuento([20.0, 19.99])</span>
+<span class="ln"></span>
+<span class="ln">cap13_primera_prueba\rojo_contar_con_descuento.py:21: AssertionError</span>
+<span class="ln">=========================== short test summary info ===========================</span>
+<span class="ln">FAILED cap13_primera_prueba/rojo_contar_con_descuento.py::test_contar_con_descuento_en_el_borde</span>
+<span class="ln">1 failed, 1 passed in 0.06s</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><figure class="fig fig-esquema" id="13-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 320" style="min-width:760px" role="img" aria-label="Cómo leer el informe de una prueba que falla: la salida de pytest para rojo_contar_con_descuento.py con cinco llamadas. Uno, la fila de resultados .F: una prueba pasó y una falló. Dos, el nombre de la prueba que falló, entre rayas, test_contar_con_descuento_en_el_borde: dice qué caso se rompió. Tres, la línea marcada con el signo mayor: la afirmación que no se cumplió. Cuatro, las líneas que empiezan con E: la función devolvió 0 y la prueba esperaba 1, al llamar con 20.0 y 19.99. Cinco, el final: archivo y línea, y el resumen 1 failed, 1 passed.">
+<rect x="20" y="16" width="560" height="290" rx="8" class="caja"/>
+<g class="t t-s t-mono">
+<text x="32" y="40" xml:space="preserve">.F                                [100%]</text>
+<text x="32" y="62" class="t-m" xml:space="preserve">============== FAILURES ==============</text>
+<text x="32" y="84" class="t-b" xml:space="preserve">___ test_contar_con_descuento_en_el_borde ___</text>
+<text x="32" y="112" xml:space="preserve">    def test_contar_con_descuento_en_el_borde():</text>
+<text x="32" y="132" xml:space="preserve">&gt;       assert contar_con_descuento([20.00, 19.99]) == 1</text>
+<text x="32" y="152" class="k-warm" xml:space="preserve">E       assert 0 == 1</text>
+<text x="32" y="172" class="k-warm" xml:space="preserve">E        +  where 0 = contar_con_descuento([20.0, 19.99])</text>
+<text x="32" y="200" xml:space="preserve">rojo_contar_con_descuento.py:21: AssertionError</text>
+<text x="32" y="226" class="t-m" xml:space="preserve">======= short test summary info =======</text>
+<text x="32" y="248" xml:space="preserve">FAILED rojo_contar_con_descuento.py::test_contar_con_</text>
+<text x="32" y="266" xml:space="preserve">       descuento_en_el_borde</text>
+<text x="32" y="290" class="t-b" xml:space="preserve">1 failed, 1 passed in 0.06s</text>
+</g>
+<g class="t t-s">
+<circle cx="610" cy="36" r="11" class="c-red"/><text x="610" y="40" class="k-red t-b" text-anchor="middle">1</text>
+<text x="630" y="34" class="t-b">La fila de resultados</text><text x="630" y="50" class="t-m">un punto pasó, la F falló</text>
+<circle cx="610" cy="84" r="11" class="c-red"/><text x="610" y="88" class="k-red t-b" text-anchor="middle">2</text>
+<text x="630" y="82" class="t-b">El nombre de la prueba</text><text x="630" y="98" class="t-m">dice qué caso se rompió</text>
+<circle cx="610" cy="132" r="11" class="c-red"/><text x="610" y="136" class="k-red t-b" text-anchor="middle">3</text>
+<text x="630" y="130" class="t-b">La línea con &gt;</text><text x="630" y="146" class="t-m">la afirmación que no se cumplió</text>
+<circle cx="610" cy="176" r="11" class="c-fis"/><text x="610" y="180" class="k-fis t-b" text-anchor="middle">4</text>
+<text x="630" y="174" class="t-b">Las líneas con E</text><text x="630" y="190" class="t-m">devolvió 0, se esperaba 1,</text><text x="630" y="206" class="t-m">con [20.0, 19.99]</text>
+<circle cx="610" cy="262" r="11" class="c-red"/><text x="610" y="266" class="k-red t-b" text-anchor="middle">5</text>
+<text x="630" y="260" class="t-b">El final</text><text x="630" y="276" class="t-m">archivo y línea; cuántas</text><text x="630" y="292" class="t-m">pasaron y cuántas fallaron</text>
+</g>
+<path d="M584 36H596M584 84H596M584 132H596M584 162H596M584 278H596" class="ln ln-d"/>
+</svg></div><figcaption><b>Cómo leer el informe de una prueba que falla.</b> La salida de <code>rojo_contar_con_descuento.py</code> con cinco llamadas numeradas. ① La fila de resultados, <code>.F</code>: una prueba pasó y una falló. ② El nombre de la prueba que falló, entre rayas: dice qué caso se rompió. ③ La línea marcada con <code>&gt;</code>: la afirmación que no se cumplió. ④ Las líneas con <code>E</code>: lo que la función devolvió (0) frente a lo que la prueba esperaba (1), y con qué datos se llamó. ⑤ La línea final: archivo y número de línea, y el resumen «1 failed, 1 passed».</figcaption></figure><div class="prose"><p>pytest hace algo que <code>assert</code> solo no hace: no se limita a decir «falso». Muestra los dos lados de la comparación, <code>0 == 1</code>, y de dónde salió el 0: de llamar a <code>contar_con_descuento([20.0, 19.99])</code>. Con eso ya sabes qué buscar: la función no contó la venta de 20,00. Si abres el archivo, la causa es la misma de antes, un <code>&gt;</code> donde la especificación pedía <code>&gt;=</code>.</p></div><div class="lab" id="13-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Rojo y verde: rompe una función de la caja y mira qué prueba falla y por qué</h3></div><p class="hint">El archivo <code>ventas.py</code> de la caja, con sus cuatro funciones, y las 11 pruebas de <code>test_ventas.py</code>, que corren con pytest de verdad, dentro de la página. Elige un error de la lista (comparar con <code>&gt;</code>, un descuento de 50 %, olvidar el rechazo, un total que empieza en 1, un promedio sin redondear o sin prever un día sin ventas), o cambia el código a mano, y pulsa «Correr las pruebas». Cada prueba se pinta en verde o en rojo, y las rojas muestran la línea <code>E</code> con lo que esperaban y lo que obtuvieron. La lectura cuenta cuántas cayeron y explica por qué esas y no otras.</p><style>
+[id="13-lab-1"] .m13a-arch{font:700 .78rem var(--f-display);letter-spacing:.04em;color:var(--accent);margin:10px 0 4px}
+[id="13-lab-1"] .m13a-area{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:400 .82rem/1.5 var(--f-mono);background:var(--card);color:var(--ink);tab-size:4;white-space:pre;overflow:auto;resize:vertical}
+[id="13-lab-1"] .m13a-area:focus{outline:2px solid var(--accent);outline-offset:-2px}
+[id="13-lab-1"] details{margin-top:8px}
+[id="13-lab-1"] summary{cursor:pointer;font:600 .85rem var(--f-display);color:var(--muted)}
+[id="13-lab-1"] .m13a-pre{margin:6px 0 0;padding:8px 10px;border-radius:8px;background:var(--paper);font:400 .8rem/1.45 var(--f-mono);white-space:pre;overflow:auto;max-height:18em}
+[id="13-lab-1"] .m13a-lista{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+[id="13-lab-1"] .m13a-lista li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px;align-items:start;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:400 .8rem/1.4 var(--f-mono)}
+[id="13-lab-1"] .m13a-lista li b{font-family:var(--f-display);text-align:center;border-radius:4px;color:var(--card);background:var(--muted)}
+[id="13-lab-1"] .m13a-lista li.m13a-ok{border-color:var(--good)}
+[id="13-lab-1"] .m13a-lista li.m13a-ok b{background:var(--good)}
+[id="13-lab-1"] .m13a-lista li.m13a-mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="13-lab-1"] .m13a-lista li.m13a-mal b{background:var(--warm)}
+[id="13-lab-1"] .m13a-lista small{display:block;color:var(--warm);overflow-wrap:anywhere;white-space:normal}
+[id="13-lab-1"] .m13a-lista span{overflow-wrap:anywhere}
+[id="13-lab-1"] .m13a-estado{align-self:center}
+</style>
+<p class="hint">Las pruebas corren con pytest de verdad, dentro de la página. La primera vez tarda unos segundos, porque se descargan Python y pytest.</p>
+<div class="opciones">
+  <label>Rompe la función a propósito<select class="m13a-error">
+    <option value="0">Sin romper (la versión buena)</option>
+    <option value="1">Compara con &gt; en lugar de &gt;=</option>
+    <option value="2">Descuento de 50 % en lugar de 5 %</option>
+    <option value="3">Olvida rechazar las ventas de 0 o menos</option>
+    <option value="4">El total empieza en 1 y no en 0</option>
+    <option value="5">El promedio no se redondea</option>
+    <option value="6">El promedio no prevé un día sin ventas</option>
+  </select></label>
+</div>
+<p class="m13a-arch">VENTAS.PY (PUEDES EDITARLO)</p>
+<textarea class="m13a-area m13a-codigo" rows="16" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código de ventas.py"></textarea>
+<details><summary>Ver test_ventas.py (las 11 pruebas)</summary><pre class="m13a-pre m13a-pruebas"></pre></details>
+<div class="btns" style="margin-top:10px"><button type="button" class="primary m13a-correr">Correr las pruebas</button><span class="m13a-estado hint" aria-live="polite"></span></div>
+<ul class="m13a-lista" aria-label="Resultado de cada prueba"></ul>
+<details class="m13a-det" hidden><summary>Ver el informe completo de pytest</summary><pre class="m13a-pre m13a-salida"></pre></details>
+<div class="readout texto" aria-live="polite" style="margin-top:10px"><span class="m13a-lectura">Todavía no corriste las pruebas.</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Instala pytest y corre tus primeras pruebas</h3></div><p>Vas a instalar pytest con el archivo <code>requirements.txt</code> del proyecto, que fija la versión 9.2.0, y a correr las pruebas del capítulo. Abre una terminal en la carpeta <code>caja-tienda</code>. Si prefieres no instalar nada en tu Python principal, usa un entorno virtual; cómo se crea está en <a href="https://aaramirez.github.io/programacion-python/temario.html" target="_blank" rel="noopener">«Programación en Python»</a>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py -m pip install -r requirements.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py -m pytest cap13_primera_prueba</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py -m pytest cap13_primera_prueba/rojo_contar_con_descuento.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m pip install -r requirements.txt</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m pytest cap13_primera_prueba</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m pytest cap13_primera_prueba/rojo_contar_con_descuento.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Instala pytest con el primer comando.</span></li><li><span>Corre las pruebas de la carpeta del capítulo y cuenta los puntos.</span></li><li><span>Corre el archivo <code>rojo_</code> y busca las líneas que empiezan con <code>E</code>.</span></li><li><span>Abre <code>cap13_primera_prueba/ventas.py</code> en tu editor, cambia el <code>&gt;=</code> de <code>precio_con_descuento</code> por <code>&gt;</code>, guarda y repite el paso 2. Al terminar, devuelve el <code>&gt;=</code> a su lugar.</span></li></ol><p><b>Qué observar:</b> el paso 2 muestra 11 puntos y <code>11 passed</code>. El paso 3, <code>1 failed, 1 passed</code>, con <code>assert 0 == 1</code>. pytest no junta solos los archivos <code>rojo_</code>, porque no empiezan con <code>test_</code>: solo los corre si los nombras. En el paso 4 cae una sola prueba, <code>test_justo_20_lleva_descuento</code>, con <code>assert 20.0 == 19.0</code>: la venta de 20 USD dejó de llevar descuento y la prueba lo notó en una fracción de segundo. El tiempo del resumen cambia de una computadora a otra.</p></div><div class="prose"><h3>En otros lenguajes</h3><p>La misma prueba en JavaScript, con el corredor de pruebas que trae Node.js (<code>node --test</code>), y en Go, con el paquete <code>testing</code> (<code>go test</code>). Cambian los nombres y la forma de afirmar; la idea es idéntica: una función de prueba por caso, que llama a la función y compara con lo esperado.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">const test = require("node:test");</span>
+<span class="ln">const assert = require("node:assert");</span>
+<span class="ln"></span>
+<span class="ln">test("justo 20 lleva descuento", () =&gt; {</span>
+<span class="ln">  assert.strictEqual(precioConDescuento(20.0), 19.0);</span>
+<span class="ln">});</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">func TestJusto20LlevaDescuento(t *testing.T) {</span>
+<span class="ln">	if got := PrecioConDescuento(20.0); got != 19.0 {</span>
+<span class="ln">		t.Errorf("PrecioConDescuento(20) = %v, quería 19", got)</span>
+<span class="ln">	}</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>En Go, la convención es parecida a la de pytest: el archivo termina en <code>_test.go</code> y cada prueba es una función que empieza con <code>Test</code>.</p></div></section>
+<section><h2>Elegir los casos: el normal, los bordes y los inválidos</h2><div class="prose"><p>No se puede probar una función con todos los montos posibles. Hay que elegir pocos casos, pero los que más dicen.</p></div><div class="analogia"><b>Imagínalo así</b><p>El ascensor de un edificio dice «máximo 8 personas». Para comprobar que funciona, nadie lo prueba con 1, con 2, con 3 y así hasta 8. Se prueba con un grupo normal, de 4; con 8 justas, el límite; y con 9, para ver que suena la alarma. Si funciona con 4, con 8 y con 9, es casi seguro que funciona con 5, 6 y 7.</p></div><div class="prose"><p>Los casos de prueba se eligen en tres familias:</p><ul><li><b>El caso normal</b> (<i>happy path</i>, el camino feliz): el uso de todos los días. Una venta de 12,50 y otra de 25,00.</li><li><b>Los casos borde</b> (<i>edge cases</i>): los valores justo en el límite de una regla y justo al lado. Donde la especificación cambia de comportamiento, en 20 USD, se prueba 20,00 y 19,99. Para las listas, la vacía (un día sin ventas) y la de un solo elemento.</li><li><b>Los casos inválidos</b> (<i>invalid input</i>): lo que no cumple la precondición. Un monto de 0 y uno negativo, para comprobar que la función los rechaza.</li></ul><p>La razón de los bordes es la de siempre: ahí se esconden los errores. Un <code>&gt;</code> donde iba <code>&gt;=</code>, un <code>range</code> que se queda corto, el error de uno de más o uno de menos del capítulo 6. La venta de 25,00 da lo mismo con <code>&gt;</code> que con <code>&gt;=</code>; solo la de 20,00 los distingue. Por eso a esta técnica se le llama <b>análisis de valores límite</b> (<i>boundary value analysis</i>).</p></div><figure class="fig fig-esquema" id="13-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:760px" role="img" aria-label="Elegir los casos en una recta de montos en USD, de menos 5 a 30, partida en tres zonas. Por debajo de 0 y en 0, rechazada con ValueError. Entre 0 y 20, sin descuento. Desde 20, 5 % de descuento. Sobre la recta, los casos de test_ventas.py: menos 3,50 y 0, inválidos; 12,50, normal; 19,99 y 20,00, los bordes, uno a cada lado de la marca; y 25,00, normal. Una nota en el 20: aquí mayor y mayor o igual dan distinto. Abajo, los bordes de una lista: la lista vacía, un día sin ventas con total 0 y promedio 0, y las seis ventas del día, con total 55.15 y promedio 9.19.">
+<text x="20" y="24" class="t t-xs t-m">UNA RECTA DE MONTOS (USD) Y LOS CASOS QUE SE PRUEBAN</text>
+<rect x="60" y="96" width="110" height="34" class="c-fis"/>
+<rect x="170" y="96" width="440" height="34" class="caja"/>
+<rect x="610" y="96" width="230" height="34" class="c-enl"/>
+<text x="115" y="118" class="t t-s k-fis t-b" text-anchor="middle">rechazada</text>
+<text x="390" y="118" class="t t-s t-m t-b" text-anchor="middle">sin descuento</text>
+<text x="725" y="118" class="t t-s k-enl t-b" text-anchor="middle">5 % de descuento</text>
+<path d="M60 150H840" class="ln" style="stroke-width:2"/>
+<path d="M60 144V156M170 140V160M445 144V156M610 140V160M720 144V156M830 144V156" class="ln" style="stroke-width:2"/>
+<text x="60" y="176" class="t t-s t-m" text-anchor="middle">−5</text>
+<text x="170" y="176" class="t t-s t-b" text-anchor="middle">0</text>
+<text x="610" y="176" class="t t-s t-b" text-anchor="middle">20</text>
+<text x="830" y="176" class="t t-s t-m" text-anchor="middle">30</text>
+<circle cx="93" cy="150" r="7" class="c-fis"/><text x="93" y="78" class="t t-s t-mono k-fis" text-anchor="middle">−3.50</text><path d="M93 82V142" class="ln ln-d"/>
+<circle cx="170" cy="150" r="7" class="c-fis"/><text x="170" y="78" class="t t-s t-mono k-fis" text-anchor="middle">0</text><path d="M170 82V142" class="ln ln-d"/>
+<circle cx="445" cy="150" r="7" class="c-red"/><text x="445" y="78" class="t t-s t-mono k-red" text-anchor="middle">12.50</text><path d="M445 82V142" class="ln ln-d"/>
+<circle cx="600" cy="150" r="7" class="c-red"/><text x="560" y="78" class="t t-s t-mono k-red" text-anchor="middle">19.99</text><path d="M568 82L600 142" class="ln ln-d"/>
+<circle cx="614" cy="150" r="7" class="c-enl"/><text x="656" y="78" class="t t-s t-mono k-enl" text-anchor="middle">20.00</text><path d="M648 82L614 142" class="ln ln-d"/>
+<circle cx="720" cy="150" r="7" class="c-enl"/><text x="740" y="78" class="t t-s t-mono k-enl" text-anchor="middle">25.00</text><path d="M736 82L720 142" class="ln ln-d"/>
+<text x="20" y="52" class="t t-xs t-m">INVÁLIDOS</text>
+<text x="445" y="52" class="t t-xs t-m" text-anchor="middle">NORMAL</text>
+<text x="608" y="52" class="t t-xs k-warm" text-anchor="middle">BORDES</text>
+<text x="760" y="52" class="t t-xs t-m">NORMAL</text>
+<text x="610" y="198" class="t t-s k-warm" text-anchor="middle">aquí &gt; y &gt;= dan distinto</text>
+<path d="M20 222H880" class="ln ln-d"/>
+<text x="20" y="246" class="t t-xs t-m">LOS BORDES DE UNA LISTA</text>
+<rect x="20" y="256" width="410" height="56" rx="8" class="caja s-warm" style="stroke-width:2"/>
+<text x="36" y="279" class="t t-mono k-warm">[]</text>
+<text x="70" y="279" class="t t-s t-b">un día sin ventas</text>
+<text x="36" y="300" class="t t-s t-m">total 0 y promedio 0, según la especificación</text>
+<rect x="470" y="256" width="410" height="56" rx="8" class="caja"/>
+<text x="486" y="279" class="t t-s t-mono">[12.50, 3.75, 8.20, 1.10, 25.00, 4.60]</text>
+<text x="486" y="300" class="t t-s t-m">las seis ventas del día: total 55.15, promedio 9.19</text>
+</svg></div><figcaption><b>Elegir los casos en una recta.</b> Una recta de montos en USD, de −5 a 30, partida en tres zonas por dos marcas. A la izquierda de 0, en naranja, «rechazada: ValueError». Entre 0 y 20, en gris, «sin descuento». Desde 20, en verde, «5 % de descuento». Sobre la recta, los casos que prueba <code>test_ventas.py</code>: −3,50 y 0 (inválidos), 12,50 (normal), 19,99 y 20,00 (los bordes, uno a cada lado de la marca) y 25,00 (normal). Una flecha señala el 20,00 con la nota: «aquí <code>&gt;</code> y <code>&gt;=</code> dan distinto». Abajo, aparte, los bordes de una lista: <code>[]</code> (día sin ventas) y las seis ventas del día.</figcaption></figure><div class="prose"><p>Con esa idea, las 11 pruebas de <code>test_ventas.py</code> cubren esto:</p><div class="tbl"><table><thead><tr><th>Familia</th><th>Caso</th><th>Se espera</th></tr></thead><tbody><tr><td>Normal</td><td><code>precio_con_descuento(12.50)</code></td><td>12.50, sin descuento</td></tr><tr><td>Normal</td><td><code>precio_con_descuento(25.00)</code></td><td>23.75</td></tr><tr><td>Borde</td><td><code>precio_con_descuento(20.00)</code></td><td>19.00: los 20 USD justos sí llevan descuento</td></tr><tr><td>Borde</td><td><code>precio_con_descuento(19.99)</code></td><td>19.99</td></tr><tr><td>Inválido</td><td><code>precio_con_descuento(0)</code> y <code>(-3.50)</code></td><td><code>ValueError</code></td></tr><tr><td>Normal</td><td>total y promedio de las ventas del día</td><td>55.15 y 9.19</td></tr><tr><td>Borde</td><td>total y promedio de <code>[]</code></td><td>0 y 0</td></tr><tr><td>Normal</td><td><code>contar_con_descuento</code> de las ventas del día</td><td>1 (la de 25,00)</td></tr><tr><td>Borde</td><td><code>contar_con_descuento([20.00, 19.99])</code></td><td>1</td></tr></tbody></table></div><p>¿De dónde salen los valores esperados? <b>De la especificación, nunca del programa.</b> Si corres la función, ves que da 23.75 y copias ese número en la prueba, la prueba solo comprueba que la función hace lo que ya hacía, aunque esté mal. El valor esperado se calcula aparte, a mano o con la calculadora: 25 menos el 5 % es 23,75. Si la función y tu cuenta no coinciden, uno de los dos está mal, y vale la pena saber cuál.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Qué pasa si faltan las pruebas de borde</h3></div><p>Vas a usar el laboratorio «Rojo y verde» de la sección anterior para ver qué pruebas atrapan cada error.</p><ol class="steps"><li><span>En la lista, elige «Compara con &gt; en lugar de &gt;=» y corre las pruebas. Anota qué pruebas quedan en rojo.</span></li><li><span>Elige «El promedio no prevé un día sin ventas» y corre las pruebas otra vez. Anota cuáles caen.</span></li><li><span>Para cada error, pregúntate: si el archivo de pruebas tuviera solo los casos normales (12,50, 25,00 y las ventas del día), ¿alguna prueba lo habría notado?</span></li><li><span>Vuelve a «Sin romper» y, a mano, cambia en <code>ventas.py</code> el <code>&gt;=</code> de <code>contar_con_descuento</code> por <code>&gt;</code>. Corre las pruebas.</span></li></ol><p><b>Qué observar:</b> en el paso 1 cae solo <code>test_justo_20_lleva_descuento</code>, y en el paso 2 solo <code>test_dia_sin_ventas</code>, con <code>ZeroDivisionError</code>. Las dos son pruebas de borde: con solo los casos normales, los dos errores habrían pasado sin que nadie los viera. En el paso 4 cae solo <code>test_contar_con_descuento_en_el_borde</code>. En los tres casos, el caso normal da lo mismo con el error que sin él; solo el borde los distingue.</p></div></section>
+<section><h2>De rojo a verde: escribir la prueba, verla fallar y hacerla pasar</h2><div class="prose"><p>Hasta aquí, las pruebas llegaron después de la función. Se pueden escribir antes, y conviene más de lo que parece.</p></div><div class="analogia"><b>Imagínalo así</b><p>Los detectores de humo tienen un botón de prueba. Cuando instalas uno, lo aprietas y suena. Si nunca lo apretaste, no sabes si funciona: puede que no tenga batería y que nunca vaya a sonar. Una prueba que nunca viste fallar es ese detector: tal vez vigila, tal vez no.</p></div><div class="prose"><p>El ciclo tiene dos colores, los que usa casi toda herramienta de pruebas:</p><ol class="steps"><li><span><b>Rojo</b> (<i>red</i>): escribes la prueba de lo que todavía no existe o no funciona, la corres y la ves fallar. Así compruebas que la prueba es capaz de fallar, y que falla por la razón que esperabas.</span></li><li><span><b>Verde</b> (<i>green</i>): escribes el código mínimo para que la prueba pase, y la corres otra vez.</span></li></ol><p>Después del verde, con la prueba vigilando, puedes ordenar el código con tranquilidad: si lo rompes, la prueba se pone roja. Así se escribió <code>contar_con_descuento</code>. Primero, las dos pruebas, antes que la función:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def test_contar_con_descuento():</span>
+<span class="ln">    assert contar_con_descuento([12.50, 3.75, 8.20, 1.10, 25.00, 4.60]) == 1</span>
+<span class="ln"></span>
+<span class="ln">def test_contar_con_descuento_en_el_borde():</span>
+<span class="ln">    assert contar_con_descuento([20.00, 19.99]) == 1</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Rojo, primera vez.</b> Como la función todavía no existe, pytest ni siquiera puede cargar el archivo de pruebas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">E   ImportError: cannot import name 'contar_con_descuento' from 'ventas' (…)</span>
+<span class="ln">…</span>
+<span class="ln">1 error in 0.19s</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Es rojo, y es el esperado: la prueba busca algo que no hay. Ahora se escribe la función. La primera versión tenía un descuido, el de siempre:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def contar_con_descuento(ventas):</span>
+<span class="ln">    cuantas = 0</span>
+<span class="ln">    for venta in ventas:</span>
+<span class="ln">        if venta &gt; 20:</span>
+<span class="ln">            cuantas = cuantas + 1</span>
+<span class="ln">    return cuantas</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Rojo, segunda vez.</b> La prueba de las ventas del día pasa, pero la del borde falla con <code>assert 0 == 1</code>: es la salida que leíste en la sección de pytest. La prueba de borde hizo su trabajo antes de que la función llegara a la caja de Amparo.</p><p><b>Verde.</b> Se cambia <code>&gt;</code> por <code>&gt;=</code>, se corre otra vez y aparece <code>2 passed</code>. Desde ahora, si alguien vuelve a poner <code>&gt;</code>, esas dos pruebas avisan.</p></div><figure class="fig fig-flujo" id="13-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:720px" role="img" aria-label="El ciclo rojo y verde, en cuatro estaciones unidas por flechas. Escribir la prueba lleva a Rojo: la prueba falla, con dos ejemplos al costado: ImportError porque la función todavía no existe, y assert 0 == 1 porque compara con mayor en lugar de mayor o igual. De ahí, escribir el código mínimo lleva a Verde: la prueba pasa, 2 passed. Desde el verde, una flecha punteada pasa por ordenar el código, con la prueba vigilando, y vuelve a escribir la próxima prueba. Al centro, la regla: una prueba que nunca viste en rojo puede estar probando otra cosa.">
+<defs>
+<marker id="m13d6-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+</defs>
+<rect x="40" y="30" width="250" height="70" rx="10" class="caja" style="stroke-width:2"/>
+<text x="165" y="60" class="t t-b" text-anchor="middle">1. Escribir la prueba</text>
+<text x="165" y="80" class="t t-s t-m" text-anchor="middle">lo que debe dar, según la especificación</text>
+<rect x="560" y="30" width="250" height="70" rx="10" class="c-fis" style="stroke-width:2"/>
+<text x="685" y="60" class="t t-b k-fis" text-anchor="middle">2. Rojo: la prueba falla</text>
+<text x="685" y="80" class="t t-s k-fis" text-anchor="middle">por la razón que esperabas</text>
+<rect x="560" y="230" width="250" height="70" rx="10" class="caja" style="stroke-width:2"/>
+<text x="685" y="260" class="t t-b" text-anchor="middle">3. Escribir el código mínimo</text>
+<text x="685" y="280" class="t t-s t-m" text-anchor="middle">lo justo para que pase</text>
+<rect x="40" y="230" width="250" height="70" rx="10" class="c-enl" style="stroke-width:2"/>
+<text x="165" y="260" class="t t-b k-enl" text-anchor="middle">4. Verde: la prueba pasa</text>
+<text x="165" y="280" class="t t-s t-mono k-enl" text-anchor="middle">2 passed</text>
+<path d="M294 65H554" class="ln" style="stroke-width:2" marker-end="url(#m13d6-f)"/>
+<path d="M685 104V224" class="ln" style="stroke-width:2" marker-end="url(#m13d6-f)"/>
+<path d="M556 265H296" class="ln" style="stroke-width:2" marker-end="url(#m13d6-f)"/>
+<path d="M120 226V104" class="ln ln-d" style="stroke-width:2" marker-end="url(#m13d6-f)"/>
+<text x="112" y="150" class="t t-s t-m" text-anchor="end">ordenar el código,</text>
+<text x="112" y="166" class="t t-s t-m" text-anchor="end">con la prueba</text>
+<text x="112" y="182" class="t t-s t-m" text-anchor="end">vigilando; y la</text>
+<text x="112" y="198" class="t t-s t-m" text-anchor="end">próxima prueba</text>
+<text x="700" y="140" class="t t-xs t-m">EJEMPLOS DE ROJO</text>
+<text x="700" y="160" class="t t-s t-mono k-fis">ImportError</text>
+<text x="700" y="176" class="t t-s t-m">la función no existe</text>
+<text x="700" y="200" class="t t-s t-mono k-fis">assert 0 == 1</text>
+<text x="700" y="216" class="t t-s t-m">compara con &gt;</text>
+<rect x="230" y="130" width="380" height="60" rx="8" class="caja" style="stroke-dasharray:5 4"/>
+<text x="420" y="156" class="t t-s t-b" text-anchor="middle">Una prueba que nunca viste en rojo</text>
+<text x="420" y="174" class="t t-s t-b" text-anchor="middle">puede estar probando otra cosa.</text>
+<text x="450" y="336" class="t t-s t-m" text-anchor="middle">El tercer paso de TDD, ordenar sin cambiar lo que hace, está en «Ingeniería de software».</text>
+</svg></div><figcaption><b>El ciclo rojo y verde.</b> Un círculo con tres estaciones unidas por flechas. «Escribir la prueba» lleva a «Rojo: la prueba falla», con dos ejemplos al costado: <code>ImportError</code> porque la función no existe y <code>assert 0 == 1</code> porque compara con <code>&gt;</code>. De ahí, «Escribir el código mínimo» lleva a «Verde: la prueba pasa», con «2 passed». Desde el verde, una flecha punteada sale hacia «ordenar el código», con la nota «la prueba vigila mientras cambias», y vuelve a empezar con la próxima prueba. Al centro, la regla: «una prueba que nunca viste en rojo puede estar probando otra cosa».</figcaption></figure><div class="prose"><p>Ver el rojo primero no es un ritual. Atrapa un error muy común: la prueba que pasa siempre. Por ejemplo, una función de prueba sin ningún <code>assert</code>, o una que llama a otra función por error, o una cuyo nombre no empieza con <code>test</code> y que pytest nunca corre. Todas esas dan verde sin vigilar nada. Si la viste en rojo por la razón correcta, sabes que vigila.</p></div><div class="lab" id="13-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Escribe la prueba que falta para el caso borde de un día sin ventas</h3></div><p class="hint">Un <code>ventas.py</code> con <code>total_del_dia</code> y <code>promedio</code>, y un archivo de pruebas que solo prueba las ventas del día de ejemplo: las dos pruebas pasan. Escribe en el recuadro la prueba del día sin ventas, según la especificación (total 0 y promedio 0), y córrela con pytest dentro de la página. Mírala fallar con <code>ZeroDivisionError</code>, arregla <code>promedio</code> en <code>ventas.py</code> y córrela otra vez hasta verla en verde. La lectura te avisa si tu prueba no afirma nada, si no usa la lista vacía o si nunca la viste en rojo. Si te trabas, hay botones con una prueba posible y con el arreglo.</p><style>
+[id="13-lab-2"] .m13b-arch{font:700 .78rem var(--f-display);letter-spacing:.04em;color:var(--accent);margin:10px 0 4px}
+[id="13-lab-2"] .m13b-area{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:400 .82rem/1.5 var(--f-mono);background:var(--card);color:var(--ink);tab-size:4;white-space:pre;overflow:auto;resize:vertical}
+[id="13-lab-2"] .m13b-area:focus{outline:2px solid var(--accent);outline-offset:-2px}
+[id="13-lab-2"] .m13b-tuya{border-color:var(--accent);border-width:2px}
+[id="13-lab-2"] .m13b-pre{margin:0;padding:8px 10px;border-radius:8px;background:var(--paper);font:400 .8rem/1.45 var(--f-mono);white-space:pre;overflow:auto;max-height:18em}
+[id="13-lab-2"] details{margin-top:8px}
+[id="13-lab-2"] summary{cursor:pointer;font:600 .85rem var(--f-display);color:var(--muted)}
+[id="13-lab-2"] .m13b-lista{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+[id="13-lab-2"] .m13b-lista li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px;align-items:start;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:400 .8rem/1.4 var(--f-mono)}
+[id="13-lab-2"] .m13b-lista li b{font-family:var(--f-display);text-align:center;border-radius:4px;color:var(--card);background:var(--muted)}
+[id="13-lab-2"] .m13b-lista li.m13b-ok{border-color:var(--good)}
+[id="13-lab-2"] .m13b-lista li.m13b-ok b{background:var(--good)}
+[id="13-lab-2"] .m13b-lista li.m13b-mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="13-lab-2"] .m13b-lista li.m13b-mal b{background:var(--warm)}
+[id="13-lab-2"] .m13b-lista small{display:block;color:var(--warm);overflow-wrap:anywhere;white-space:normal}
+[id="13-lab-2"] .m13b-lista span{overflow-wrap:anywhere}
+[id="13-lab-2"] .m13b-estado{align-self:center}
+</style>
+<p class="hint">Escribe tu prueba en el recuadro de borde azul. La primera vez tarda unos segundos, porque se descargan Python y pytest.</p>
+<p class="m13b-arch">VENTAS.PY</p>
+<textarea class="m13b-area m13b-codigo" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código de ventas.py"></textarea>
+<details><summary>Ver las pruebas que ya están en test_ventas.py</summary><pre class="m13b-pre m13b-hechas"></pre></details>
+<p class="m13b-arch">TU PRUEBA (SE AGREGA AL FINAL DE TEST_VENTAS.PY)</p>
+<textarea class="m13b-area m13b-tuya" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Tu prueba"></textarea>
+<div class="btns" style="margin-top:10px"><button type="button" class="primary m13b-correr">Correr las pruebas</button><button type="button" class="m13b-ver">Ver una prueba posible</button><button type="button" class="m13b-arreglo">Ver el arreglo de promedio</button><button type="button" class="m13b-inicio">Volver al principio</button></div>
+<p class="m13b-estado hint" aria-live="polite"></p>
+<ul class="m13b-lista" aria-label="Resultado de cada prueba"></ul>
+<details class="m13b-det" hidden><summary>Ver el informe completo de pytest</summary><pre class="m13b-pre m13b-salida"></pre></details>
+<div class="readout texto" aria-live="polite" style="margin-top:10px"><span class="m13b-lectura">Todavía no corriste las pruebas.</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Del rojo al verde con el día sin ventas</h3></div><p>Vas a correr un archivo rojo a propósito, arreglar la función y verlo pasar. Abre una terminal en la carpeta <code>caja-tienda</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py -m pytest cap13_primera_prueba/rojo_dia_sin_ventas.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m pytest cap13_primera_prueba/rojo_dia_sin_ventas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre el comando y busca la línea <code>E</code> del error.</span></li><li><span>Abre <code>cap13_primera_prueba/rojo_dia_sin_ventas.py</code> en tu editor. Dentro de <code>promedio</code>, antes de la línea <code>total = 0</code>, agrega dos líneas con sangría: <code>if len(ventas) == 0:</code> y, debajo, con más sangría, <code>return 0</code>. Guarda.</span></li><li><span>Corre el mismo comando otra vez.</span></li></ol><p><b>Qué observar:</b> la primera vez, el resumen es <code>1 failed, 1 passed</code> y la línea <code>E</code> dice <code>ZeroDivisionError: division by zero</code>: la prueba del día sin ventas encontró la división entre 0. Después del arreglo, el resumen es <code>2 passed</code>. Es el mismo ciclo del laboratorio, en tu computadora. Si te equivocas con la sangría, pytest no llega a correr nada y muestra un <code>IndentationError</code>: corrígela y vuelve a intentar.</p></div></section>
+<section><h2>La pirámide de pruebas, TDD y los procesos ágiles están en Ingeniería de software</h2><div class="prose"><p>Las pruebas de este capítulo prueban una función a la vez, sola, sin red, sin base de datos y sin pantalla. Se llaman <b>pruebas unitarias</b> (<i>unit tests</i>), y son la base de todo lo demás: rápidas, cientos por segundo, y precisas, porque cuando una falla dice qué función se rompió.</p><p>Un sistema grande también necesita otras: <b>pruebas de integración</b> (<i>integration tests</i>), que comprueban que varias partes funcionan juntas, como la caja y su inventario, y <b>pruebas de extremo a extremo</b> (<i>end-to-end tests</i>), que usan el sistema completo como lo usaría una persona. Cuántas de cada tipo conviene tener se dibuja como una pirámide, con muchas unitarias abajo y pocas de extremo a extremo arriba. Escribir siempre la prueba antes que el código, como hiciste con <code>contar_con_descuento</code>, convertido en método de trabajo, se llama <b>desarrollo guiado por pruebas</b> (<i>test-driven development</i>, TDD). La pirámide y TDD están en <a href="https://aaramirez.github.io/desarrollo-de-aplicaciones/08-pruebas.html" target="_blank" rel="noopener">«Pruebas»</a>, y cómo encajan en el trabajo de un equipo, en <a href="https://aaramirez.github.io/desarrollo-de-aplicaciones/03-metodologias.html" target="_blank" rel="noopener">«Metodologías»</a>, los dos de «Ingeniería de software».</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde viven las pruebas hoy.</b> En casi cualquier proyecto de software profesional, al lado del código hay una carpeta de pruebas, y nadie mezcla un cambio sin que pasen todas. Lo hace un servicio de <b>integración continua</b> (<i>continuous integration</i>): cada vez que alguien sube un cambio, un servidor descarga el proyecto, corre las pruebas (en Python, casi siempre con pytest) y marca el cambio en rojo o en verde para que todo el equipo lo vea. Cada lenguaje tiene sus herramientas: <code>unittest</code> y pytest en Python, Jest, Vitest o el corredor de Node.js en JavaScript, <code>go test</code> en Go, <code>cargo test</code> en Rust. Y hay una costumbre que vale para todos: cuando aparece un error en producción, antes de arreglarlo se escribe la prueba que lo reproduce. Así se ve en rojo, se arregla hasta verla en verde, y ese error no vuelve a colarse.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Cada función importante con una prueba que la vigila.</b> Antes de escribir una función, se escribe su especificación: qué recibe, qué supone (la precondición) y qué devuelve (la postcondición). Escribirla obliga a decidir los casos dudosos, como los 20 USD justos o el día sin ventas. Probar a mano dice si algo funciona ahora; una prueba automática dice si sigue funcionando después de cada cambio, y atrapa las regresiones. <code>assert</code> afirma algo y detiene el programa si es falso, pero Python lo salta con <code>-O</code>: sirve para probar, no para validar lo que escribe el usuario. pytest corre cada función <code>test_</code> de cada archivo <code>test_*.py</code> por separado y entrega un informe con los dos lados de cada comparación que falla. Los casos se eligen en tres familias: el normal, los bordes (donde la regla cambia, y justo al lado) y los inválidos, y el valor esperado sale de la especificación, nunca del programa. Y una prueba se ve primero en rojo y después en verde: si nunca falló, puede estar probando otra cosa. En el capítulo siguiente juntas todo en la caja completa de Amparo, con sus pruebas al lado.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre la precondición y la postcondición de una función?</summary><p>La precondición es lo que debe ser cierto antes de llamarla (que el monto sea mayor que 0); la postcondición, lo que será cierto cuando termine si se cumplió la precondición (el monto con el descuento que corresponde, redondeado).</p></details><details><summary>¿Por qué no conviene usar <code>assert</code> para rechazar una venta de 0 que escribió el usuario?</summary><p>Porque Python se salta todas las instrucciones <code>assert</code> cuando corre con <code>-O</code>. La validación de la entrada va con un <code>if</code> y un <code>raise</code>, que funcionan siempre.</p></details><details><summary>¿Qué archivos y qué funciones corre pytest sin que se lo pidas?</summary><p>Los archivos que se llaman <code>test_*.py</code> (o <code>*_test.py</code>) y, dentro de ellos, las funciones cuyo nombre empieza con <code>test</code>.</p></details><details><summary>La regla dice «20 USD o más llevan descuento». ¿Qué dos montos probarías como borde y por qué?</summary><p>20,00 y 19,99, uno a cada lado del límite. Son los que distinguen <code>&gt;=</code> de <code>&gt;</code>: una venta de 25,00 da lo mismo con los dos.</p></details><details><summary>Corres la función, da 23.75 y copias ese número en la prueba. ¿Qué tiene de malo?</summary><p>Que la prueba solo comprueba que la función hace lo que ya hacía, aunque esté mal. El valor esperado se calcula aparte, desde la especificación.</p></details><details><summary>¿Por qué hay que ver una prueba en rojo antes de verla en verde?</summary><p>Para saber que es capaz de fallar y que falla por la razón esperada. Una prueba sin <code>assert</code>, o que pytest no encuentra, da verde sin vigilar nada.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la cobertura de código (<i>code coverage</i>) y por qué un 100 % de cobertura no garantiza que el programa esté bien?<small>Pista: busca «pytest-cov» y «cobertura de código limitaciones».</small></li><li>¿Qué son las pruebas basadas en propiedades y qué hace la biblioteca Hypothesis?<small>Pista: busca «property-based testing Hypothesis Python».</small></li><li>¿Qué es un <i>fixture</i> de pytest y qué problema resuelve cuando muchas pruebas necesitan los mismos datos?<small>Pista: busca «pytest fixtures» en docs.pytest.org.</small></li><li>¿Qué es el diseño por contrato (<i>Design by Contract</i>) y qué lenguaje lo hizo parte de su sintaxis?<small>Pista: busca «Bertrand Meyer diseño por contrato Eiffel».</small></li><li>¿Qué son los <i>doctests</i> y cómo pueden las pruebas vivir dentro de la cadena de documentación?<small>Pista: busca «doctest» en docs.python.org.</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank" rel="noopener">Primeros pasos con pytest <small>instalar pytest, escribir la primera prueba y probar que se lanza un error, en la documentación oficial, en inglés</small></a><a class="vid" href="https://docs.pytest.org/en/stable/explanation/goodpractices.html" target="_blank" rel="noopener">Convenciones para encontrar las pruebas <small>qué archivos y funciones busca pytest y cómo organizar las pruebas de un proyecto, en inglés</small></a><a class="vid" href="https://docs.python.org/es/3/reference/simple_stmts.html#the-assert-statement" target="_blank" rel="noopener">La instrucción assert <small>la referencia del lenguaje, con lo que pasa con <code>-O</code>, en español</small></a><a class="vid" href="https://aaramirez.github.io/desarrollo-de-aplicaciones/08-pruebas.html" target="_blank" rel="noopener">Pruebas en «Ingeniería de software» <small>la pirámide de pruebas, TDD y cómo se prueba una aplicación de verdad</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="13-lab-1"]');
+  if(!raiz)return;
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const $=s=>raiz.querySelector(s);
+  const VENTAS=/*@VENTAS_PY*/String.raw`"""Las funciones de la caja de Tienda Amparo que vigilan las pruebas del capítulo 13.
+
+Cada función dice en su documentación qué recibe, qué supone (precondición) y qué devuelve (postcondición).
+Las pruebas están en test_ventas.py.
+"""
+
+MINIMO_PARA_DESCUENTO = 20  # USD: desde este monto, la venta lleva descuento
+DESCUENTO = 0.05  # 5 %
+
+
+def precio_con_descuento(monto):
+    """Lo que paga el cliente por una venta.
+
+    Recibe: monto, el valor de la venta en USD.
+    Supone: monto es mayor que 0. Si no, lanza ValueError.
+    Devuelve: el monto con 5 % de descuento si es de 20 USD o más, y el monto tal cual si es menor,
+    redondeado a dos decimales.
+    """
+    if monto <= 0:
+        raise ValueError("una venta debe ser mayor que 0")
+    if monto >= MINIMO_PARA_DESCUENTO:
+        return round(monto * (1 - DESCUENTO), 2)
+    return round(monto, 2)
+
+
+def total_del_dia(ventas):
+    """La suma de las ventas del día.
+
+    Recibe: ventas, una lista de montos en USD (puede estar vacía).
+    Devuelve: la suma, redondeada a dos decimales; 0 si no hubo ventas.
+    """
+    total = 0
+    for venta in ventas:
+        total = total + venta
+    return round(total, 2)
+
+
+def promedio(ventas):
+    """El promedio de las ventas del día.
+
+    Recibe: ventas, una lista de montos en USD (puede estar vacía).
+    Devuelve: el total dividido entre el número de ventas, redondeado a dos decimales; 0 si no hubo ventas.
+    """
+    if len(ventas) == 0:
+        return 0
+    return round(total_del_dia(ventas) / len(ventas), 2)
+
+
+def contar_con_descuento(ventas):
+    """Cuántas ventas del día llevaron descuento.
+
+    Recibe: ventas, una lista de montos en USD (puede estar vacía).
+    Devuelve: cuántos montos son de 20 USD o más.
+    """
+    cuantas = 0
+    for venta in ventas:
+        if venta >= MINIMO_PARA_DESCUENTO:
+            cuantas = cuantas + 1
+    return cuantas
+`;
+  const PRUEBAS=/*@TEST_VENTAS_PY*/String.raw`"""Las pruebas de ventas.py. Se corren desde la raíz del proyecto con: python -m pytest cap13_primera_prueba"""
+import pytest
+
+from ventas import contar_con_descuento, precio_con_descuento, promedio, total_del_dia
+
+VENTAS_DEL_DIA = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]
+
+
+# El caso normal
+def test_venta_chica_sin_descuento():
+    assert precio_con_descuento(12.50) == 12.50
+
+
+def test_venta_grande_con_descuento():
+    assert precio_con_descuento(25.00) == 23.75
+
+
+# Los bordes: justo en 20 y justo debajo
+def test_justo_20_lleva_descuento():
+    assert precio_con_descuento(20.00) == 19.00
+
+
+def test_un_centavo_menos_no_lleva_descuento():
+    assert precio_con_descuento(19.99) == 19.99
+
+
+# Los inválidos: una venta de 0 o menos se rechaza
+def test_venta_cero_se_rechaza():
+    with pytest.raises(ValueError):
+        precio_con_descuento(0)
+
+
+def test_venta_negativa_se_rechaza():
+    with pytest.raises(ValueError):
+        precio_con_descuento(-3.50)
+
+
+# El día completo
+def test_total_del_dia():
+    assert total_del_dia(VENTAS_DEL_DIA) == 55.15
+
+
+def test_promedio_del_dia():
+    assert promedio(VENTAS_DEL_DIA) == 9.19
+
+
+def test_dia_sin_ventas():
+    assert total_del_dia([]) == 0
+    assert promedio([]) == 0
+
+
+def test_contar_con_descuento():
+    assert contar_con_descuento(VENTAS_DEL_DIA) == 1
+
+
+def test_contar_con_descuento_en_el_borde():
+    assert contar_con_descuento([20.00, 19.99]) == 1
+`;
+  const CAMBIOS=[
+    null,
+    ['    if monto >= MINIMO_PARA_DESCUENTO:\n        return round(monto * (1 - DESCUENTO), 2)','    if monto > MINIMO_PARA_DESCUENTO:\n        return round(monto * (1 - DESCUENTO), 2)'],
+    ['DESCUENTO = 0.05  # 5 %','DESCUENTO = 0.5  # 50 %'],
+    ['    if monto <= 0:\n        raise ValueError("una venta debe ser mayor que 0")\n',''],
+    ['    total = 0\n','    total = 1\n'],
+    ['    return round(total_del_dia(ventas) / len(ventas), 2)','    return total_del_dia(ventas) / len(ventas)'],
+    ['    if len(ventas) == 0:\n        return 0\n    return round','    return round']
+  ];
+  const POR_QUE=[
+    'Con la versión buena, las 11 pruebas pasan: cada una vigila un caso y todos se cumplen.',
+    'Solo falla la prueba del borde: con <code>&gt;</code>, una venta de 20 USD justos ya no lleva descuento. Las ventas de 12,50 y de 25,00 siguen dando lo mismo, por eso sus pruebas no lo notan. Para esto sirve probar el borde.',
+    'Fallan las dos pruebas que esperan el descuento: 25,00 da 12,50 en lugar de 23,75, y 20,00 da 10,00 en lugar de 19,00. Las ventas chicas no cambian, porque no llevan descuento.',
+    'Fallan las dos pruebas de los inválidos: esperaban que la función se negara (<code>ValueError</code>) y la función devolvió un precio. pytest lo dice así: <code>DID NOT RAISE</code>, «no lanzó el error».',
+    'Un solo error hace caer tres pruebas: el total da 56,15, el promedio 9,36 y el día sin ventas, 1. Es el acumulador mal inicializado del capítulo 5: las pruebas no dicen dónde está el error, pero sí qué resultados están mal, y eso apunta a la suma.',
+    'Falla solo la prueba del promedio: el valor exacto es 9,191666…, y la prueba espera 9,19. La especificación dice «redondeado a dos decimales», y la prueba hace cumplir esa promesa.',
+    'Falla la prueba del día sin ventas, y no con un «esperaba esto y obtuve aquello» sino con un error de ejecución: <code>ZeroDivisionError</code>, porque divide entre 0 ventas. El caso borde encontró algo que el caso normal nunca habría mostrado.'
+  ];
+  const nombres=(PRUEBAS.match(/^def (test_\w+)/gm)||[]).map(s=>s.slice(4));
+  const area=$('.m13a-codigo'),sel=$('.m13a-error'),lista=$('.m13a-lista'),est=$('.m13a-estado'),lectura=$('.m13a-lectura'),btn=$('.m13a-correr');
+  $('.m13a-pruebas').textContent=PRUEBAS;
+  function version(k){const c=CAMBIOS[k];return c?VENTAS.replace(c[0],c[1]):VENTAS;}
+  function pintarLista(r){
+    lista.innerHTML=nombres.map(n=>{const e=r?r[n]:null;
+      return '<li class="'+(e?(e.ok?'m13a-ok':'m13a-mal'):'')+'"><b role="img" aria-label="'+(e?(e.ok?'pasó':'falló'):'sin correr')+'">'+(e?(e.ok?'✓':'✗'):'·')+'</b><span>'+n+(e&&!e.ok&&e.detalle?'<small>'+FP.esc(e.detalle)+'</small>':'')+'</span></li>';}).join('');
+  }
+  function analizar(salida){
+    const lin=salida.split('\n'),fallas={};let actual=null;
+    lin.forEach(l=>{const h=l.match(/^_{2,} (test_\w+) _{2,}$/);if(h){actual=h[1];fallas[actual]=fallas[actual]||'';return;}
+      if(actual&&!fallas[actual]&&/^E\s+/.test(l))fallas[actual]=l.replace(/^E\s+/,'').trim();});
+    lin.forEach(l=>{const f=l.match(/^FAILED \S+::(test_\w+)/);if(f&&!(f[1] in fallas))fallas[f[1]]='';});
+    const r={};nombres.forEach(n=>{r[n]=(n in fallas)?{ok:false,detalle:fallas[n]}:{ok:true};});
+    const num=k=>{const m=salida.match(new RegExp('(\\d+) '+k));return m?+m[1]:0;};
+    return {r,pasaron:num('passed'),fallaron:num('failed'),errores:num('error')};
+  }
+  async function correr(){
+    btn.disabled=true;est.textContent='Preparando…';
+    try{
+      const py=await FP.cargar(t=>{est.textContent=t;});
+      py.runPython("import sys\nsys.modules.pop('ventas', None)");
+      const res=await FP.pruebas({'ventas.py':area.value,'test_ventas.py':PRUEBAS},t=>{est.textContent=t;});
+      $('.m13a-salida').textContent=res.salida;$('.m13a-det').hidden=false;
+      const a=analizar(res.salida);
+      if(a.errores&&!a.pasaron&&!a.fallaron){
+        pintarLista(null);est.textContent='pytest no pudo cargar las pruebas.';
+        lectura.innerHTML='<span class="warn">Ninguna prueba llegó a correr.</span> pytest no pudo importar <code>ventas.py</code>: casi siempre es un error de sintaxis o de sangría en lo que editaste. Abre el informe completo y busca la línea que empieza con <code>E</code>.';
+        return;}
+      pintarLista(a.r);
+      est.textContent=a.pasaron+' pasaron, '+a.fallaron+' fallaron.';
+      const k=nombres.length;const iguales=CAMBIOS.findIndex((c,i)=>version(i)===area.value);
+      const caidas=nombres.filter(n=>!a.r[n].ok);
+      lectura.innerHTML=(a.fallaron?'<span class="warn">Rojo: '+a.fallaron+' de '+k+' pruebas fallaron</span> ('+caidas.join(', ')+'). ':'<span class="ok">Verde: las '+k+' pruebas pasaron.</span> ')+
+        (iguales>=0?POR_QUE[iguales]:(a.fallaron?'Lee la línea roja de cada prueba que falló: dice qué valor esperaba la prueba y cuál devolvió tu versión.':'Tu cambio no rompió ninguna promesa que las pruebas vigilen. ¿Hay algún caso que ninguna prueba cubre?'));
+    }catch(e){est.textContent=e.message;}
+    finally{btn.disabled=false;}
+  }
+  sel.addEventListener('change',()=>{area.value=version(+sel.value);pintarLista(null);lectura.textContent='Cambiaste ventas.py. Corre las pruebas para ver cuáles lo notan.';});
+  area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();area.setRangeText('    ',area.selectionStart,area.selectionEnd,'end');}});
+  btn.addEventListener('click',correr);
+  area.value=VENTAS;pintarLista(null);
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="13-lab-2"]');
+  if(!raiz)return;
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const $=s=>raiz.querySelector(s);
+  const VENTAS='def total_del_dia(ventas):\n    """La suma de las ventas del día; 0 si no hubo ventas."""\n    total = 0\n    for venta in ventas:\n        total = total + venta\n    return round(total, 2)\n\n\ndef promedio(ventas):\n    """El promedio, redondeado a dos decimales; 0 si no hubo ventas."""\n    return round(total_del_dia(ventas) / len(ventas), 2)\n';
+  const ARREGLO='def total_del_dia(ventas):\n    """La suma de las ventas del día; 0 si no hubo ventas."""\n    total = 0\n    for venta in ventas:\n        total = total + venta\n    return round(total, 2)\n\n\ndef promedio(ventas):\n    """El promedio, redondeado a dos decimales; 0 si no hubo ventas."""\n    if len(ventas) == 0:\n        return 0\n    return round(total_del_dia(ventas) / len(ventas), 2)\n';
+  const HECHAS='from ventas import promedio, total_del_dia\n\nVENTAS_DEL_DIA = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]\n\n\ndef test_total_del_dia():\n    assert total_del_dia(VENTAS_DEL_DIA) == 55.15\n\n\ndef test_promedio_del_dia():\n    assert promedio(VENTAS_DEL_DIA) == 9.19\n';
+  const TUYA='def test_dia_sin_ventas():\n    # Escribe aquí lo que debe ser cierto un día sin ventas.\n    # Pista: la lista vacía se escribe []\n    pass\n';
+  const SOLUCION='def test_dia_sin_ventas():\n    assert total_del_dia([]) == 0\n    assert promedio([]) == 0\n';
+  const area=$('.m13b-codigo'),tuya=$('.m13b-tuya'),lista=$('.m13b-lista'),est=$('.m13b-estado'),lectura=$('.m13b-lectura'),btn=$('.m13b-correr');
+  let vioRojo=false;
+  $('.m13b-hechas').textContent=HECHAS;
+  const nombresDe=t=>(t.match(/^def (test_\w+)/gm)||[]).map(s=>s.slice(4));
+  function pintar(nombres,r){
+    lista.innerHTML=nombres.map(n=>{const e=r?r[n]:null;
+      return '<li class="'+(e?(e.ok?'m13b-ok':'m13b-mal'):'')+'"><b role="img" aria-label="'+(e?(e.ok?'pasó':'falló'):'sin correr')+'">'+(e?(e.ok?'✓':'✗'):'·')+'</b><span>'+n+(e&&!e.ok&&e.detalle?'<small>'+FP.esc(e.detalle)+'</small>':'')+'</span></li>';}).join('');}
+  function analizar(salida,nombres){
+    const lin=salida.split('\n'),fallas={};let actual=null;
+    lin.forEach(l=>{const h=l.match(/^_{2,} (test_\w+) _{2,}$/);if(h){actual=h[1];fallas[actual]=fallas[actual]||'';return;}
+      if(actual&&!fallas[actual]&&/^E\s+/.test(l))fallas[actual]=l.replace(/^E\s+/,'').trim();});
+    lin.forEach(l=>{const f=l.match(/^FAILED \S+::(test_\w+)/);if(f&&!(f[1] in fallas))fallas[f[1]]='';});
+    const r={};nombres.forEach(n=>{r[n]=(n in fallas)?{ok:false,detalle:fallas[n]}:{ok:true};});
+    const num=k=>{const m=salida.match(new RegExp('(\\d+) '+k));return m?+m[1]:0;};
+    return {r,pasaron:num('passed'),fallaron:num('failed'),errores:num('error')};}
+  async function correr(){
+    btn.disabled=true;est.textContent='Preparando…';
+    try{
+      const py=await FP.cargar(t=>{est.textContent=t;});
+      py.runPython("import sys\nsys.modules.pop('ventas', None)");
+      const pruebas=HECHAS+'\n\n'+tuya.value;
+      const res=await FP.pruebas({'ventas.py':area.value,'test_ventas.py':pruebas},t=>{est.textContent=t;});
+      $('.m13b-salida').textContent=res.salida;$('.m13b-det').hidden=false;
+      const nombres=nombresDe(pruebas),mias=nombresDe(tuya.value);
+      const a=analizar(res.salida,nombres);
+      if(a.errores&&!a.pasaron&&!a.fallaron){pintar(nombres,null);est.textContent='pytest no pudo cargar las pruebas.';
+        lectura.innerHTML='<span class="warn">Ninguna prueba llegó a correr.</span> Hay un error de sintaxis o de sangría en lo que escribiste. Abre el informe completo: la línea que empieza con <code>E</code> dice dónde.';return;}
+      pintar(nombres,a.r);
+      est.textContent=a.pasaron+' pasaron, '+a.fallaron+' fallaron.';
+      const sinNotas=tuya.value.replace(/#.*$/gm,''),usaVacia=/\[\s*\]/.test(sinNotas),afirma=/\bassert\b/.test(sinNotas);
+      const mal=mias.filter(n=>!a.r[n].ok),detalle=mal.length?a.r[mal[0]].detalle:'';
+      let txt;
+      if(!mias.length)txt='<span class="warn">pytest no encontró tu prueba.</span> Solo corre las funciones cuyo nombre empieza con <code>test_</code>.';
+      else if(mal.length&&/ZeroDivisionError/.test(detalle)){vioRojo=true;txt='<span class="warn">Rojo, y es una buena noticia.</span> Tu prueba encontró el caso que <code>promedio</code> no prevé: con 0 ventas divide entre 0 y se detiene con <code>ZeroDivisionError</code>. La especificación promete 0 para un día sin ventas. Ahora arregla <code>promedio</code> en <code>ventas.py</code> (o pulsa «Ver el arreglo de promedio») y vuelve a correr.';}
+      else if(mal.length){vioRojo=true;txt='<span class="warn">Rojo: tu prueba falló</span> con <code>'+FP.esc(detalle||'un error')+'</code>. Compara lo que afirmaste con la especificación: un día sin ventas tiene total 0 y promedio 0.';}
+      else if(a.fallaron)txt='<span class="warn">Falló una de las pruebas que ya estaban.</span> Tu cambio en <code>ventas.py</code> rompió el caso normal: la prueba roja dice qué esperaba.';
+      else if(!afirma)txt='<span class="warn">Verde, pero no vale.</span> Tu prueba no tiene ningún <code>assert</code>: no afirma nada, así que pasa siempre. Una prueba que no puede fallar no vigila nada.';
+      else if(!usaVacia)txt='<span class="warn">Verde, pero todavía no es la prueba que falta.</span> Tu prueba no usa una lista vacía, <code>[]</code>, que es el día sin ventas.';
+      else txt='<span class="ok">Verde: '+a.pasaron+' de '+nombres.length+' pruebas pasan, y una de ellas vigila el día sin ventas.</span> '+(vioRojo?'Viste el ciclo completo: la prueba falló primero, mostró el problema, y pasó cuando lo arreglaste. Si mañana alguien borra el <code>if</code> de <code>promedio</code>, esta prueba avisará.':'Pulsa «Volver al principio», escribe la prueba antes del arreglo y mírala fallar: una prueba que nunca viste en rojo puede estar probando otra cosa.');
+      lectura.innerHTML=txt;
+    }catch(e){est.textContent=e.message;}
+    finally{btn.disabled=false;}}
+  function inicio(){area.value=VENTAS;tuya.value=TUYA;vioRojo=false;pintar(nombresDe(HECHAS+tuya.value),null);$('.m13b-det').hidden=true;est.textContent='';lectura.textContent='Todavía no corriste las pruebas.';}
+  [area,tuya].forEach(t=>t.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();t.setRangeText('    ',t.selectionStart,t.selectionEnd,'end');}}));
+  btn.addEventListener('click',correr);
+  $('.m13b-ver').addEventListener('click',()=>{tuya.value=SOLUCION;lectura.textContent='Esta prueba afirma lo que dice la especificación. Córrela.';});
+  $('.m13b-arreglo').addEventListener('click',()=>{area.value=ARREGLO;lectura.textContent='promedio ahora pregunta primero si hay ventas. Corre las pruebas.';});
+  $('.m13b-inicio').addEventListener('click',inicio);
+  inicio();
+})();
+</script>
+</body>
+</html>

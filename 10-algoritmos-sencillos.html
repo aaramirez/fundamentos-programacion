@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Algoritmos sencillos · Fundamentos de programación · Fundamentos de programación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lo que vale en cualquier lenguaje: qué es un algoritmo, valores y variables, condiciones, bucles, funciones, colecciones, recursión, errores y una primera prueba, con ejemplos en Python que corren en la misma página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="algoritmos-sencillos">
+<header class="topbar"><a class="brand" href="index.html">Fundamentos de <b>programación</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 14</span><h1>Algoritmos sencillos: buscar, contar y ordenar</h1><p class="lede">Con las ventas en una lista y los productos en registros, la caja de Tienda Amparo ya puede contestar preguntas: ¿está este producto?, ¿cuál fue la venta mayor y en qué lugar quedó?, ¿cuántas ventas pasaron de 5 USD?, ¿cómo quedan de menor a mayor? Este capítulo presenta los algoritmos clásicos que responden esas preguntas: la búsqueda lineal, el mayor con su posición, contar y filtrar, el intercambio de dos valores y el ordenamiento por selección. Al final cuenta, con el programa, cuántos pasos da cada uno, y muestra por qué con el doble de datos uno tarda el doble y el otro, cuatro veces más.</p></header>
+<section><h2>Buscar un elemento: la búsqueda lineal</h2><div class="prose"><p>En el capítulo 9, las ventas del día quedaron en una lista y los productos de la tienda, en una lista de registros. Ahora la caja tiene que hacer algo con ellos. La primera pregunta es la más común en cualquier programa: ¿está este dato? Una clienta pide café y Amparo quiere saber si el código P05 está en su lista.</p></div><div class="analogia"><b>Imagínalo así</b><p>Buscas una llave en un manojo donde ninguna tiene etiqueta. No hay atajo: tomas la primera y la pruebas; si no abre, pasas a la siguiente, y así hasta que una abre o se acaba el manojo. Si la llave está, a veces la encuentras al primer intento y a veces al último. Si no está, lo sabes solo después de probarlas todas.</p></div><div class="prose"><p>La <b>búsqueda lineal</b> (<i>linear search</i>), también llamada <b>secuencial</b> (<i>sequential search</i>), es ese método escrito para una computadora: mirar los elementos uno por uno, desde el principio, hasta encontrar el buscado o llegar al final. Como en el capítulo 1, un <b>algoritmo</b> es una receta precisa que termina, y esta es de las más simples que existen. Con las funciones del capítulo 7, queda así:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">codigos = ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08"]</span>
+<span class="ln"></span>
+<span class="ln">def buscar(lista, buscado):</span>
+<span class="ln">    for i in range(len(lista)):</span>
+<span class="ln">        if lista[i] == buscado:</span>
+<span class="ln">            return i</span>
+<span class="ln">    return -1</span>
+<span class="ln"></span>
+<span class="ln">print(buscar(codigos, "P05"))</span>
+<span class="ln">print(buscar(codigos, "P09"))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">4</span>
+<span class="ln">-1</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El recorrido es por posiciones, como en el capítulo 9, porque la respuesta es una posición: P05 está en la 4, la quinta. Dos detalles hacen funcionar el algoritmo. El primero es el <code>return</code> dentro del bucle: en cuanto encuentra el código, la función devuelve la posición y termina, sin mirar los que siguen. El segundo es qué devolver cuando no está. Por costumbre se devuelve <code>-1</code>, una posición que no puede existir, y quien llama a la función sabe que <code>-1</code> quiere decir «no está». Ese <code>return -1</code> va después del bucle, no dentro: solo se llega a él si el bucle miró todos los elementos sin encontrar nada.</p></div><figure class="fig fig-flujo" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 880 340" style="min-width:720px" role="img" aria-label="La búsqueda lineal. A la izquierda, su diagrama de flujo: i empieza en 0; si i ya no es menor que el largo de la lista, se devuelve menos uno, que quiere decir no está; si todavía lo es, se pregunta si lista de i es igual al buscado: si sí, se devuelve i, la posición; si no, i aumenta en uno y se vuelve a la primera pregunta. A la derecha, un ejemplo con los ocho códigos de la tienda, de P01 a P08: buscar P05 mira P01, P02, P03 y P04, que no son, y encuentra P05 en la quinta mirada; devuelve la posición 4 y ni siquiera mira P06, P07 ni P08. Buscar P09, que no existe, mira los ocho y devuelve menos uno.">
+<defs><marker id="f10d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-m">BÚSQUEDA LINEAL: UNO POR UNO, DESDE EL PRINCIPIO</text>
+<rect x="110" y="42" width="160" height="34" rx="8" class="caja"/>
+<text x="190" y="64" class="t t-s t-mono" text-anchor="middle">i = 0</text>
+<path d="M190 76V94" class="ln" marker-end="url(#f10d1-a)"/>
+<path d="M190 96L285 130L190 164L95 130Z" class="c-tra"/>
+<text x="190" y="134" class="t t-s t-mono k-tra t-b" text-anchor="middle">¿i &lt; len(lista)?</text>
+<path d="M285 130H316" class="ln" marker-end="url(#f10d1-a)"/>
+<text x="290" y="122" class="t t-s t-m">no</text>
+<rect x="318" y="110" width="110" height="40" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="373" y="128" class="t t-s t-mono t-b k-warm" text-anchor="middle">devolver -1</text>
+<text x="373" y="143" class="t t-s k-warm" text-anchor="middle">no está</text>
+<path d="M190 164V186" class="ln" marker-end="url(#f10d1-a)"/>
+<text x="198" y="180" class="t t-s t-m">sí</text>
+<path d="M190 188L300 222L190 256L80 222Z" class="c-tra"/>
+<text x="190" y="226" class="t t-s t-mono k-tra t-b" text-anchor="middle">¿lista[i] == buscado?</text>
+<path d="M300 222H316" class="ln" marker-end="url(#f10d1-a)"/>
+<text x="300" y="214" class="t t-s t-m">sí</text>
+<rect x="318" y="202" width="110" height="40" rx="8" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="373" y="220" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--good)">devolver i</text>
+<text x="373" y="235" class="t t-s" text-anchor="middle" style="fill:var(--good)">la posición</text>
+<path d="M190 256V278" class="ln" marker-end="url(#f10d1-a)"/>
+<text x="198" y="272" class="t t-s t-m">no</text>
+<rect x="120" y="280" width="140" height="34" rx="8" class="c-apl"/>
+<text x="190" y="302" class="t t-s t-mono" text-anchor="middle">i = i + 1</text>
+<path d="M120 297H40V130H93" class="ln" marker-end="url(#f10d1-a)"/>
+<text x="32" y="214" class="t t-s t-m" text-anchor="middle" transform="rotate(-90 32 214)">el siguiente</text>
+<line x1="450" y1="40" x2="450" y2="324" class="ln ln-d"/>
+<text x="470" y="64" class="t t-s t-b">buscar(codigos, "P05")</text>
+<g class="t-mono">
+<rect x="470" y="78" width="46" height="34" rx="5" class="caja"/><text x="493" y="100" class="t t-s" text-anchor="middle">P01</text>
+<rect x="520" y="78" width="46" height="34" rx="5" class="caja"/><text x="543" y="100" class="t t-s" text-anchor="middle">P02</text>
+<rect x="570" y="78" width="46" height="34" rx="5" class="caja"/><text x="593" y="100" class="t t-s" text-anchor="middle">P03</text>
+<rect x="620" y="78" width="46" height="34" rx="5" class="caja"/><text x="643" y="100" class="t t-s" text-anchor="middle">P04</text>
+<rect x="670" y="78" width="46" height="34" rx="5" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/><text x="693" y="100" class="t t-s t-b" text-anchor="middle">P05</text>
+<g class="apagado">
+<rect x="720" y="78" width="46" height="34" rx="5" class="caja"/><text x="743" y="100" class="t t-s" text-anchor="middle">P06</text>
+<rect x="770" y="78" width="46" height="34" rx="5" class="caja"/><text x="793" y="100" class="t t-s" text-anchor="middle">P07</text>
+<rect x="820" y="78" width="46" height="34" rx="5" class="caja"/><text x="843" y="100" class="t t-s" text-anchor="middle">P08</text>
+</g>
+<text x="493" y="130" class="t t-s t-m" text-anchor="middle">0</text><text x="543" y="130" class="t t-s t-m" text-anchor="middle">1</text><text x="593" y="130" class="t t-s t-m" text-anchor="middle">2</text><text x="643" y="130" class="t t-s t-m" text-anchor="middle">3</text><text x="693" y="130" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">4</text><text x="743" y="130" class="t t-s t-m" text-anchor="middle">5</text><text x="793" y="130" class="t t-s t-m" text-anchor="middle">6</text><text x="843" y="130" class="t t-s t-m" text-anchor="middle">7</text>
+</g>
+<text x="493" y="150" class="t t-s k-warm" text-anchor="middle">✗</text><text x="543" y="150" class="t t-s k-warm" text-anchor="middle">✗</text><text x="593" y="150" class="t t-s k-warm" text-anchor="middle">✗</text><text x="643" y="150" class="t t-s k-warm" text-anchor="middle">✗</text><text x="693" y="150" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">✓</text>
+<text x="470" y="176" class="t t-s">5 miradas → devuelve <tspan class="t-mono t-b">4</tspan>. P06, P07 y P08 ni se miran.</text>
+<text x="470" y="226" class="t t-s t-b">buscar(codigos, "P09")</text>
+<text x="470" y="250" class="t t-s">Mira los 8 códigos, ninguno es → devuelve <tspan class="t-mono t-b k-warm">-1</tspan>.</text>
+<rect x="470" y="272" width="396" height="44" rx="7" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="484" y="298" class="t t-s">Lo que no está obliga a mirarlo todo: es el peor caso.</text>
+</svg></div><figcaption><b>La búsqueda lineal.</b> A la izquierda, su diagrama de flujo: <code>i</code> empieza en 0; si <code>i</code> ya no es menor que el largo, se devuelve -1; si lo es, se pregunta si <code>lista[i]</code> es el buscado: si sí, se devuelve <code>i</code>, y si no, <code>i</code> aumenta en uno y se vuelve a preguntar. A la derecha, el ejemplo: buscar P05 mira P01, P02, P03 y P04, y lo encuentra en la quinta mirada, en la posición 4, sin mirar P06, P07 ni P08. Buscar P09 mira los ocho y devuelve -1.</figcaption></figure><div class="prose"><p>La misma idea sirve para buscar en registros. Para encontrar el producto con código P05 en el inventario, se recorre la lista y se compara el campo de cada registro: <code>if inventario[i]["codigo"] == buscado</code>. Es, en esencia, lo que hace un sistema de caja al leer un código de barras: recibe un código y busca el registro que lo tiene, con su nombre y su precio. Los sistemas con miles de productos usan atajos para no mirarlos todos, y son tema de otro curso.</p><p>Como buscar es tan común, los lenguajes ya traen la búsqueda hecha. En Python, <code>"P05" in codigos</code> responde <code>True</code> o <code>False</code>, y <code>codigos.index("P05")</code> da la posición, 4. Pero si el elemento no está, <code>index</code> no devuelve -1: se detiene con <code>ValueError: 'P09' is not in list</code>. Por dentro, las dos hacen una búsqueda lineal: miran uno por uno.</p><h3>En otros lenguajes</h3><p>La misma función en JavaScript y en Go, y la que cada lenguaje ya trae:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">function buscar(lista, buscado) {</span>
+<span class="ln">  for (let i = 0; i &lt; lista.length; i++) {</span>
+<span class="ln">    if (lista[i] === buscado) return i;</span>
+<span class="ln">  }</span>
+<span class="ln">  return -1;</span>
+<span class="ln">}</span>
+<span class="ln">codigos.indexOf("P05");   // 4, y -1 si no está</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">func buscar(lista []string, buscado string) int {</span>
+<span class="ln">	for i := 0; i &lt; len(lista); i++ {</span>
+<span class="ln">		if lista[i] == buscado {</span>
+<span class="ln">			return i</span>
+<span class="ln">		}</span>
+<span class="ln">	}</span>
+<span class="ln">	return -1</span>
+<span class="ln">}</span>
+<span class="ln">// slices.Index(codigos, "P05") da 4, y -1 si no está</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El bucle cambia de ropa, pero los pasos son los mismos: una posición que empieza en 0, una comparación, un <code>return</code> temprano y un -1 al final.</p></div></section>
+<section><h2>Buscar el mayor, el menor y su posición</h2><div class="prose"><p>El capítulo 9 encontró la venta mayor con <code>max(ventas)</code>: 25,00 USD. Pero a veces el valor no basta y hace falta saber dónde está. Si la lista fuera de unidades vendidas por producto, el mayor diría «se vendieron 115», y lo que Amparo quiere saber es <b>cuál</b> producto fue. Para eso hace falta la posición.</p></div><div class="analogia"><b>Imagínalo así</b><p>En una fila de personas, quieres saber quién es la más alta. La primera da un paso al frente: por ahora es la campeona. Cada persona que sigue se compara con la campeona; si es más alta, toma su lugar al frente. Al terminar la fila, quien está al frente es la más alta, y sabes en qué lugar de la fila estaba.</p></div><div class="prose"><p>El algoritmo guarda la posición del <b>campeón provisional</b> y la cambia cada vez que aparece uno mejor:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">ventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]</span>
+<span class="ln"></span>
+<span class="ln">def posicion_del_mayor(lista):</span>
+<span class="ln">    pos = 0</span>
+<span class="ln">    for i in range(1, len(lista)):</span>
+<span class="ln">        if lista[i] &gt; lista[pos]:</span>
+<span class="ln">            pos = i</span>
+<span class="ln">    return pos</span>
+<span class="ln"></span>
+<span class="ln">m = posicion_del_mayor(ventas)</span>
+<span class="ln">print("Mayor:", ventas[m], "en la posición", m)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Mayor: 25.0 en la posición 4</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Es el mismo patrón del máximo del capítulo 9, con una diferencia: en lugar de guardar el valor, guarda la posición, y el valor se lee cuando hace falta con <code>lista[pos]</code>. Como el campeón empieza en la posición 0, el bucle arranca en la 1: no tiene sentido comparar el primero consigo mismo. El menor se busca igual, cambiando <code>&gt;</code> por <code>&lt;</code>, y da 1,10 USD en la posición 3. El programa <code>02_mayor_y_menor.py</code> del proyecto tiene las dos funciones.</p></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 880 350" style="min-width:720px" role="img" aria-label="Buscar el mayor y su posición, con un campeón provisional. Arriba, las ventas del día en las posiciones 0 a 5; la de la posición 4, 25.00, está resaltada como la ganadora. Abajo, la tabla de las vueltas: al inicio el campeón es la posición 0, que vale 12.50. Vuelta i igual a 1: 3.75 no es mayor que 12.50 y pos se queda en 0. i igual a 2: 8.20 tampoco. i igual a 3: 1.10 tampoco. i igual a 4: 25.00 sí es mayor que 12.50 y pos pasa a 4. i igual a 5: 4.60 no es mayor que 25.00 y pos se queda en 4. Resultado: el mayor es 25.00, en la posición 4. A la derecha, el menor se busca igual cambiando mayor que por menor que: da 1.10, en la posición 3.">
+<text x="20" y="26" class="t t-xs t-m">EL MAYOR Y SU POSICIÓN: UN CAMPEÓN PROVISIONAL</text>
+<g class="t-mono">
+<text x="155" y="54" class="t t-s t-m" text-anchor="middle">0</text><text x="245" y="54" class="t t-s t-m" text-anchor="middle">1</text><text x="335" y="54" class="t t-s t-m" text-anchor="middle">2</text><text x="425" y="54" class="t t-s t-m" text-anchor="middle">3</text><text x="515" y="54" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">4</text><text x="605" y="54" class="t t-s t-m" text-anchor="middle">5</text>
+<rect x="112" y="62" width="86" height="38" rx="6" class="c-apl"/><text x="155" y="86" class="t t-s t-b" text-anchor="middle">12.50</text>
+<rect x="202" y="62" width="86" height="38" rx="6" class="c-apl"/><text x="245" y="86" class="t t-s t-b" text-anchor="middle">3.75</text>
+<rect x="292" y="62" width="86" height="38" rx="6" class="c-apl"/><text x="335" y="86" class="t t-s t-b" text-anchor="middle">8.20</text>
+<rect x="382" y="62" width="86" height="38" rx="6" class="c-apl"/><text x="425" y="86" class="t t-s t-b" text-anchor="middle">1.10</text>
+<rect x="472" y="62" width="86" height="38" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2.5"/><text x="515" y="86" class="t t-s t-b" text-anchor="middle">25.00</text>
+<rect x="562" y="62" width="86" height="38" rx="6" class="c-apl"/><text x="605" y="86" class="t t-s t-b" text-anchor="middle">4.60</text>
+</g>
+<text x="20" y="86" class="t t-s t-b t-mono k-apl">ventas</text>
+<text x="40" y="136" class="t t-xs t-m">VUELTA</text>
+<text x="190" y="136" class="t t-xs t-m" text-anchor="end">VENTAS[I]</text>
+<text x="230" y="136" class="t t-xs t-m">¿MAYOR QUE EL CAMPEÓN?</text>
+<text x="560" y="136" class="t t-xs t-m" text-anchor="end">POS QUEDA EN</text>
+<line x1="40" y1="144" x2="580" y2="144" class="ln"/>
+<g class="t-mono">
+<text x="40" y="166" class="t t-s t-m">inicio</text><text x="190" y="166" class="t t-s t-m" text-anchor="end">—</text><text x="230" y="166" class="t t-s t-m">el campeón es la posición 0: 12.50</text><text x="560" y="166" class="t t-s t-b" text-anchor="end">0</text>
+<text x="40" y="192" class="t t-s">i = 1</text><text x="190" y="192" class="t t-s" text-anchor="end">3.75</text><text x="230" y="192" class="t t-s">3.75 &gt; 12.50 → no</text><text x="560" y="192" class="t t-s" text-anchor="end">0</text>
+<text x="40" y="218" class="t t-s">i = 2</text><text x="190" y="218" class="t t-s" text-anchor="end">8.20</text><text x="230" y="218" class="t t-s">8.20 &gt; 12.50 → no</text><text x="560" y="218" class="t t-s" text-anchor="end">0</text>
+<text x="40" y="244" class="t t-s">i = 3</text><text x="190" y="244" class="t t-s" text-anchor="end">1.10</text><text x="230" y="244" class="t t-s">1.10 &gt; 12.50 → no</text><text x="560" y="244" class="t t-s" text-anchor="end">0</text>
+<rect x="34" y="252" width="550" height="26" rx="4" style="fill:var(--good-soft)"/>
+<text x="40" y="270" class="t t-s t-b">i = 4</text><text x="190" y="270" class="t t-s t-b" text-anchor="end">25.00</text><text x="230" y="270" class="t t-s t-b">25.00 &gt; 12.50 → sí, nuevo campeón</text><text x="560" y="270" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">4</text>
+<text x="40" y="298" class="t t-s">i = 5</text><text x="190" y="298" class="t t-s" text-anchor="end">4.60</text><text x="230" y="298" class="t t-s">4.60 &gt; 25.00 → no</text><text x="560" y="298" class="t t-s" text-anchor="end">4</text>
+</g>
+<line x1="40" y1="310" x2="580" y2="310" class="ln"/>
+<text x="40" y="334" class="t t-s">Resultado: el mayor es <tspan class="t-mono t-b">25.00</tspan>, en la posición <tspan class="t-mono t-b">4</tspan>.</text>
+<rect x="620" y="150" width="244" height="150" rx="8" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="634" y="176" class="t t-s t-b">Y el menor</text>
+<text x="634" y="200" class="t t-s">El mismo recorrido, con</text>
+<text x="634" y="218" class="t t-s"><tspan class="t-mono">&lt;</tspan> en lugar de <tspan class="t-mono">&gt;</tspan>:</text>
+<text x="634" y="244" class="t t-s t-mono t-b">1.10, en la posición 3</text>
+<text x="634" y="272" class="t t-s t-m">El campeón cambió dos veces:</text>
+<text x="634" y="289" class="t t-s t-m">en la posición 1 y en la 3.</text>
+</svg></div><figcaption><b>El mayor y su posición, con un campeón provisional.</b> Arriba, las ventas en las posiciones 0 a 5, con la 4 resaltada. Abajo, la tabla de las vueltas: el campeón empieza en la posición 0 (12.50); 3.75, 8.20 y 1.10 no lo superan; 25.00, en la posición 4, sí, y pasa a ser el campeón; 4.60 no lo supera. Resultado: 25.00 en la posición 4. Al costado, el menor con <code>&lt;</code>: 1.10 en la posición 3; su campeón cambió dos veces.</figcaption></figure><div class="prose"><p>¿Qué pasa si hay un empate, dos ventas iguales que son las mayores? Con <code>&gt;</code>, el campeón solo cambia si el nuevo es estrictamente mayor, así que gana el primero que apareció. Con <code>&gt;=</code> ganaría el último. Ninguna de las dos es la correcta en sí: es una decisión, y el programa debe tomarla a propósito.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira cambiar al campeón en Python Tutor</h3></div><p>Vas a ejecutar paso a paso la búsqueda del menor en Python Tutor, un sitio gratuito y sin registro que dibuja las variables de un programa mientras corre.</p><ol class="steps"><li><span>Abre pythontutor.com y elige la opción para visualizar código de Python (<i>Visualize Python code</i>).</span></li><li><span>Borra el ejemplo que trae el cuadro de código y escribe (o copia) este programa:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">ventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]</span>
+<span class="ln"></span>
+<span class="ln">def posicion_del_menor(lista):</span>
+<span class="ln">    pos = 0</span>
+<span class="ln">    for i in range(1, len(lista)):</span>
+<span class="ln">        if lista[i] &lt; lista[pos]:</span>
+<span class="ln">            pos = i</span>
+<span class="ln">    return pos</span>
+<span class="ln"></span>
+<span class="ln">print(posicion_del_menor(ventas))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Pulsa el botón para visualizar la ejecución (<i>Visualize Execution</i>) y avanza con <i>Next</i>. Cada vez que la flecha pase por <code>pos = i</code>, anota el valor de <code>i</code>.</span></li><li><span>Cambia <code>&lt;</code> por <code>&lt;=</code>, vuelve a visualizar y repite.</span></li></ol><p><b>Qué observar:</b> la lista aparece como una fila de cajas numeradas desde 0, como en el capítulo 9. Con <code>&lt;</code>, la línea <code>pos = i</code> se ejecuta dos veces, con <code>i = 1</code> (3.75 es menor que 12.50) y con <code>i = 3</code> (1.10 es menor que 3.75), y el programa muestra 3. Con <code>&lt;=</code> pasa lo mismo, porque no hay ventas repetidas. Si cambias la última venta por 1.10, <code>&lt;</code> sigue dando 3 y <code>&lt;=</code> da 5: en un empate, el signo decide quién gana.</p></div></section>
+<section><h2>Contar los que cumplen una condición y filtrar</h2><div class="prose"><p>Otra familia de preguntas pide cuántos elementos cumplen algo, o cuáles. ¿Cuántas ventas fueron de 5 USD o más? ¿Cuáles llevan el descuento del capítulo 4, el de 20 USD o más?</p></div><div class="analogia"><b>Imagínalo así</b><p>Al final del día, Amparo revisa los recibos uno por uno. Los de 5 USD o más los pone en otra pila, y mientras lo hace va contando con los dedos. Al terminar tiene dos resultados: un número, el conteo, y una pila nueva con los recibos que cumplen. La pila original no se rompió ni se reordenó: solo se miró.</p></div><div class="prose"><p><b>Contar</b> con una condición es un acumulador que sube solo cuando la condición se cumple. <b>Filtrar</b> (<i>filter</i>) es armar una lista nueva, que empieza vacía, y agregarle con <code>append</code> solo los elementos que pasan. La condición que decide, una pregunta que se responde con verdadero o falso, se llama <b>predicado</b> (<i>predicate</i>):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">ventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]</span>
+<span class="ln">grandes = 0</span>
+<span class="ln">ventas_grandes = []</span>
+<span class="ln">for venta in ventas:</span>
+<span class="ln">    if venta &gt;= 5:</span>
+<span class="ln">        grandes = grandes + 1</span>
+<span class="ln">        ventas_grandes.append(venta)</span>
+<span class="ln">print(grandes, ventas_grandes)</span>
+<span class="ln">print(ventas)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">3 [12.5, 8.2, 25.0]</span>
+<span class="ln">[12.5, 3.75, 8.2, 1.1, 25.0, 4.6]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Tres ventas de 5 USD o más: 12,50, 8,20 y 25,00. La última línea muestra que la lista original sigue igual. El molde sirve para cualquier pregunta de este tipo: basta cambiar el predicado. Con <code>venta &gt;= 20</code>, el de la regla del descuento, la lista filtrada queda <code>[25.0]</code>. Con los registros del capítulo 9, <code>producto["existencias"] &lt; 5</code> arma la lista de productos para reponer.</p></div><figure class="fig fig-esquema" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 880 330" style="min-width:720px" role="img" aria-label="Contar y filtrar con una condición. Arriba, las seis ventas del día. Cada una pasa por la misma pregunta: ¿es de 5 USD o más? 12.50 sí, 3.75 no, 8.20 sí, 1.10 no, 25.00 sí y 4.60 no. Las que no pasan quedan atenuadas. A la izquierda abajo, contar: un contador que empieza en 0 y sube uno por cada sí; termina en 3. A la derecha abajo, filtrar: una lista nueva que empieza vacía y recibe solo las que pasan: 12.50, 8.20 y 25.00. La lista original no cambia. Abajo, el mismo molde con otra condición, 20 USD o más, la del descuento: deja una sola venta, 25.00.">
+<defs><marker id="f10d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-m">LA MISMA PREGUNTA PARA CADA VENTA: ¿ES DE 5 USD O MÁS?</text>
+<g class="t-mono">
+<rect x="110" y="42" width="96" height="36" rx="6" class="c-apl"/><text x="158" y="65" class="t t-s t-b" text-anchor="middle">12.50</text>
+<rect x="220" y="42" width="96" height="36" rx="6" class="c-apl apagado"/><text x="268" y="65" class="t t-s apagado" text-anchor="middle">3.75</text>
+<rect x="330" y="42" width="96" height="36" rx="6" class="c-apl"/><text x="378" y="65" class="t t-s t-b" text-anchor="middle">8.20</text>
+<rect x="440" y="42" width="96" height="36" rx="6" class="c-apl apagado"/><text x="488" y="65" class="t t-s apagado" text-anchor="middle">1.10</text>
+<rect x="550" y="42" width="96" height="36" rx="6" class="c-apl"/><text x="598" y="65" class="t t-s t-b" text-anchor="middle">25.00</text>
+<rect x="660" y="42" width="96" height="36" rx="6" class="c-apl apagado"/><text x="708" y="65" class="t t-s apagado" text-anchor="middle">4.60</text>
+</g>
+<text x="20" y="65" class="t t-s t-b t-mono k-apl">ventas</text>
+<rect x="110" y="94" width="646" height="34" rx="17" class="c-tra"/>
+<text x="433" y="116" class="t t-s t-mono t-b k-tra" text-anchor="middle">if venta &gt;= 5:</text>
+<text x="158" y="150" class="t t-b" text-anchor="middle" style="fill:var(--good)">✓ sí</text>
+<text x="268" y="150" class="t t-s k-warm" text-anchor="middle">✗ no</text>
+<text x="378" y="150" class="t t-b" text-anchor="middle" style="fill:var(--good)">✓ sí</text>
+<text x="488" y="150" class="t t-s k-warm" text-anchor="middle">✗ no</text>
+<text x="598" y="150" class="t t-b" text-anchor="middle" style="fill:var(--good)">✓ sí</text>
+<text x="708" y="150" class="t t-s k-warm" text-anchor="middle">✗ no</text>
+<path d="M300 160L200 186" class="ln" marker-end="url(#f10d3-a)"/>
+<path d="M560 160L640 186" class="ln" marker-end="url(#f10d3-a)"/>
+<rect x="40" y="190" width="330" height="76" rx="8" class="caja"/>
+<text x="56" y="212" class="t t-xs t-m">CONTAR</text>
+<text x="56" y="234" class="t t-s t-mono">grandes = grandes + 1</text>
+<text x="56" y="255" class="t t-s">0 → 1 → 2 → 3: termina en <tspan class="t-mono t-b">3</tspan></text>
+<rect x="420" y="190" width="420" height="76" rx="8" class="caja"/>
+<text x="436" y="212" class="t t-xs t-m">FILTRAR</text>
+<text x="436" y="234" class="t t-s t-mono">ventas_grandes.append(venta)</text>
+<text x="436" y="255" class="t t-s">[ ] → <tspan class="t-mono t-b">[12.50, 8.20, 25.00]</tspan></text>
+<text x="40" y="296" class="t t-s">Otra condición, el mismo molde: <tspan class="t-mono">venta &gt;= 20</tspan> (la del descuento) deja <tspan class="t-mono t-b">[25.00]</tspan>.</text>
+<text x="40" y="318" class="t t-s t-m">En los dos casos la lista original queda igual: se mira, no se toca.</text>
+</svg></div><figcaption><b>Contar y filtrar con una condición.</b> Arriba, las seis ventas. Cada una pasa por la misma pregunta, <code>venta &gt;= 5</code>: 12.50, 8.20 y 25.00 dicen sí; 3.75, 1.10 y 4.60 dicen no y quedan atenuadas. Abajo a la izquierda, contar: un contador que sube de 0 a 3. A la derecha, filtrar: una lista que empieza vacía y termina con 12.50, 8.20 y 25.00. Al pie, el mismo molde con <code>venta &gt;= 20</code> deja solo 25.00, y la lista original no cambia.</figcaption></figure><div class="prose"><p>Filtrar es una de las operaciones más usadas en cualquier sistema. Es el filtro de una hoja de cálculo que muestra solo las filas de un cliente, la cláusula <code>WHERE</code> de SQL que trae de la base de datos solo las facturas vencidas, y los filtros de precio y marca de una tienda en línea. Cada uno, por dentro, aplica un predicado a cada elemento.</p></div></section>
+<section><h2>Intercambiar dos valores sin perder ninguno</h2><div class="prose"><p>El último ingrediente antes de ordenar es una operación pequeña que tiene una trampa: intercambiar los valores de dos variables, o de dos posiciones de una lista.</p></div><div class="analogia"><b>Imagínalo así</b><p>Tienes un vaso de jugo y uno de leche, y quieres el jugo en el vaso de la leche y la leche en el del jugo. Si echas el jugo sobre la leche, arruinas los dos. Hace falta un tercer vaso vacío: pasas el jugo al vaso extra, la leche al vaso del jugo y, por último, el jugo del vaso extra al de la leche.</p></div><div class="prose"><p>La forma ingenua pierde un valor:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">a = 12.50</span>
+<span class="ln">b = 3.75</span>
+<span class="ln">a = b      # a vale 3.75; el 12.50 ya se perdió</span>
+<span class="ln">b = a      # b vale 3.75 otra vez</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La primera asignación reemplaza el 12,50 por 3,75, y después ya no hay de dónde recuperarlo: las dos variables terminan valiendo 3,75. Es lo que dice la regla de la asignación del capítulo 3: el valor viejo se pierde. La solución es el tercer vaso, una <b>variable auxiliar</b> (<i>temporary variable</i>):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">a = 12.50</span>
+<span class="ln">b = 3.75</span>
+<span class="ln">aux = a</span>
+<span class="ln">a = b</span>
+<span class="ln">b = aux</span>
+<span class="ln">print(a, b)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">3.75 12.5</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Python permite además escribirlo en una sola línea: <code>a, b = b, a</code>. Funciona porque Python calcula primero todo el lado derecho, la pareja <code>(b, a)</code>, y recién después asigna. Para dos posiciones de una lista se escribe igual: <code>ventas[0], ventas[3] = ventas[3], ventas[0]</code>. Go acepta la misma forma, <code>a, b = b, a</code>, y JavaScript una muy parecida, <code>[a, b] = [b, a]</code>. En lenguajes que no la tienen, como C, se usa la auxiliar.</p></div><figure class="fig fig-esquema" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 880 330" style="min-width:740px" role="img" aria-label="Intercambiar dos valores sin perder ninguno. Arriba, la forma equivocada: a vale 12.50 y b vale 3.75; después de a igual a b, las dos valen 3.75; después de b igual a a, siguen valiendo 3.75 las dos, y el 12.50 se perdió. Abajo, la forma correcta, con una variable auxiliar, como un tercer vaso para cambiar el contenido de dos vasos: al inicio a vale 12.50 y b vale 3.75; aux igual a a guarda 12.50 en aux; a igual a b deja 3.75 en a; b igual a aux deja 12.50 en b. Ningún valor se perdió. Al pie, Python también lo permite en una línea: a coma b igual a b coma a.">
+<defs><marker id="f10d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-m">MAL: SIN DÓNDE GUARDAR, UN VALOR SE PIERDE</text>
+<text x="150" y="56" class="t t-s t-mono t-b">al inicio</text>
+<rect x="150" y="66" width="50" height="46" rx="6" class="caja"/><text x="175" y="82" class="t t-s t-m t-mono" text-anchor="middle">a</text><text x="175" y="103" class="t t-s t-b t-mono" text-anchor="middle">12.50</text>
+<rect x="206" y="66" width="50" height="46" rx="6" class="caja"/><text x="231" y="82" class="t t-s t-m t-mono" text-anchor="middle">b</text><text x="231" y="103" class="t t-s t-b t-mono" text-anchor="middle">3.75</text>
+
+<path d="M266 90H342" class="ln" marker-end="url(#f10d4-a)"/>
+<text x="350" y="56" class="t t-s t-mono t-b">a = b</text>
+<rect x="350" y="66" width="50" height="46" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/><text x="375" y="82" class="t t-s t-m t-mono" text-anchor="middle">a</text><text x="375" y="103" class="t t-s t-b t-mono" text-anchor="middle">3.75</text>
+<rect x="406" y="66" width="50" height="46" rx="6" class="caja"/><text x="431" y="82" class="t t-s t-m t-mono" text-anchor="middle">b</text><text x="431" y="103" class="t t-s t-b t-mono" text-anchor="middle">3.75</text>
+
+<path d="M466 90H542" class="ln" marker-end="url(#f10d4-a)"/>
+<text x="550" y="56" class="t t-s t-mono t-b">b = a</text>
+<rect x="550" y="66" width="50" height="46" rx="6" class="caja"/><text x="575" y="82" class="t t-s t-m t-mono" text-anchor="middle">a</text><text x="575" y="103" class="t t-s t-b t-mono" text-anchor="middle">3.75</text>
+<rect x="606" y="66" width="50" height="46" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/><text x="631" y="82" class="t t-s t-m t-mono" text-anchor="middle">b</text><text x="631" y="103" class="t t-s t-b t-mono" text-anchor="middle">3.75</text>
+
+<text x="680" y="86" class="t t-s t-b k-warm">El 12.50 se perdió</text><text x="680" y="104" class="t t-s k-warm">en el primer paso.</text>
+<line x1="20" y1="134" x2="860" y2="134" class="ln ln-d"/>
+<text x="20" y="160" class="t t-xs t-m">BIEN: UNA VARIABLE AUXILIAR, COMO UN TERCER VASO</text>
+<text x="20" y="192" class="t t-s t-mono t-b">al inicio</text>
+<rect x="20" y="202" width="50" height="46" rx="6" class="caja"/><text x="45" y="218" class="t t-s t-m t-mono" text-anchor="middle">a</text><text x="45" y="239" class="t t-s t-b t-mono" text-anchor="middle">12.50</text>
+<rect x="76" y="202" width="50" height="46" rx="6" class="caja"/><text x="101" y="218" class="t t-s t-m t-mono" text-anchor="middle">b</text><text x="101" y="239" class="t t-s t-b t-mono" text-anchor="middle">3.75</text>
+
+<path d="M190 226H222" class="ln" marker-end="url(#f10d4-a)"/>
+<text x="230" y="192" class="t t-s t-mono t-b">aux = a</text>
+<rect x="230" y="202" width="50" height="46" rx="6" class="caja"/><text x="255" y="218" class="t t-s t-m t-mono" text-anchor="middle">a</text><text x="255" y="239" class="t t-s t-b t-mono" text-anchor="middle">12.50</text>
+<rect x="286" y="202" width="50" height="46" rx="6" class="caja"/><text x="311" y="218" class="t t-s t-m t-mono" text-anchor="middle">b</text><text x="311" y="239" class="t t-s t-b t-mono" text-anchor="middle">3.75</text>
+<rect x="342" y="202" width="50" height="46" rx="6" class="c-apl" style="stroke-width:2"/><text x="367" y="218" class="t t-s t-m t-mono" text-anchor="middle">aux</text><text x="367" y="239" class="t t-s t-b t-mono" text-anchor="middle">12.50</text>
+
+<path d="M400 226H432" class="ln" marker-end="url(#f10d4-a)"/>
+<text x="440" y="192" class="t t-s t-mono t-b">a = b</text>
+<rect x="440" y="202" width="50" height="46" rx="6" class="c-apl" style="stroke-width:2"/><text x="465" y="218" class="t t-s t-m t-mono" text-anchor="middle">a</text><text x="465" y="239" class="t t-s t-b t-mono" text-anchor="middle">3.75</text>
+<rect x="496" y="202" width="50" height="46" rx="6" class="caja"/><text x="521" y="218" class="t t-s t-m t-mono" text-anchor="middle">b</text><text x="521" y="239" class="t t-s t-b t-mono" text-anchor="middle">3.75</text>
+<rect x="552" y="202" width="50" height="46" rx="6" class="caja"/><text x="577" y="218" class="t t-s t-m t-mono" text-anchor="middle">aux</text><text x="577" y="239" class="t t-s t-b t-mono" text-anchor="middle">12.50</text>
+
+<path d="M610 226H642" class="ln" marker-end="url(#f10d4-a)"/>
+<text x="650" y="192" class="t t-s t-mono t-b">b = aux</text>
+<rect x="650" y="202" width="50" height="46" rx="6" class="caja"/><text x="675" y="218" class="t t-s t-m t-mono" text-anchor="middle">a</text><text x="675" y="239" class="t t-s t-b t-mono" text-anchor="middle">3.75</text>
+<rect x="706" y="202" width="50" height="46" rx="6" class="c-apl" style="stroke-width:2"/><text x="731" y="218" class="t t-s t-m t-mono" text-anchor="middle">b</text><text x="731" y="239" class="t t-s t-b t-mono" text-anchor="middle">12.50</text>
+<rect x="762" y="202" width="50" height="46" rx="6" class="caja"/><text x="787" y="218" class="t t-s t-m t-mono" text-anchor="middle">aux</text><text x="787" y="239" class="t t-s t-b t-mono" text-anchor="middle">12.50</text>
+
+<rect x="20" y="276" width="840" height="40" rx="7" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="34" y="301" class="t t-s">Resultado: a vale 3.75 y b vale 12.50. En Python también se escribe en una línea: <tspan class="t-mono t-b">a, b = b, a</tspan></text>
+</svg></div><figcaption><b>Intercambiar dos valores sin perder ninguno.</b> Arriba, la forma equivocada: <code>a</code> vale 12.50 y <code>b</code> vale 3.75; después de <code>a = b</code>, las dos valen 3.75, y después de <code>b = a</code> siguen así: el 12.50 se perdió en el primer paso. Abajo, con una variable auxiliar, como un tercer vaso: <code>aux = a</code> guarda 12.50; <code>a = b</code> deja 3.75 en <code>a</code>; <code>b = aux</code> deja 12.50 en <code>b</code>. Al pie, la forma corta de Python: <code>a, b = b, a</code>.</figcaption></figure></section>
+<section><h2>Ordenar por selección: el primer algoritmo de ordenamiento</h2><div class="prose"><p>Con buscar el menor y saber intercambiar, ya se puede ordenar. <b>Ordenar</b> (<i>sort</i>) es poner los elementos de una lista de menor a mayor, o al revés. Sirve para mostrar el reporte del día de la venta más chica a la más grande, para ver de un vistazo los extremos y, como verás en «Para investigar», para buscar mucho más rápido.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una maestra ordena a sus alumnos por estatura. Busca al más bajo de todos y lo pone primero. De los que quedan, busca al más bajo y lo pone segundo. Repite hasta que no queda nadie. En cada vuelta elige, entre los que faltan, al que va en el siguiente lugar. Ese «elegir» es lo que le da nombre al método.</p></div><div class="prose"><p>El <b>ordenamiento por selección</b> (<i>selection sort</i>) hace exactamente eso. En pseudocódigo, como en el capítulo 1:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">para cada posición i, desde la primera hasta la penúltima:</span>
+<span class="ln">    buscar la posición del menor entre i y el final</span>
+<span class="ln">    si no es i, intercambiar ese menor con el elemento de la posición i</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Es la búsqueda del menor de la sección anterior, repetida, más un intercambio. En Python, con dos contadores para ver cuánto trabaja:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def ordenar_por_seleccion(lista):</span>
+<span class="ln">    comparaciones = 0</span>
+<span class="ln">    intercambios = 0</span>
+<span class="ln">    n = len(lista)</span>
+<span class="ln">    for i in range(n - 1):</span>
+<span class="ln">        pos_menor = i</span>
+<span class="ln">        for j in range(i + 1, n):</span>
+<span class="ln">            comparaciones = comparaciones + 1</span>
+<span class="ln">            if lista[j] &lt; lista[pos_menor]:</span>
+<span class="ln">                pos_menor = j</span>
+<span class="ln">        if pos_menor != i:</span>
+<span class="ln">            lista[i], lista[pos_menor] = lista[pos_menor], lista[i]</span>
+<span class="ln">            intercambios = intercambios + 1</span>
+<span class="ln">    return comparaciones, intercambios</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El programa <code>05_seleccion.py</code> llama a esta función con las ventas del día e imprime la lista después de cada vuelta:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Antes:   [12.5, 3.75, 8.2, 1.1, 25.0, 4.6]</span>
+<span class="ln">Vuelta 1 -&gt; [1.1, 3.75, 8.2, 12.5, 25.0, 4.6]</span>
+<span class="ln">Vuelta 2 -&gt; [1.1, 3.75, 8.2, 12.5, 25.0, 4.6]</span>
+<span class="ln">Vuelta 3 -&gt; [1.1, 3.75, 4.6, 12.5, 25.0, 8.2]</span>
+<span class="ln">Vuelta 4 -&gt; [1.1, 3.75, 4.6, 8.2, 25.0, 12.5]</span>
+<span class="ln">Vuelta 5 -&gt; [1.1, 3.75, 4.6, 8.2, 12.5, 25.0]</span>
+<span class="ln">Después: [1.1, 3.75, 4.6, 8.2, 12.5, 25.0]</span>
+<span class="ln">Comparaciones: 15 | intercambios: 4</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Sigue las vueltas. En la primera, el menor de toda la lista es 1,10, en la posición 3, y se intercambia con la posición 0. En la segunda, el menor de lo que falta es 3,75, que ya está en la posición 1: no hace falta intercambiar, y la lista no cambia. En la tercera, 4,60 pasa de la posición 5 a la 2. Y así. Después de cada vuelta, la parte izquierda de la lista ya está ordenada y no se vuelve a tocar. Con 6 ventas bastan 5 vueltas: cuando los cinco primeros están en su lugar, el que queda es el mayor. En total, 15 comparaciones y 4 intercambios.</p></div><figure class="fig fig-esquema" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:760px" role="img" aria-label="El ordenamiento por selección, vuelta por vuelta, sobre las ventas del día. Al inicio: 12.50, 3.75, 8.20, 1.10, 25.00 y 4.60. Vuelta 1: el menor de las posiciones 0 a 5 es 1.10, en la posición 3; se intercambia con la posición 0; cinco comparaciones. Vuelta 2: el menor de 1 a 5 es 3.75, que ya está en la posición 1; no hace falta intercambiar; cuatro comparaciones. Vuelta 3: el menor de 2 a 5 es 4.60, en la posición 5; se intercambia con la 2; tres comparaciones. Vuelta 4: el menor de 3 a 5 es 8.20, en la 5; se intercambia con la 3; dos comparaciones. Vuelta 5: el menor de 4 a 5 es 12.50, en la 5; se intercambia con la 4; una comparación. La parte ordenada, a la izquierda, crece una casilla por vuelta. Resultado: 1.10, 3.75, 4.60, 8.20, 12.50 y 25.00, con 15 comparaciones y 4 intercambios.">
+<text x="20" y="26" class="t t-xs t-m">SELECCIÓN: EN CADA VUELTA, EL MENOR DE LO QUE FALTA PASA AL FRENTE</text>
+<g class="t-mono">
+<text x="143" y="56" class="t t-s t-m" text-anchor="middle">0</text>
+<text x="213" y="56" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="283" y="56" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="353" y="56" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="423" y="56" class="t t-s t-m" text-anchor="middle">4</text>
+<text x="493" y="56" class="t t-s t-m" text-anchor="middle">5</text>
+</g>
+<text x="560" y="56" class="t t-xs t-m">QUÉ ENCONTRÓ</text><text x="800" y="56" class="t t-xs t-m" text-anchor="end">COMPAR.</text><text x="884" y="56" class="t t-xs t-m" text-anchor="end">INTERCAMBIO</text>
+<text x="20" y="91" class="t t-s t-b">inicio</text>
+<rect x="110" y="70" width="66" height="32" rx="5" class="caja"/><text x="143" y="91" class="t t-s t-mono" text-anchor="middle">12.50</text>
+<rect x="180" y="70" width="66" height="32" rx="5" class="caja"/><text x="213" y="91" class="t t-s t-mono" text-anchor="middle">3.75</text>
+<rect x="250" y="70" width="66" height="32" rx="5" class="caja"/><text x="283" y="91" class="t t-s t-mono" text-anchor="middle">8.20</text>
+<rect x="320" y="70" width="66" height="32" rx="5" class="caja"/><text x="353" y="91" class="t t-s t-mono" text-anchor="middle">1.10</text>
+<rect x="390" y="70" width="66" height="32" rx="5" class="caja"/><text x="423" y="91" class="t t-s t-mono" text-anchor="middle">25.00</text>
+<rect x="460" y="70" width="66" height="32" rx="5" class="caja"/><text x="493" y="91" class="t t-s t-mono" text-anchor="middle">4.60</text>
+<text x="20" y="133" class="t t-s t-b">vuelta 1</text>
+<rect x="110" y="112" width="66" height="32" rx="5" class="c-apl" style="stroke-width:2.5"/><text x="143" y="133" class="t t-s t-mono t-b" text-anchor="middle">1.10</text>
+<rect x="180" y="112" width="66" height="32" rx="5" class="caja"/><text x="213" y="133" class="t t-s t-mono" text-anchor="middle">3.75</text>
+<rect x="250" y="112" width="66" height="32" rx="5" class="caja"/><text x="283" y="133" class="t t-s t-mono" text-anchor="middle">8.20</text>
+<rect x="320" y="112" width="66" height="32" rx="5" class="c-apl" style="stroke-width:2.5"/><text x="353" y="133" class="t t-s t-mono t-b" text-anchor="middle">12.50</text>
+<rect x="390" y="112" width="66" height="32" rx="5" class="caja"/><text x="423" y="133" class="t t-s t-mono" text-anchor="middle">25.00</text>
+<rect x="460" y="112" width="66" height="32" rx="5" class="caja"/><text x="493" y="133" class="t t-s t-mono" text-anchor="middle">4.60</text>
+<text x="560" y="133" class="t t-s">menor de 0 a 5: 1.10 (pos. 3)</text>
+<text x="800" y="133" class="t t-s t-mono" text-anchor="end">5</text>
+<text x="884" y="133" class="t t-s t-mono t-b" text-anchor="end">0 ↔ 3</text>
+<text x="20" y="175" class="t t-s t-b">vuelta 2</text>
+<rect x="110" y="154" width="66" height="32" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/><text x="143" y="175" class="t t-s t-mono" text-anchor="middle">1.10</text>
+<rect x="180" y="154" width="66" height="32" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/><text x="213" y="175" class="t t-s t-mono" text-anchor="middle">3.75</text>
+<rect x="250" y="154" width="66" height="32" rx="5" class="caja"/><text x="283" y="175" class="t t-s t-mono" text-anchor="middle">8.20</text>
+<rect x="320" y="154" width="66" height="32" rx="5" class="caja"/><text x="353" y="175" class="t t-s t-mono" text-anchor="middle">12.50</text>
+<rect x="390" y="154" width="66" height="32" rx="5" class="caja"/><text x="423" y="175" class="t t-s t-mono" text-anchor="middle">25.00</text>
+<rect x="460" y="154" width="66" height="32" rx="5" class="caja"/><text x="493" y="175" class="t t-s t-mono" text-anchor="middle">4.60</text>
+<text x="560" y="175" class="t t-s">menor de 1 a 5: 3.75 (pos. 1)</text>
+<text x="800" y="175" class="t t-s t-mono" text-anchor="end">4</text>
+<text x="884" y="175" class="t t-s t-m" text-anchor="end">no hace falta</text>
+<text x="20" y="217" class="t t-s t-b">vuelta 3</text>
+<rect x="110" y="196" width="66" height="32" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/><text x="143" y="217" class="t t-s t-mono" text-anchor="middle">1.10</text>
+<rect x="180" y="196" width="66" height="32" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/><text x="213" y="217" class="t t-s t-mono" text-anchor="middle">3.75</text>
+<rect x="250" y="196" width="66" height="32" rx="5" class="c-apl" style="stroke-width:2.5"/><text x="283" y="217" class="t t-s t-mono t-b" text-anchor="middle">4.60</text>
+<rect x="320" y="196" width="66" height="32" rx="5" class="caja"/><text x="353" y="217" class="t t-s t-mono" text-anchor="middle">12.50</text>
+<rect x="390" y="196" width="66" height="32" rx="5" class="caja"/><text x="423" y="217" class="t t-s t-mono" text-anchor="middle">25.00</text>
+<rect x="460" y="196" width="66" height="32" rx="5" class="c-apl" style="stroke-width:2.5"/><text x="493" y="217" class="t t-s t-mono t-b" text-anchor="middle">8.20</text>
+<text x="560" y="217" class="t t-s">menor de 2 a 5: 4.60 (pos. 5)</text>
+<text x="800" y="217" class="t t-s t-mono" text-anchor="end">3</text>
+<text x="884" y="217" class="t t-s t-mono t-b" text-anchor="end">2 ↔ 5</text>
+<text x="20" y="259" class="t t-s t-b">vuelta 4</text>
+<rect x="110" y="238" width="66" height="32" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/><text x="143" y="259" class="t t-s t-mono" text-anchor="middle">1.10</text>
+<rect x="180" y="238" width="66" height="32" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/><text x="213" y="259" class="t t-s t-mono" text-anchor="middle">3.75</text>
+<rect x="250" y="238" width="66" height="32" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/><text x="283" y="259" class="t t-s t-mono" text-anchor="middle">4.60</text>
+<rect x="320" y="238" width="66" height="32" rx="5" class="c-apl" style="stroke-width:2.5"/><text x="353" y="259" class="t t-s t-mono t-b" text-anchor="middle">8.20</text>
+<rect x="390" y="238" width="66" height="32" rx="5" class="caja"/><text x="423" y="259" class="t t-s t-mono" text-anchor="middle">25.00</text>
+<rect x="460" y="238" width="66" height="32" rx="5" class="c-apl" style="stroke-width:2.5"/><text x="493" y="259" class="t t-s t-mono t-b" text-anchor="middle">12.50</text>
+<text x="560" y="259" class="t t-s">menor de 3 a 5: 8.20 (pos. 5)</text>
+<text x="800" y="259" class="t t-s t-mono" text-anchor="end">2</text>
+<text x="884" y="259" class="t t-s t-mono t-b" text-anchor="end">3 ↔ 5</text>
+<text x="20" y="301" class="t t-s t-b">vuelta 5</text>
+<rect x="110" y="280" width="66" height="32" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/><text x="143" y="301" class="t t-s t-mono" text-anchor="middle">1.10</text>
+<rect x="180" y="280" width="66" height="32" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/><text x="213" y="301" class="t t-s t-mono" text-anchor="middle">3.75</text>
+<rect x="250" y="280" width="66" height="32" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/><text x="283" y="301" class="t t-s t-mono" text-anchor="middle">4.60</text>
+<rect x="320" y="280" width="66" height="32" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/><text x="353" y="301" class="t t-s t-mono" text-anchor="middle">8.20</text>
+<rect x="390" y="280" width="66" height="32" rx="5" class="c-apl" style="stroke-width:2.5"/><text x="423" y="301" class="t t-s t-mono t-b" text-anchor="middle">12.50</text>
+<rect x="460" y="280" width="66" height="32" rx="5" class="c-apl" style="stroke-width:2.5"/><text x="493" y="301" class="t t-s t-mono t-b" text-anchor="middle">25.00</text>
+<text x="560" y="301" class="t t-s">menor de 4 a 5: 12.50 (pos. 5)</text>
+<text x="800" y="301" class="t t-s t-mono" text-anchor="end">1</text>
+<text x="884" y="301" class="t t-s t-mono t-b" text-anchor="end">4 ↔ 5</text>
+<line x1="20" y1="322" x2="884" y2="322" class="ln"/>
+<text x="20" y="346" class="t t-s"><tspan style="fill:var(--good)" class="t-b">■</tspan> parte ya ordenada   <tspan class="k-apl t-b">■</tspan> los dos que se intercambian</text>
+<text x="800" y="346" class="t t-s t-mono t-b" text-anchor="end">15</text><text x="884" y="346" class="t t-s t-mono t-b" text-anchor="end">4</text>
+</svg></div><figcaption><b>El ordenamiento por selección, vuelta por vuelta.</b> Seis filas: la lista al inicio y después de cada una de las cinco vueltas. En cada fila, los dos elementos que se intercambian están resaltados y la parte ya ordenada, a la izquierda, en verde, creciendo una casilla por vuelta. A la derecha, qué encontró cada vuelta (el menor de lo que falta), cuántas comparaciones hizo (5, 4, 3, 2 y 1) y qué intercambió; en la vuelta 2 no hizo falta. Al pie, los totales: 15 comparaciones y 4 intercambios.</figcaption></figure><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ordenamiento en cámara lenta: mira cada comparación y cada intercambio de la selección sobre las ventas del día</h3></div><p class="hint">Las seis ventas como barras de distinta altura. Avanza con «Siguiente» o pulsa «Reproducir»: cada paso es una comparación (el elemento que se compara contra el menor encontrado hasta ahora) o el intercambio del final de una vuelta; la leyenda dice qué marca cada color, y la parte verde ya está ordenada. Los contadores suman las comparaciones y los intercambios, y la lectura explica cada paso. Cambia los datos a «Ya ordenadas» o «Al revés» y compara los contadores. Abajo, el mismo algoritmo en un editor de Python, que da las mismas cifras.</p><style>
+[id="10-lab-1"] .m10a-barras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;height:170px;padding:6px 4px 0;border-bottom:1px solid var(--line)}
+[id="10-lab-1"] .m10a-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;min-width:0}
+[id="10-lab-1"] .m10a-bar{border:1.5px solid var(--line);background:var(--paper);border-radius:6px 6px 0 0;min-height:22px;display:flex;align-items:flex-start;justify-content:center;padding-top:3px;font:600 .74rem var(--f-mono);color:var(--ink);transition:height .25s ease}
+@media (prefers-reduced-motion: reduce){[id="10-lab-1"] .m10a-bar{transition:none}}
+[id="10-lab-1"] .m10a-pos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:2px 4px;text-align:center;font:600 .74rem var(--f-mono);color:var(--muted)}
+[id="10-lab-1"] .m10a-pos span.m10a-i{color:var(--accent)}
+[id="10-lab-1"] .m10a-bar.m10a-ok{background:var(--good-soft);border-color:var(--good)}
+[id="10-lab-1"] .m10a-bar.m10a-men{background:var(--c-apl-s);border-color:var(--c-apl);border-width:2.5px}
+[id="10-lab-1"] .m10a-bar.m10a-j{background:var(--warm-soft);border-color:var(--warm);border-width:2.5px}
+[id="10-lab-1"] .m10a-bar.m10a-sw{background:var(--accent-soft);border-color:var(--accent);border-width:2.5px}
+[id="10-lab-1"] .m10a-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="10-lab-1"] .m10a-ley i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:2px solid}
+[id="10-lab-1"] .m10a-cont{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px}
+[id="10-lab-1"] .m10a-cont div{background:var(--paper);border-radius:8px;padding:6px 10px;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="10-lab-1"] .m10a-cont b{display:block;font:700 1.15rem var(--f-mono);color:var(--ink)}
+[id="10-lab-1"] .m10a-t{font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+</style>
+<div class="opciones">
+  <label>Datos<select class="m10a-datos">
+    <option value="dia">Las ventas del día</option>
+    <option value="orden">Ya ordenadas</option>
+    <option value="reves">Al revés (de mayor a menor)</option>
+  </select></label>
+</div>
+<div class="m10a-barras" aria-hidden="true"></div>
+<div class="m10a-pos" aria-hidden="true"></div>
+<div class="m10a-ley"><span><i style="border-color:var(--good);background:var(--good-soft)"></i>ya ordenada</span><span><i style="border-color:var(--c-apl);background:var(--c-apl-s)"></i>el menor hasta ahora</span><span><i style="border-color:var(--warm);background:var(--warm-soft)"></i>el que se compara</span><span><i style="border-color:var(--accent);background:var(--accent-soft)"></i>intercambio</span></div>
+<div class="btns">
+  <button type="button" class="m10a-ini" aria-label="Primer paso">⏮</button>
+  <button type="button" class="m10a-ant">◀ Anterior</button>
+  <button type="button" class="primary m10a-sig">Siguiente ▶</button>
+  <button type="button" class="m10a-fin" aria-label="Último paso">⏭</button>
+  <button type="button" class="m10a-auto" aria-pressed="false">Reproducir</button>
+</div>
+<div class="m10a-cont">
+  <div>Paso<b class="m10a-paso">0</b></div>
+  <div>Comparaciones<b class="m10a-comp">0</b></div>
+  <div>Intercambios<b class="m10a-inter">0</b></div>
+</div>
+<div class="readout texto" aria-live="polite"><span class="m10a-lectura"></span></div>
+<p class="m10a-t">El mismo algoritmo en Python</p>
+<div class="m10a-ed"></div>
+<div class="readout texto" aria-live="polite"><span class="m10a-lectura2">Pulsa «Ejecutar»: imprime la lista después de cada vuelta y termina con 15 comparaciones y 4 intercambios, las mismas cifras de arriba.</span></div></div><div class="prose"><p>Prueba los tres juegos de datos del laboratorio y anota los contadores. Con las ventas del día, 15 comparaciones y 4 intercambios. Con la lista ya ordenada, 15 comparaciones y ningún intercambio. Al revés, 15 comparaciones y 3 intercambios. Las comparaciones no cambian nunca: la selección siempre revisa todo lo que falta, aunque la lista ya esté en orden. Es un algoritmo honesto pero terco: no se da cuenta de que no tenía nada que hacer.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>De mayor a menor, y una lista ya ordenada</h3></div><p>Vas a modificar el algoritmo en el editor del laboratorio anterior, «Ordenamiento en cámara lenta».</p><ol class="steps"><li><span>Pulsa «Ejecutar» sin cambiar nada y anota las comparaciones y los intercambios.</span></li><li><span>En la línea 9, cambia <code>&lt;</code> por <code>&gt;</code> y ejecuta otra vez. Mira cómo queda la lista en la última vuelta.</span></li><li><span>Pulsa «Restaurar». En la primera línea, cambia la lista por <code>[1.10, 3.75, 4.60, 8.20, 12.50, 25.00]</code>, ya ordenada, y ejecuta.</span></li><li><span>Para terminar, debajo de todo agrega la línea <code>print(sorted([12.50, 3.75, 8.20, 1.10, 25.00, 4.60]))</code> y ejecuta.</span></li></ol><p><b>Qué observar:</b> en el paso 1, 15 comparaciones y 4 intercambios, como en la animación. En el paso 2 la lista queda de mayor a menor, <code>[25.0, 12.5, 8.2, 4.6, 3.75, 1.1]</code>: un solo signo cambia el sentido, porque ahora cada vuelta elige el mayor de lo que falta. En el paso 3 se imprimen cinco vueltas sin ningún cambio y el programa termina con 15 comparaciones y 0 intercambios. En el paso 4, <code>sorted</code>, la función de ordenar que trae Python, da <code>[1.1, 3.75, 4.6, 8.2, 12.5, 25.0]</code> en una línea. En un programa real se usa <code>sorted</code>; escribir la selección sirve para entender qué hay detrás.</p></div></section>
+<section><h2>Contar pasos: por qué con el doble de datos tarda el doble, o más</h2><div class="prose"><p>La búsqueda lineal y la selección funcionan. La pregunta que sigue es cuánto trabajo cuestan, y cómo cambia ese trabajo cuando la lista crece. Con 8 productos y 6 ventas, cualquier algoritmo termina en un instante. Con el catálogo de un supermercado, no.</p></div><div class="analogia"><b>Imagínalo así</b><p>En una fiesta, si quieres saludar a cada invitado una vez, con 10 invitados das 10 saludos y con 20, 20. Pero si cada invitado tiene que darle la mano a cada uno de los otros, con 10 invitados hay 45 apretones, y con 20, 190: el doble de gente, cuatro veces más apretones. Lo que importa no es cuánta gente hay, sino cómo crece el trabajo con ella.</p></div><div class="prose"><p>Medir en segundos sirve de poco para comparar algoritmos: el mismo programa tarda distinto en un teléfono que en un servidor, y aun en la misma computadora cambia de una corrida a otra. Por eso se cuentan <b>pasos</b> (<i>steps</i>): las operaciones básicas que repite el algoritmo. En la búsqueda, un paso es mirar un elemento. En la selección, un paso es comparar dos. El programa <code>06_contar_pasos.py</code> agrega un contador a cada algoritmo y los corre sobre catálogos de prueba, con los códigos P1, P2, P3… hasta el tamaño pedido:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Búsqueda lineal (pasos):</span>
+<span class="ln">  10 elementos -&gt; el primero: 1 | el del medio: 5 | el último: 10 | uno que no está: 10</span>
+<span class="ln">  20 elementos -&gt; el primero: 1 | el del medio: 10 | el último: 20 | uno que no está: 20</span>
+<span class="ln">  100 elementos -&gt; el primero: 1 | el del medio: 50 | el último: 100 | uno que no está: 100</span>
+<span class="ln">  1000 elementos -&gt; el primero: 1 | el del medio: 500 | el último: 1000 | uno que no está: 1000</span>
+<span class="ln">Ordenar por selección (comparaciones):</span>
+<span class="ln">  10 elementos -&gt; 45</span>
+<span class="ln">  20 elementos -&gt; 190</span>
+<span class="ln">  100 elementos -&gt; 4950</span>
+<span class="ln">  1000 elementos -&gt; 499500</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La búsqueda tiene un <b>mejor caso</b> (<i>best case</i>): el buscado es el primero y basta un paso, sea la lista de 10 o de 1 000. Y tiene un <b>peor caso</b> (<i>worst case</i>): el buscado es el último, o no está, y hay que mirarlos todos. Nadie elige dónde está lo que busca, así que el que importa para planificar es el peor: con el doble de datos, la búsqueda da el doble de pasos, y con diez veces más, diez veces más. Ese crecimiento al mismo ritmo que los datos se llama <b>lineal</b> (<i>linear</i>), y de ahí viene el nombre de la búsqueda.</p><p>La selección crece más rápido. Con 10 elementos hace 45 comparaciones; con 20, 190, unas 4,2 veces más; con 1 000, casi medio millón. Es la fiesta de los apretones: cada elemento se compara con todos los que quedan después de él. Con las 6 ventas son 5 + 4 + 3 + 2 + 1 = 15, y con 1 000 elementos son 999 + 998 + … + 1. Cuando los datos se duplican, el trabajo se multiplica por cuatro, poco más o poco menos. Ese crecimiento se llama <b>cuadrático</b> (<i>quadratic</i>).</p></div><figure class="fig fig-comparacion" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 880 320" style="min-width:720px" role="img" aria-label="Contar pasos, medidos con el programa 06_contar_pasos.py. Una tabla con cuatro tamaños de lista. Con 10 elementos, la búsqueda lineal en el peor caso da 10 pasos y el ordenamiento por selección hace 45 comparaciones. Con 20: 20 pasos y 190 comparaciones. Con 100: 100 pasos y 4 950 comparaciones. Con 1 000: 1 000 pasos y 499 500 comparaciones. A la derecha, lo que pasa al duplicar los datos, de 10 a 20: la búsqueda pasa de 10 a 20 pasos, el doble; la selección pasa de 45 a 190 comparaciones, unas 4,2 veces más. Con mil elementos la selección hace casi quinientas veces más trabajo que la búsqueda.">
+<text x="20" y="26" class="t t-xs t-m">PASOS MEDIDOS CON EL PROGRAMA (06_CONTAR_PASOS.PY)</text>
+<text x="40" y="66" class="t t-xs t-m">ELEMENTOS</text>
+<text x="290" y="58" class="t t-xs t-m" text-anchor="end">BÚSQUEDA LINEAL</text>
+<text x="290" y="74" class="t t-xs t-m" text-anchor="end">PEOR CASO (PASOS)</text>
+<text x="500" y="58" class="t t-xs t-m" text-anchor="end">SELECCIÓN</text>
+<text x="500" y="74" class="t t-xs t-m" text-anchor="end">(COMPARACIONES)</text>
+<line x1="40" y1="84" x2="510" y2="84" class="ln"/>
+<g class="t-mono">
+<text x="40" y="114" class="t t-b">10</text><text x="290" y="114" class="t k-tra t-b" text-anchor="end">10</text><text x="500" y="114" class="t k-warm t-b" text-anchor="end">45</text>
+<text x="40" y="150" class="t t-b">20</text><text x="290" y="150" class="t k-tra t-b" text-anchor="end">20</text><text x="500" y="150" class="t k-warm t-b" text-anchor="end">190</text>
+<text x="40" y="186" class="t t-b">100</text><text x="290" y="186" class="t k-tra t-b" text-anchor="end">100</text><text x="500" y="186" class="t k-warm t-b" text-anchor="end">4 950</text>
+<text x="40" y="222" class="t t-b">1 000</text><text x="290" y="222" class="t k-tra t-b" text-anchor="end">1 000</text><text x="500" y="222" class="t k-warm t-b" text-anchor="end">499 500</text>
+</g>
+<line x1="40" y1="236" x2="510" y2="236" class="ln"/>
+<text x="40" y="262" class="t t-s t-m">La búsqueda crece al mismo ritmo que los datos.</text>
+<text x="40" y="282" class="t t-s t-m">La selección compara cada elemento con los que faltan:</text>
+<text x="40" y="302" class="t t-s t-m">con 6 ventas, 5 + 4 + 3 + 2 + 1 = 15.</text>
+<rect x="550" y="50" width="310" height="96" rx="8" class="c-tra"/>
+<text x="566" y="74" class="t t-xs k-tra">BÚSQUEDA: EL DOBLE DE DATOS</text>
+<text x="566" y="100" class="t t-s t-mono">10 → 20 elementos</text>
+<text x="566" y="124" class="t t-s"><tspan class="t-mono t-b">10 → 20</tspan> pasos: <tspan class="t-b">el doble</tspan></text>
+<rect x="550" y="160" width="310" height="96" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="566" y="184" class="t t-xs k-warm">SELECCIÓN: EL DOBLE DE DATOS</text>
+<text x="566" y="210" class="t t-s t-mono">10 → 20 elementos</text>
+<text x="566" y="234" class="t t-s"><tspan class="t-mono t-b">45 → 190</tspan> comparaciones: <tspan class="t-b">unas 4,2 veces</tspan></text>
+<text x="550" y="284" class="t t-s">Con 1 000 elementos: 1 000 pasos frente a</text>
+<text x="550" y="302" class="t t-s">499 500 comparaciones, casi 500 veces más.</text>
+</svg></div><figcaption><b>Contar pasos, medidos con el programa.</b> Una tabla con cuatro tamaños: con 10 elementos, la búsqueda da 10 pasos en el peor caso y la selección hace 45 comparaciones; con 20, 20 y 190; con 100, 100 y 4 950; con 1 000, 1 000 y 499 500. A la derecha, el doble de datos: la búsqueda pasa de 10 a 20 pasos, el doble, y la selección de 45 a 190, unas 4,2 veces más.</figcaption></figure><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Contador de pasos: busca un producto en listas de 10, 100 y 1 000 elementos y grafica cuántos pasos dio</h3></div><p class="hint">Tres catálogos de prueba, de 10, 100 y 1 000 códigos. Elige qué buscar (el primero, uno del medio, el último o uno que no está) y pulsa «Buscar»: la tira muestra, mirada por mirada, la búsqueda en la lista de 10, y la gráfica, los pasos de las tres listas. Abajo, un editor de Python cuenta los pasos con el mismo programa del texto; cambia el código buscado en la línea 13 y compara con la gráfica.</p><style>
+[id="10-lab-2"] .m10b-tira{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+[id="10-lab-2"] .m10b-tira span{border:1.5px solid var(--line);border-radius:5px;padding:6px 0;text-align:center;font:600 .68rem var(--f-mono);color:var(--ink);background:var(--card);overflow:hidden;white-space:nowrap}
+[id="10-lab-2"] .m10b-tira span.m10b-visto{background:var(--warm-soft);border-color:var(--warm)}
+[id="10-lab-2"] .m10b-tira span.m10b-hall{background:var(--good-soft);border-color:var(--good);border-width:2.5px}
+[id="10-lab-2"] .m10b-graf{display:grid;gap:8px}
+[id="10-lab-2"] .m10b-fila{display:grid;grid-template-columns:5.2em minmax(0,1fr) 4.6em;gap:8px;align-items:center;font:600 .82rem var(--f-mono)}
+[id="10-lab-2"] .m10b-fila .m10b-pista{height:22px;border-radius:5px;background:var(--paper);overflow:hidden}
+[id="10-lab-2"] .m10b-fila .m10b-bar{height:100%;background:var(--c-tra);border-radius:5px;min-width:2px;transition:width .35s ease}
+@media (prefers-reduced-motion: reduce){[id="10-lab-2"] .m10b-fila .m10b-bar{transition:none}}
+[id="10-lab-2"] .m10b-fila b{text-align:right;color:var(--c-tra)}
+[id="10-lab-2"] .m10b-t{font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+</style>
+<div class="opciones">
+  <label>Qué producto buscar<select class="m10b-obj">
+    <option value="primero">El primero de la lista</option>
+    <option value="medio">Uno del medio</option>
+    <option value="ultimo" selected>El último de la lista</option>
+    <option value="falta">Uno que no está</option>
+  </select></label>
+</div>
+<p class="m10b-t">La lista de 10, mirada por mirada</p>
+<div class="m10b-tira" aria-hidden="true"></div>
+<div class="btns">
+  <button type="button" class="primary m10b-buscar">Buscar en las tres listas</button>
+</div>
+<p class="m10b-t">Pasos que dio la búsqueda (uno por elemento mirado)</p>
+<div class="m10b-graf" role="img" aria-label="Pasos de la búsqueda lineal en listas de 10, 100 y 1000 elementos"></div>
+<div class="readout texto" aria-live="polite"><span class="m10b-lectura"></span></div>
+<p class="m10b-t">Contar pasos con Python</p>
+<div class="m10b-ed"></div>
+<div class="readout texto" aria-live="polite"><span class="m10b-lectura2">Pulsa «Ejecutar»: el programa arma los tres catálogos, busca el último producto de cada uno y cuenta los pasos.</span></div></div><div class="prose"><p>¿Y entonces? ¿Hay que usar siempre el algoritmo más rápido? No. Con las 6 ventas de Amparo, la selección hace 15 comparaciones, algo que una computadora resuelve en mucho menos de un milisegundo. Escribir algo más elaborado para ese caso no ahorra nada que se note y agrega lugares donde equivocarse. La cuenta cambia cuando los datos crecen: con un millón de elementos, la selección haría unas quinientas mil millones de comparaciones, y ahí sí hace falta otra cosa. La regla práctica es la del patrón de este capítulo: resolver primero con lo más simple que funcione, medir con datos de verdad y cambiar el algoritmo solo si la medida dice que hace falta.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Mide tú los pasos, y agrega un tamaño</h3></div><p>Vas a correr el programa que midió las cifras de esta sección y a pedirle un tamaño más. Necesitas la carpeta <code>caja-tienda</code> del proyecto (<a href="caja-tienda.zip">caja-tienda.zip</a>), abierta en una terminal.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py cap10_algoritmos_sencillos/06_contar_pasos.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cap10_algoritmos_sencillos/06_contar_pasos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre el programa y compara su salida con la tabla de esta sección.</span></li><li><span>Abre <code>06_contar_pasos.py</code> en un editor de texto. En la segunda línea que empieza con <code>for n in</code>, la de la selección, cambia <code>[10, 20, 100, 1000]</code> por <code>[10, 20, 100, 1000, 2000]</code>. Guarda.</span></li><li><span>Antes de correrlo otra vez, anota cuántas comparaciones esperas para 2 000 elementos. Después, córrelo.</span></li></ol><p><b>Qué observar:</b> la salida es la misma de la tabla, número por número, porque contar pasos no depende de la computadora. Con 2 000 elementos, la selección hace 1 999 000 comparaciones: el doble que 1 000 en datos, y cuatro veces más en trabajo (499 500 por cuatro es 1 998 000, casi lo mismo). En una computadora de escritorio, el programa sigue terminando en menos de un segundo; pero si la lista fuera cien veces más grande, la cuenta se multiplicaría por diez mil.</p></div></section>
+<section><h2>Ordenamientos rápidos y análisis de complejidad están en Algoritmos y estructuras de datos</h2><div class="prose"><p>La selección es el primer algoritmo de ordenamiento que se enseña porque se entiende de un vistazo, no porque sea bueno con muchos datos. Hay métodos que ordenan un millón de elementos con unas veinte millones de comparaciones en lugar de quinientas mil millones, como el <b>ordenamiento por mezcla</b> (<i>merge sort</i>) o el <b>ordenamiento rápido</b> (<i>quicksort</i>), que parten la lista en mitades. La función <code>sorted</code> de Python usa uno de esa familia. Y hay una búsqueda que encuentra un elemento entre un millón con unas veinte miradas, siempre que la lista esté ordenada. Cómo funcionan, y la notación con que se describe el crecimiento del trabajo, la <b>complejidad</b> (<i>complexity</i>) de un algoritmo, están en <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos y estructuras de datos</a>. Las funciones de ordenar y buscar que trae cada lenguaje están en su curso, como <a href="https://aaramirez.github.io/programacion-python/temario.html" target="_blank" rel="noopener">Programación en Python</a>.</p><p>De este capítulo queda lo que sirve en cualquier lenguaje: los cinco moldes (buscar, el mayor con su posición, contar y filtrar, intercambiar y ordenar) y la costumbre de preguntar cuánto crece el trabajo cuando crecen los datos. El capítulo siguiente presenta otra forma de repetir, en la que una función se llama a sí misma.</p></div><div class="ml"><b>En la práctica</b><p><b>El reporte que tardaba toda la mañana.</b> En muchas empresas hay un reporte que funcionaba bien el primer año y que, con el tiempo, empezó a tardar minutos, después horas. La causa suele ser la misma: un algoritmo cuadrático escondido, como un bucle que, por cada cliente, recorre la lista completa de facturas para encontrar las suyas. Con cien clientes y mil facturas son cien mil miradas, y nadie lo nota; con diez mil clientes y un millón de facturas son diez mil millones. El arreglo casi nunca es una computadora más grande: es cambiar el algoritmo, por ejemplo, recorrer las facturas una sola vez y repartirlas por cliente. Encontrarlo no requiere adivinar: se mide cuánto tarda cada parte y se mira cómo crece al duplicar los datos.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Resolver primero con el algoritmo más simple que funcione, y medir antes de optimizar.</b> La búsqueda lineal mira los elementos uno por uno y devuelve la posición del buscado, o -1 si no está; en el peor caso los mira todos. El mayor y el menor con su posición guardan un campeón provisional y lo cambian cuando aparece uno mejor. Contar y filtrar aplican un predicado a cada elemento: el conteo sube con cada sí y el filtro arma una lista nueva sin tocar la original. Intercambiar dos valores pide un lugar donde guardar uno mientras tanto, o la asignación doble de Python. El ordenamiento por selección repite la búsqueda del menor y un intercambio, y con n elementos hace siempre la misma cantidad de comparaciones: 15 con 6 ventas, 499 500 con 1 000. Contar pasos, en lugar de segundos, muestra cómo crece el trabajo: la búsqueda crece al mismo ritmo que los datos y la selección, al cuadrado. Para pocos datos, lo simple alcanza; cuando los datos crecen, la medida dice si hace falta algo mejor.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el <code>return -1</code> de la búsqueda lineal va después del bucle y no dentro?</summary><p>Porque solo se puede decir «no está» después de mirar todos los elementos. Si estuviera dentro, en el lugar de un <code>else</code>, la función devolvería -1 en cuanto el primer elemento no coincidiera.</p></details><details><summary>En una lista de 500 elementos, ¿cuántos pasos da la búsqueda lineal en el mejor caso y cuántos en el peor?</summary><p>En el mejor caso, 1: el buscado es el primero. En el peor, 500: el buscado es el último o no está.</p></details><details><summary>¿Por qué <code>posicion_del_mayor</code> empieza el bucle en la posición 1?</summary><p>Porque el campeón provisional empieza siendo el elemento de la posición 0, y compararlo consigo mismo no cambia nada.</p></details><details><summary>¿Qué valores tienen <code>a</code> y <code>b</code> después de <code>a = b</code> y <code>b = a</code>, si empezaron en 12.50 y 3.75?</summary><p>Las dos valen 3.75. La primera asignación borró el 12.50 y ya no hay de dónde recuperarlo; para intercambiar hace falta una variable auxiliar o <code>a, b = b, a</code>.</p></details><details><summary>¿Cuántas comparaciones hace la selección con 6 elementos ya ordenados, y cuántos intercambios?</summary><p>15 comparaciones y ningún intercambio. La selección compara siempre lo mismo, sin importar el orden inicial; lo que cambia es cuántas veces intercambia.</p></details><details><summary>Si una lista pasa de 100 a 200 elementos, ¿cuánto crece el trabajo de la búsqueda lineal en el peor caso y cuánto el de la selección?</summary><p>La búsqueda, el doble: de 100 a 200 pasos. La selección, unas cuatro veces: de 4 950 a 19 900 comparaciones.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la búsqueda binaria y por qué solo funciona si la lista está ordenada?<small>Pista: busca «búsqueda binaria» y piensa en cómo se busca una palabra en un diccionario de papel.</small></li><li>¿Qué quiere decir la notación «O grande», como O(n) u O(n²), y qué dice de la búsqueda lineal y de la selección?<small>Pista: busca «notación O grande» (<i>Big O notation</i>).</small></li><li>¿Qué es un ordenamiento estable y por qué importa al ordenar registros por un campo?<small>Pista: busca «ordenamiento estable» en la guía de ordenamiento de la documentación de Python.</small></li><li>¿Qué algoritmo usa la función <code>sorted</code> de Python y quién lo diseñó?<small>Pista: busca «Timsort» y «Powersort».</small></li><li>¿En qué se parecen y en qué se diferencian el ordenamiento por selección, el de burbuja y el de inserción?<small>Pista: compáralos en visualgo.net, en la sección de ordenamiento.</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/es/3/howto/sorting.html" target="_blank" rel="noopener">Guía para ordenar <small>cómo se ordenan listas y registros con <code>sorted</code> y <code>sort</code> en Python, en la documentación oficial, en español</small></a><a class="vid" href="https://visualgo.net/en/sorting" target="_blank" rel="noopener">VisuAlgo: ordenamiento <small>animaciones de la selección y de otros algoritmos de ordenamiento, con los pasos contados, gratuito y sin registro, en inglés</small></a><a class="vid" href="https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf" target="_blank" rel="noopener">Array.prototype.indexOf() <small>la búsqueda lineal que trae JavaScript, en la documentación de MDN, en español</small></a><a class="vid" href="https://pkg.go.dev/slices" target="_blank" rel="noopener">Paquete slices <small>las funciones de Go para buscar (<code>Index</code>, <code>Contains</code>) y ordenar (<code>Sort</code>) en un <i>slice</i>, en inglés</small></a><a class="vid" href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor <small>el visualizador gratuito y sin registro para seguir paso a paso cualquier algoritmo de este capítulo, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="10-lab-1"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const DATOS={dia:[12.50,3.75,8.20,1.10,25.00,4.60],orden:[1.10,3.75,4.60,8.20,12.50,25.00],reves:[25.00,12.50,8.20,4.60,3.75,1.10]};
+  const dos=x=>x.toFixed(2);
+  let pasos=[],k=0,timer=null;
+  /* Cada paso guarda la foto de la lista y qué se está mirando, igual que el programa de Python */
+  function preparar(datos){
+    const v=datos.slice(),n=v.length;let comp=0,inter=0;
+    pasos=[{v:v.slice(),i:-1,j:-1,men:-1,ok:0,comp,inter,txt:'Seis ventas sin ordenar. En cada vuelta, la selección busca el menor de lo que falta y lo pasa al frente.'}];
+    for(let i=0;i<n-1;i++){
+      let men=i;
+      pasos.push({v:v.slice(),i,j:-1,men,ok:i,comp,inter,txt:'Vuelta '+(i+1)+': empieza en la posición '+i+'. Por ahora, el menor es el primero de lo que falta: '+dos(v[i])+'.'});
+      for(let j=i+1;j<n;j++){
+        comp++;const menor=v[j]<v[men];const antes=men;if(menor)men=j;
+        pasos.push({v:v.slice(),i,j,men,ok:i,comp,inter,txt:'Compara '+dos(v[j])+' (posición '+j+') con el menor hasta ahora, '+dos(v[antes])+' (posición '+antes+'): '+(menor?dos(v[j])+' es menor, así que el nuevo menor está en la posición '+j+'.':'no es menor; el menor sigue en la posición '+antes+'.')});
+      }
+      if(men!==i){
+        const a=v[i],b=v[men];v[i]=b;v[men]=a;inter++;
+        pasos.push({v:v.slice(),i,j:-1,men:-1,sw:[i,men],ok:i+1,comp,inter,txt:'Fin de la vuelta '+(i+1)+': intercambia la posición '+i+' ('+dos(a)+') con la '+men+' ('+dos(b)+'). Ahora '+dos(b)+' está en su lugar definitivo.'});
+      }else{
+        pasos.push({v:v.slice(),i,j:-1,men:-1,ok:i+1,comp,inter,txt:'Fin de la vuelta '+(i+1)+': el menor ya estaba en la posición '+i+'. No hace falta intercambiar.'});
+      }
+    }
+    const u=pasos[pasos.length-1];
+    pasos.push({v:v.slice(),i:-1,j:-1,men:-1,ok:n,comp:u.comp,inter:u.inter,txt:'Ordenada. '+(n-1)+' vueltas, '+u.comp+' comparaciones y '+u.inter+' intercambios. El último elemento quedó en su lugar sin vuelta propia: si los otros cinco están ordenados, el que sobra es el mayor.'});
+    k=0;
+  }
+  function pintar(){
+    const p=pasos[k],max=Math.max(...p.v);
+    $('.m10a-barras').innerHTML=p.v.map((x,q)=>{
+      let c='';if(q<p.ok)c=' m10a-ok';if(p.sw&&p.sw.includes(q))c=' m10a-sw';else if(q===p.j)c=' m10a-j';else if(q===p.men)c=' m10a-men';
+      return '<div class="m10a-col"><div class="m10a-bar'+c+'" style="height:'+(18+82*x/max).toFixed(1)+'%">'+dos(x)+'</div></div>';}).join('');
+    $('.m10a-pos').innerHTML=p.v.map((x,q)=>'<span'+(q===p.i?' class="m10a-i"':'')+'>'+(q===p.i?'i='+q:q)+'</span>').join('');
+    $('.m10a-paso').textContent=k+' de '+(pasos.length-1);
+    $('.m10a-comp').textContent=p.comp;$('.m10a-inter').textContent=p.inter;
+    $('.m10a-lectura').textContent=p.txt;
+    $('.m10a-ini').disabled=$('.m10a-ant').disabled=k===0;
+    $('.m10a-sig').disabled=$('.m10a-fin').disabled=k===pasos.length-1;
+  }
+  function parar(){if(timer){clearInterval(timer);timer=null;}$('.m10a-auto').setAttribute('aria-pressed','false');$('.m10a-auto').textContent='Reproducir';}
+  $('.m10a-ini').addEventListener('click',()=>{parar();k=0;pintar();});
+  $('.m10a-ant').addEventListener('click',()=>{parar();if(k>0){k--;pintar();}});
+  $('.m10a-sig').addEventListener('click',()=>{parar();if(k<pasos.length-1){k++;pintar();}});
+  $('.m10a-fin').addEventListener('click',()=>{parar();k=pasos.length-1;pintar();});
+  $('.m10a-auto').addEventListener('click',()=>{
+    if(timer){parar();return;}
+    if(k===pasos.length-1)k=0;
+    $('.m10a-auto').setAttribute('aria-pressed','true');$('.m10a-auto').textContent='Pausa';
+    timer=setInterval(()=>{if(k<pasos.length-1){k++;pintar();}else parar();},900);});
+  $('.m10a-datos').addEventListener('change',e=>{parar();preparar(DATOS[e.target.value]);pintar();});
+  preparar(DATOS.dia);pintar();
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const lec2=$('.m10a-lectura2');
+  FP.editor($('.m10a-ed'),{
+    codigo:'ventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]\ncomparaciones = 0\nintercambios = 0\nn = len(ventas)\nfor i in range(n - 1):\n    pos_menor = i\n    for j in range(i + 1, n):\n        comparaciones = comparaciones + 1\n        if ventas[j] < ventas[pos_menor]:\n            pos_menor = j\n    if pos_menor != i:\n        ventas[i], ventas[pos_menor] = ventas[pos_menor], ventas[i]\n        intercambios = intercambios + 1\n    print("Vuelta", i + 1, "->", ventas)\nprint("Comparaciones:", comparaciones, "| intercambios:", intercambios)\n',
+    alCorrer(r){
+      const m=/Comparaciones: (\d+) \| intercambios: (\d+)/.exec(r.salida||'');
+      lec2.innerHTML=r.error
+        ?'<span class="warn">'+FP.esc(r.error.tipo)+(r.error.linea?' en la línea '+r.error.linea:'')+'.</span> Mira la sangría: el if de la línea 11 va al nivel del primer for, no dentro del segundo.'
+        :m?'<span class="ok">'+m[1]+' comparaciones y '+m[2]+' intercambios.</span> '+(m[1]==='15'&&m[2]==='4'?'Son las cifras del laboratorio con las ventas del día.':'Cambiaste los datos o el algoritmo: compáralo con la animación.')
+        :'<span class="ok">El programa corrió.</span>';
+    },
+    alRestaurar(){lec2.textContent='Pulsa «Ejecutar»: imprime la lista después de cada vuelta y termina con 15 comparaciones y 4 intercambios, las mismas cifras de arriba.';}
+  });
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="10-lab-2"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const TAM=[10,100,1000];
+  const catalogo=n=>{const c=[];for(let k=1;k<=n;k++)c.push('P'+k);return c;};
+  const LISTAS=TAM.map(catalogo);
+  const objetivo=(tipo,n)=>tipo==='primero'?'P1':tipo==='medio'?'P'+Math.floor(n/2):tipo==='ultimo'?'P'+n:'X1';
+  /* La misma búsqueda lineal del texto: un paso por elemento mirado */
+  function buscar(lista,buscado){let pasos=0;for(let i=0;i<lista.length;i++){pasos++;if(lista[i]===buscado)return{pos:i,pasos};}return{pos:-1,pasos};}
+  let timer=null;
+  function tira(tipo,hasta){
+    const r=buscar(LISTAS[0],objetivo(tipo,10));
+    $('.m10b-tira').innerHTML=LISTAS[0].map((c,i)=>'<span class="'+(i<hasta?(i===r.pos?'m10b-hall':'m10b-visto'):'')+'">'+c+'</span>').join('');
+  }
+  function grafica(res){
+    const max=1000;
+    $('.m10b-graf').innerHTML=TAM.map((n,q)=>'<div class="m10b-fila"><span>'+n+' elem.</span><div class="m10b-pista"><div class="m10b-bar" style="width:'+(res?(100*res[q].pasos/max).toFixed(2):0)+'%"></div></div><b>'+(res?res[q].pasos:'—')+'</b></div>').join('');
+  }
+  function buscarTodo(){
+    if(timer){clearTimeout(timer);timer=null;}
+    const tipo=$('.m10b-obj').value;
+    const res=TAM.map((n,q)=>buscar(LISTAS[q],objetivo(tipo,n)));
+    const reducir=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let h=0;
+    (function anim(){tira(tipo,h);if(h<res[0].pasos&&!reducir){h++;timer=setTimeout(anim,160);}else{tira(tipo,res[0].pasos);timer=null;}})();
+    grafica(res);
+    const quien={primero:'el primero (P1)',medio:'uno del medio (P5, P50 y P500)',ultimo:'el último (P10, P100 y P1000)',falta:'un código que no existe (X1)'}[tipo];
+    let t='Buscaste '+quien+'. Pasos: '+res.map((r,q)=>TAM[q]+' → '+r.pasos).join(', ')+'. ';
+    if(tipo==='primero')t+='<span class="ok">El mejor caso:</span> un paso, sin importar el tamaño de la lista. Pero nadie elige dónde está lo que busca.';
+    else if(tipo==='falta')t+='<span class="warn">El peor caso:</span> para decir «no está» hay que mirar todos. Diez veces más datos, diez veces más pasos.';
+    else t+='Diez veces más datos, diez veces más pasos: la búsqueda lineal crece al mismo ritmo que la lista.';
+    $('.m10b-lectura').innerHTML=t;
+  }
+  $('.m10b-buscar').addEventListener('click',buscarTodo);
+  $('.m10b-obj').addEventListener('change',buscarTodo);
+  tira('ultimo',0);grafica(null);
+  $('.m10b-lectura').textContent='Elige qué producto buscar y pulsa «Buscar». Los catálogos son de prueba: P1, P2, P3… hasta P10, P100 o P1000.';
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const lec2=$('.m10b-lectura2');
+  FP.editor($('.m10b-ed'),{
+    codigo:'def buscar_contando(lista, buscado):\n    pasos = 0\n    for i in range(len(lista)):\n        pasos = pasos + 1\n        if lista[i] == buscado:\n            return i, pasos\n    return -1, pasos\n\nfor n in [10, 100, 1000]:\n    catalogo = []\n    for k in range(1, n + 1):\n        catalogo.append("P" + str(k))\n    pos, pasos = buscar_contando(catalogo, "P" + str(n))\n    print(n, "elementos -> posición", pos, "en", pasos, "pasos")\n',
+    alCorrer(r){
+      lec2.innerHTML=r.error
+        ?'<span class="warn">'+FP.esc(r.error.tipo)+(r.error.linea?' en la línea '+r.error.linea:'')+'.</span> Lee la última línea del mensaje: dice qué pasó.'
+        :'<span class="ok">El programa corrió.</span> Python ejecutó '+r.pasos+' líneas en total, contando las que arman los catálogos. Cambia "P" + str(n) por "P1" o por "X1" en la línea 13 y compara los pasos con la gráfica.';
+    },
+    alRestaurar(){lec2.textContent='Pulsa «Ejecutar»: el programa arma los tres catálogos, busca el último producto de cada uno y cuenta los pasos.';}
+  });
+})();
+</script>
+</body>
+</html>

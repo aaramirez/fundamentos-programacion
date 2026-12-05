@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Condiciones · Fundamentos de programación · Fundamentos de programación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lo que vale en cualquier lenguaje: qué es un algoritmo, valores y variables, condiciones, bucles, funciones, colecciones, recursión, errores y una primera prueba, con ejemplos en Python que corren en la misma página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="condiciones">
+<header class="topbar"><a class="brand" href="index.html">Fundamentos de <b>programación</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 14</span><h1>Condiciones: el programa que decide</h1><p class="lede">Hasta ahora, la caja de Tienda Amparo hacía siempre lo mismo, línea tras línea. Pero la tienda tiene reglas: una venta de 20 USD o más lleva 5 % de descuento, y una venta de 0 o menos se rechaza. Para cumplirlas, el programa tiene que preguntar y elegir un camino según la respuesta. En este capítulo conoces el tipo booleano, las seis comparaciones, las palabras and, or y not para combinar preguntas, y las instrucciones if, elif y else para decidir entre dos caminos o entre varios. También ves cómo aplanar decisiones anidadas y cómo sabe cada lenguaje qué líneas quedan dentro de una decisión.</p></header>
+<section><h2>Verdadero y falso: el tipo booleano</h2><div class="prose"><p>Cuando una clienta llega a la caja con una compra, Amparo se hace dos preguntas antes de cobrar. ¿El monto tiene sentido, es mayor que cero? ¿Llega a 20 USD, para el descuento? Cada pregunta tiene solo dos respuestas posibles: sí o no. Con esas respuestas decide qué hacer.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un interruptor de luz tiene dos posiciones: encendido o apagado. No hay «un poco encendido». Una pregunta de sí o no funciona igual: su respuesta es una de dos, y cada una lleva a un lugar distinto. Un programa que decide es una fila de interruptores, cada uno puesto por una pregunta.</p></div><div class="prose"><p>En el capítulo 3 conociste el tipo que guarda esas respuestas: el <b>booleano</b> (<i>boolean</i>), con solo dos valores, <code>True</code> (verdadero) y <code>False</code> (falso). Se llama así por George Boole, un matemático inglés que en 1854 publicó <i>An Investigation of the Laws of Thought</i> (Una investigación de las leyes del pensamiento), donde trató la lógica como un álgebra con dos valores. A fines de la década de 1930, Claude Shannon mostró que esa misma álgebra describe los circuitos de interruptores, y desde entonces es la base de los circuitos de las computadoras.</p><p>Un booleano casi nunca se escribe a mano: aparece como respuesta a una pregunta. Una pregunta que el programa puede responder con verdadero o falso se llama <b>condición</b> (<i>condition</i>). Por ejemplo, <code>venta &gt;= 20</code> pregunta si la venta llega a 20:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">venta = 25.00</span>
+<span class="ln">con_descuento = venta &gt;= 20</span>
+<span class="ln">print(con_descuento)</span>
+<span class="ln">print(type(con_descuento))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">True</span>
+<span class="ln">&lt;class 'bool'&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La segunda línea calcula la respuesta y la guarda en una variable, como cualquier otro valor. Un buen nombre para una variable booleana se lee como una pregunta respondida: <code>con_descuento</code>, <code>pagado</code>, <code>hay_existencias</code>. Así, una línea como <code>if con_descuento:</code> casi se lee en voz alta.</p><h3>En otros lenguajes</h3><p>Todos tienen booleanos, con pequeñas diferencias de escritura. JavaScript y Go los escriben en minúsculas, <code>true</code> y <code>false</code>. En C, el lenguaje de los años setenta del que descienden muchos otros, durante décadas no hubo un tipo booleano: se usaba el número 0 para falso y cualquier otro número para verdadero.</p></div></section>
+<section><h2>Comparar valores: igual, distinto, mayor y menor</h2><div class="prose"><p>La mayoría de las condiciones comparan dos valores. Python tiene seis <b>operadores de comparación</b> (<i>comparison operators</i>), y los demás lenguajes usan casi los mismos signos:</p><div class="tbl"><table><thead><tr><th>Operador</th><th>Pregunta</th><th>Con <code>venta = 25.00</code></th><th>Respuesta</th></tr></thead><tbody><tr><td><code>==</code></td><td>¿son iguales?</td><td><code>venta == 25</code></td><td><code>True</code></td></tr><tr><td><code>!=</code></td><td>¿son distintos?</td><td><code>venta != 25</code></td><td><code>False</code></td></tr><tr><td><code>&gt;</code></td><td>¿es mayor?</td><td><code>venta &gt; 20</code></td><td><code>True</code></td></tr><tr><td><code>&lt;</code></td><td>¿es menor?</td><td><code>venta &lt; 20</code></td><td><code>False</code></td></tr><tr><td><code>&gt;=</code></td><td>¿es mayor o igual?</td><td><code>venta &gt;= 20</code></td><td><code>True</code></td></tr><tr><td><code>&lt;=</code></td><td>¿es menor o igual?</td><td><code>venta &lt;= 0</code></td><td><code>False</code></td></tr></tbody></table></div><p>Los signos <code>&gt;=</code> y <code>&lt;=</code> se escriben con dos caracteres, en ese orden: primero el mayor o el menor, después el igual. <code>=&gt;</code> no existe en Python.</p></div><div class="analogia"><b>Imagínalo así</b><p>La balanza de la tienda tiene una aguja y una marca. Amparo no necesita leer el número exacto para saber si un paquete pasa del kilo: le basta con ver de qué lado de la marca quedó la aguja. Una comparación es eso: no calcula un número nuevo, solo dice de qué lado de la marca cayó el valor.</p></div><div class="prose"><p>Las reglas de la tienda parten los montos en tres zonas. Lo delicado son los bordes. «20 USD o más» incluye el 20, así que la condición es <code>venta &gt;= 20</code>, no <code>venta &gt; 20</code>. «0 o menos se rechaza» incluye el 0: <code>venta &lt;= 0</code>. Elegir mal entre <code>&gt;</code> y <code>&gt;=</code> es uno de los errores más comunes de quien programa, en cualquier lenguaje, y solo aparece cuando alguien prueba justo el valor del borde.</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 270" style="min-width:740px" role="img" aria-label="La recta de los montos: tres zonas y dos bordes. Una recta numérica de menos 5 a 30 USD. A la izquierda, en naranja, la zona rechazada, hasta el 0 incluido: venta menor o igual que 0. En el medio, la zona sin descuento, de más de 0 a menos de 20. A la derecha, en verde, la zona con descuento, desde el 20 incluido: venta mayor o igual que 20. En cada borde, un punto lleno muestra a qué zona pertenece el valor exacto: el 0 es de la zona rechazada y el 20, de la zona con descuento. Sobre la recta, tres ventas de ejemplo: menos 3, rechazada; 12,50, sin descuento; 25,00, con descuento. El 20 está marcado como el borde que hay que probar.">
+<rect x="60" y="110" width="111" height="40" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<rect x="171" y="110" width="446" height="40" class="caja"/>
+<rect x="617" y="110" width="223" height="40" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="116" y="135" class="t t-b k-warm" text-anchor="middle">rechazada</text>
+<text x="394" y="135" class="t t-b" text-anchor="middle">sin descuento</text>
+<text x="729" y="135" class="t t-b" style="fill:var(--good)" text-anchor="middle">con descuento</text>
+<path d="M60.0 150V158" class="ln"/>
+<text x="60.0" y="174" class="t t-s t-m" text-anchor="middle">−5</text>
+<path d="M171.4 150V158" class="ln"/>
+<text x="171.4" y="174" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M282.9 150V158" class="ln"/>
+<text x="282.9" y="174" class="t t-s t-m" text-anchor="middle">5</text>
+<path d="M394.3 150V158" class="ln"/>
+<text x="394.3" y="174" class="t t-s t-m" text-anchor="middle">10</text>
+<path d="M505.7 150V158" class="ln"/>
+<text x="505.7" y="174" class="t t-s t-m" text-anchor="middle">15</text>
+<path d="M617.1 150V158" class="ln"/>
+<text x="617.1" y="174" class="t t-s t-m" text-anchor="middle">20</text>
+<path d="M728.6 150V158" class="ln"/>
+<text x="728.6" y="174" class="t t-s t-m" text-anchor="middle">25</text>
+<path d="M840.0 150V158" class="ln"/>
+<text x="840.0" y="174" class="t t-s t-m" text-anchor="middle">30</text>
+<circle cx="171.4" cy="150" r="7" style="fill:var(--warm);stroke:var(--card);stroke-width:2"/>
+<circle cx="617.1" cy="150" r="7" style="fill:var(--good);stroke:var(--card);stroke-width:2"/>
+<text x="116" y="204" class="t t-mono k-warm" text-anchor="middle">venta &lt;= 0</text>
+<text x="394" y="204" class="t t-mono" text-anchor="middle">0 &lt; venta &lt; 20</text>
+<text x="729" y="204" class="t t-mono" style="fill:var(--good)" text-anchor="middle">venta &gt;= 20</text>
+<text x="171.4" y="228" class="t t-s k-warm" text-anchor="middle">el 0 se rechaza</text>
+<text x="617.1" y="228" class="t t-s t-b" style="fill:var(--good)" text-anchor="middle">el 20 lleva descuento:</text>
+<text x="617.1" y="244" class="t t-s t-b" style="fill:var(--good)" text-anchor="middle">el borde que hay que probar</text>
+<path d="M104.6 104L97.6 90H111.6Z" style="fill:var(--accent)"/>
+<text x="104.6" y="80" class="t t-b t-mono" text-anchor="middle">−3</text>
+<path d="M450.0 104L443.0 90H457.0Z" style="fill:var(--accent)"/>
+<text x="450.0" y="80" class="t t-b t-mono" text-anchor="middle">12,50</text>
+<path d="M728.6 104L721.6 90H735.6Z" style="fill:var(--accent)"/>
+<text x="728.6" y="80" class="t t-b t-mono" text-anchor="middle">25,00</text>
+<text x="60" y="30" class="t t-xs t-m">MONTO DE LA VENTA (USD)</text>
+<text x="60" y="52" class="t t-s">Tres ventas de ejemplo (triángulos) y la zona donde cae cada una.</text>
+</svg></div><figcaption><b>La recta de los montos: tres zonas y dos bordes.</b> Una recta numérica de −5 a 30 USD, partida en tres zonas de colores. A la izquierda, en naranja, «rechazada», hasta el 0 incluido: <code>venta &lt;= 0</code>. En el medio, «sin descuento», de más de 0 a menos de 20. A la derecha, en verde, «con descuento», desde el 20 incluido: <code>venta &gt;= 20</code>. En cada borde, un punto lleno muestra a qué zona pertenece el valor exacto: el 0 es de la zona rechazada y el 20, de la zona con descuento. Sobre la recta, tres ventas de ejemplo con su zona: −3, 12,50 y 25,00, y el 20 marcado como «el borde que hay que probar».</figcaption></figure><div class="prose"><p>Tres trampas acompañan a las comparaciones desde el primer día.</p><p><b>Un signo igual frente a dos.</b> <code>=</code> guarda; <code>==</code> pregunta. Si escribes <code>if venta = 20:</code>, Python ni siquiera empieza a ejecutar: responde <code>SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?</code>. Esa sugerencia es justo la que necesitas.</p><p><b>Los textos distinguen mayúsculas.</b> <code>"Pan" == "pan"</code> es <code>False</code>: para la computadora, la P mayúscula y la minúscula son caracteres distintos. Los textos también se pueden comparar con <code>&lt;</code> y <code>&gt;</code>: se ordenan letra por letra, como en un diccionario, aunque con una sorpresa que queda para las preguntas del final.</p><p><b>Los reales no se comparan con <code>==</code>.</b> Ya viste en el capítulo 3 que <code>0.1 + 0.2</code> da <code>0.30000000000000004</code>. Por eso <code>0.1 + 0.2 == 0.3</code> responde <code>False</code>. Con montos, lo seguro es comparar contra un borde (<code>&gt;=</code>, <code>&lt;=</code>) o redondear antes: <code>round(0.1 + 0.2, 2) == 0.3</code> da <code>True</code>.</p><p>Estas líneas resumen el primer programa de la carpeta del capítulo, <code>01_comparaciones.py</code>, que hace lo mismo con un <code>print</code> por comparación:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">venta = 25.00</span>
+<span class="ln">print(venta == 25, venta != 25, venta &gt; 20)</span>
+<span class="ln">print(venta &lt; 20, venta &gt;= 20, venta &lt;= 0)</span>
+<span class="ln">print("Pan" == "pan")</span>
+<span class="ln">print(0.1 + 0.2 == 0.3)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">True False True</span>
+<span class="ln">False True False</span>
+<span class="ln">False</span>
+<span class="ln">False</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><h3>En otros lenguajes</h3><p>En JavaScript, <code>==</code> convierte los tipos antes de comparar, y <code>25 == "25"</code> da <code>true</code>. Para comparar sin conversiones, JavaScript tiene <code>===</code>, y <code>25 === "25"</code> da <code>false</code>; las guías recomiendan usar siempre el de tres signos. En Python, <code>25 == "25"</code> da <code>False</code> sin más, y <code>25 &lt; "25"</code> se detiene con un <code>TypeError</code>, porque no hay forma sensata de ordenar un número frente a un texto. Go ni siquiera compila esa comparación.</p></div></section>
+<section><h2>Combinar condiciones con <i>y</i>, <i>o</i> y <i>no</i></h2><div class="prose"><p>A veces una pregunta no alcanza. «¿La venta es válida y no llega al descuento?» son dos preguntas unidas. Python tiene tres palabras para combinar condiciones, los <b>operadores lógicos</b> (<i>logical operators</i>):</p><ul><li><code>and</code> (y): verdadero solo si las dos condiciones son verdaderas.</li><li><code>or</code> (o): verdadero si al menos una es verdadera.</li><li><code>not</code> (no): da vuelta una condición; lo verdadero pasa a falso y lo falso a verdadero.</li></ul></div><div class="analogia"><b>Imagínalo así</b><p>Imagina una lámpara con dos interruptores. Si están puestos uno detrás del otro, en el mismo cable (en serie), la lámpara solo prende cuando los dos están encendidos: eso es <code>and</code>. Si están en dos caminos paralelos, basta con uno encendido para que la corriente llegue: eso es <code>or</code>. Y un interruptor puesto al revés, que apaga cuando lo subes, es <code>not</code>.</p></div><figure class="fig fig-esquema" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:760px" role="img" aria-label="And, or y not como interruptores. Tres circuitos con una pila, una lámpara y sus interruptores. A la izquierda, a and b: dos interruptores en serie sobre el mismo cable; la lámpara prende solo si los dos están cerrados. En el centro, a or b: dos interruptores en caminos paralelos; basta con uno cerrado. A la derecha, not a: un interruptor invertido, que deja pasar la corriente cuando a es falsa. Debajo de cada circuito, su regla y un ejemplo de la tienda: venta mayor que 0 and venta menor que 20, válida y sin descuento; venta menor o igual que 0 or venta mayor o igual que 20, rechazada o con descuento; y not pagado.">
+<rect x="20" y="14" width="260" height="300" rx="12" class="caja"/>
+<text x="150" y="42" class="t t-b t-mono" style="font-size:16px" text-anchor="middle">a and b</text>
+<path d="M40 134V146" class="ln" style="stroke-width:2.5"/><path d="M52 128V152" class="ln" style="stroke-width:2.5"/>
+<path d="M50 126V90H90" class="ln"/>
+<path d="M50 154V190H250V154" class="ln"/>
+<circle cx="250" cy="140" r="14" style="fill:var(--mark);stroke:var(--ink);stroke-width:1.5"/><path d="M241 131L259 149M259 131L241 149" class="ln" style="stroke:var(--ink)"/>
+<circle cx="90" cy="90" r="3.5" style="fill:var(--ink)"/><circle cx="130" cy="90" r="3.5" style="fill:var(--ink)"/><path d="M90 90L128 74" class="ln" style="stroke:var(--ink);stroke-width:2.2"/><text x="110" y="68" class="t t-b t-mono k-red" text-anchor="middle">a</text>
+<path d="M130 90H160" class="ln"/>
+<circle cx="160" cy="90" r="3.5" style="fill:var(--ink)"/><circle cx="200" cy="90" r="3.5" style="fill:var(--ink)"/><path d="M160 90L198 74" class="ln" style="stroke:var(--ink);stroke-width:2.2"/><text x="180" y="68" class="t t-b t-mono k-red" text-anchor="middle">b</text>
+<path d="M200 90H250V126" class="ln"/>
+<text x="150" y="226" class="t t-s" text-anchor="middle">en serie: los dos cerrados</text>
+<text x="150" y="258" class="t t-s t-mono" text-anchor="middle">venta &gt; 0 and venta &lt; 20</text>
+<text x="150" y="278" class="t t-s t-m" text-anchor="middle">válida y sin descuento</text>
+<rect x="320" y="14" width="260" height="300" rx="12" class="caja"/>
+<text x="450" y="42" class="t t-b t-mono" style="font-size:16px" text-anchor="middle">a or b</text>
+<path d="M340 134V146" class="ln" style="stroke-width:2.5"/><path d="M352 128V152" class="ln" style="stroke-width:2.5"/>
+<path d="M350 126V90H390" class="ln"/>
+<path d="M350 154V190H550V154" class="ln"/>
+<circle cx="550" cy="140" r="14" style="fill:var(--mark);stroke:var(--ink);stroke-width:1.5"/><path d="M541 131L559 149M559 131L541 149" class="ln" style="stroke:var(--ink)"/>
+<path d="M390 90V130H420" class="ln"/>
+<path d="M390 90H420" class="ln"/>
+<circle cx="420" cy="90" r="3.5" style="fill:var(--ink)"/><circle cx="460" cy="90" r="3.5" style="fill:var(--ink)"/><path d="M420 90L458 74" class="ln" style="stroke:var(--ink);stroke-width:2.2"/><text x="440" y="68" class="t t-b t-mono k-red" text-anchor="middle">a</text>
+<circle cx="420" cy="130" r="3.5" style="fill:var(--ink)"/><circle cx="460" cy="130" r="3.5" style="fill:var(--ink)"/><path d="M420 130L458 114" class="ln" style="stroke:var(--ink);stroke-width:2.2"/><text x="440" y="108" class="t t-b t-mono k-red" text-anchor="middle">b</text>
+<path d="M460 90H490V130H460" class="ln"/>
+<path d="M490 90H550V126" class="ln"/>
+<text x="450" y="226" class="t t-s" text-anchor="middle">en paralelo: basta con uno</text>
+<text x="450" y="258" class="t t-s t-mono" text-anchor="middle">venta &lt;= 0 or venta &gt;= 20</text>
+<text x="450" y="278" class="t t-s t-m" text-anchor="middle">rechazada o con descuento</text>
+<rect x="620" y="14" width="260" height="300" rx="12" class="caja"/>
+<text x="750" y="42" class="t t-b t-mono" style="font-size:16px" text-anchor="middle">not a</text>
+<path d="M640 134V146" class="ln" style="stroke-width:2.5"/><path d="M652 128V152" class="ln" style="stroke-width:2.5"/>
+<path d="M650 126V90H690" class="ln"/>
+<path d="M650 154V190H850V154" class="ln"/>
+<circle cx="850" cy="140" r="14" style="fill:var(--mark);stroke:var(--ink);stroke-width:1.5"/><path d="M841 131L859 149M859 131L841 149" class="ln" style="stroke:var(--ink)"/>
+<path d="M690 90H720" class="ln"/>
+<circle cx="720" cy="90" r="3.5" style="fill:var(--ink)"/><circle cx="760" cy="90" r="3.5" style="fill:var(--ink)"/><path d="M720 90L762 102" class="ln" style="stroke:var(--ink);stroke-width:2.2"/><text x="740" y="80" class="t t-b t-mono k-red" text-anchor="middle">a</text>
+<path d="M762 90H850V126" class="ln"/>
+<text x="750" y="226" class="t t-s" text-anchor="middle">invertido: pasa si a es falsa</text>
+<text x="750" y="258" class="t t-s t-mono" text-anchor="middle">not pagado</text>
+<text x="750" y="278" class="t t-s t-m" text-anchor="middle">todavía no pagó</text>
+</svg></div><figcaption><b>And, or y not como interruptores.</b> Tres circuitos, cada uno con una pila, una lámpara y sus interruptores. A la izquierda, <code>a and b</code>: dos interruptores en serie sobre el mismo cable; la lámpara prende solo si los dos están cerrados. En el centro, <code>a or b</code>: dos interruptores en caminos paralelos; basta con uno cerrado. A la derecha, <code>not a</code>: un interruptor invertido, que deja pasar la corriente cuando está abierto. Debajo de cada circuito, su regla en una línea y un ejemplo de la tienda: <code>venta &gt; 0 and venta &lt; 20</code> (válida y sin descuento), <code>venta &lt;= 0 or venta &gt;= 20</code> (rechazada o con descuento) y <code>not pagado</code>.</figcaption></figure><div class="prose"><p>Todas las combinaciones posibles caben en una <b>tabla de verdad</b> (<i>truth table</i>): una fila por cada combinación de valores de entrada y una columna por cada resultado. Con dos condiciones, <code>a</code> y <code>b</code>, hay cuatro filas:</p><div class="tbl"><table><thead><tr><th><code>a</code></th><th><code>b</code></th><th><code>a and b</code></th><th><code>a or b</code></th><th><code>not a</code></th></tr></thead><tbody><tr><td><code>True</code></td><td><code>True</code></td><td><code>True</code></td><td><code>True</code></td><td><code>False</code></td></tr><tr><td><code>True</code></td><td><code>False</code></td><td><code>False</code></td><td><code>True</code></td><td><code>False</code></td></tr><tr><td><code>False</code></td><td><code>True</code></td><td><code>False</code></td><td><code>True</code></td><td><code>True</code></td></tr><tr><td><code>False</code></td><td><code>False</code></td><td><code>False</code></td><td><code>False</code></td><td><code>True</code></td></tr></tbody></table></div><p>Fíjate en que <code>or</code> es verdadero también cuando las dos son verdaderas. En el habla diaria, «¿café o té?» suele querer decir uno de los dos, no ambos; en programación, <code>or</code> siempre incluye el caso de los dos.</p><p>Así se ven con la caja de Amparo. <code>valida</code> y <code>con_descuento</code> son dos preguntas sobre la misma venta, y las combinaciones responden preguntas nuevas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">venta = 12.50</span>
+<span class="ln">valida = venta &gt; 0</span>
+<span class="ln">con_descuento = venta &gt;= 20</span>
+<span class="ln">print("¿Válida y sin descuento?", valida and not con_descuento)</span>
+<span class="ln">print("¿Rechazada o con descuento?", not valida or con_descuento)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">¿Válida y sin descuento? True</span>
+<span class="ln">¿Rechazada o con descuento? False</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Cuando se mezclan, Python sigue un orden fijo, como en la aritmética se multiplica antes de sumar: primero <code>not</code>, después <code>and</code> y al final <code>or</code>. <code>not valida or con_descuento</code> se lee <code>(not valida) or con_descuento</code>. Si dudas, usa paréntesis: no cambian nada cuando sobran y aclaran mucho a quien lee.</p><p>Python permite además una escritura que se parece a la matemática: <code>0 &lt; venta &lt; 20</code> es lo mismo que <code>0 &lt; venta and venta &lt; 20</code>. Pocos lenguajes la admiten; en JavaScript, por ejemplo, se escribe con <code>&amp;&amp;</code> (y): <code>0 &lt; venta &amp;&amp; venta &lt; 20</code>. Go usa los mismos signos que JavaScript: <code>&amp;&amp;</code> para y, <code>||</code> para o y <code>!</code> para no.</p><p>En el laboratorio puedes poner cada condición en verdadero o falso y ver qué fila de la tabla se enciende. Prueba las dos últimas expresiones: dan siempre lo mismo, aunque se escriban distinto.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tabla de verdad interactiva para <i>y</i>, <i>o</i> y <i>no</i></h3></div><p class="hint">Usa los dos botones para poner <code>a</code> (la venta es mayor que 0) y <code>b</code> (la venta es de 20 USD o más) en verdadero o falso, y elige una expresión de la lista. La tabla muestra las cuatro combinaciones, con la fila actual resaltada, y la lámpara dice si la expresión es verdadera. La lectura traduce el resultado a la tienda. Compara <code>not (a and b)</code> con <code>not a or not b</code>.</p><style>
+[id="04-lab-2"] .m04b-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;align-items:end}
+[id="04-lab-2"] .m04b-var{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="04-lab-2"] .m04b-var button{font-family:var(--f-mono);font-size:.95rem;min-width:7em}
+[id="04-lab-2"] .m04b-var button[aria-pressed="true"]{background:var(--good-soft);border-color:var(--good);color:var(--ink)}
+[id="04-lab-2"] .m04b-var button[aria-pressed="false"]{background:var(--warm-soft);border-color:var(--warm);color:var(--ink)}
+[id="04-lab-2"] .m04b-sel{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="04-lab-2"] .m04b-sel select{font-family:var(--f-mono);font-size:.9rem}
+[id="04-lab-2"] .m04b-zona{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:12px}
+[id="04-lab-2"] .m04b-tabla{flex:1 1 280px;min-width:0}
+[id="04-lab-2"] .m04b-tabla{overflow-x:auto}
+[id="04-lab-2"] table{border-collapse:collapse;font:500 .88rem var(--f-mono);margin:0;min-width:100%}
+[id="04-lab-2"] th,[id="04-lab-2"] td{border:1px solid var(--line);padding:5px 6px;text-align:center;white-space:nowrap}
+[id="04-lab-2"] th{font-family:var(--f-mono);font-size:.8rem;font-weight:700;background:var(--paper);color:var(--ink)}
+[id="04-lab-2"] td.m04b-v{color:var(--good)}
+[id="04-lab-2"] td.m04b-f{color:var(--warm)}
+[id="04-lab-2"] table,[id="04-lab-2"] select{font-variant-ligatures:none}
+[id="04-lab-2"] tr.ahora td{background:var(--mark);font-weight:700}
+[id="04-lab-2"] .m04b-lampara{width:76px;height:auto}
+[id="04-lab-2"] .m04b-lampara .bulbo{fill:var(--paper);stroke:var(--line);stroke-width:2;transition:fill .2s}
+[id="04-lab-2"] .m04b-lampara.on .bulbo{fill:var(--mark);stroke:var(--good)}
+[id="04-lab-2"] .m04b-lampara .rayo{stroke:var(--good);stroke-width:2.5;opacity:0;transition:opacity .2s}
+[id="04-lab-2"] .m04b-lampara.on .rayo{opacity:1}
+[id="04-lab-2"] .m04b-lampara .base{fill:var(--muted)}
+[id="04-lab-2"] .m04b-lampara text{font:700 12px var(--f-mono);fill:var(--ink)}
+@media (prefers-reduced-motion: reduce){[id="04-lab-2"] .m04b-lampara *{transition:none}}
+</style>
+<div class="m04b-top">
+  <div class="m04b-var">a: la venta es mayor que 0<button type="button" class="m04b-a" aria-pressed="true">a = True</button></div>
+  <div class="m04b-var">b: la venta es de 20 USD o más<button type="button" class="m04b-b" aria-pressed="false">b = False</button></div>
+  <label class="m04b-sel">Expresión<select class="m04b-expr">
+    <option value="and">a and b</option>
+    <option value="or">a or b</option>
+    <option value="not">not a</option>
+    <option value="andnot">a and not b</option>
+    <option value="nand">not (a and b)</option>
+    <option value="morgan">not a or not b</option>
+  </select></label>
+</div>
+<div class="m04b-zona">
+  <div class="m04b-tabla"><table aria-label="Tabla de verdad"><thead><tr class="m04b-cab"></tr></thead><tbody class="m04b-filas"></tbody></table></div>
+  <svg class="m04b-lampara" viewBox="0 0 80 110" role="img" aria-label="Lámpara: encendida si la expresión es verdadera">
+    <path class="rayo" d="M40 4V14M10 18L17 25M70 18L63 25M2 46H12M78 46H68"/>
+    <circle class="bulbo" cx="40" cy="46" r="24"/>
+    <rect class="base" x="28" y="72" width="24" height="14" rx="3"/>
+    <text class="m04b-lt" x="40" y="104" text-anchor="middle">False</text>
+  </svg>
+</div>
+<div class="readout texto" aria-live="polite"><span class="m04b-lectura"></span></div></div><div class="prose"><p>Que <code>not (a and b)</code> y <code>not a or not b</code> den lo mismo en las cuatro filas no es casualidad: es una de las <b>leyes de De Morgan</b> (<i>De Morgan's laws</i>), que llevan el nombre de Augustus De Morgan, un matemático contemporáneo de Boole. Sirven para reescribir una condición negada de una forma más fácil de leer.</p></div></section>
+<section><h2>Decidir entre dos caminos y entre varios</h2><div class="prose"><p>Con las condiciones listas, falta lo principal: que el programa haga una cosa u otra según la respuesta.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un camino de tierra llega a una bifurcación con un cartel: «¿Vas al pueblo? Izquierda. Si no, derecha». Quien camina lee el cartel, responde y sigue por uno de los dos lados; nunca por los dos. Unos metros más allá, los dos caminos vuelven a juntarse en la carretera. Una decisión en un programa tiene esa forma: una pregunta, dos o más caminos y un punto donde todo se vuelve a unir.</p></div><div class="prose"><p>La instrucción más simple es <code>if</code> (si): «si la condición es verdadera, ejecuta estas líneas; si no, sáltalas»:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">if venta &gt;= 20:</span>
+<span class="ln">    print("Lleva descuento")</span>
+<span class="ln">print("Gracias por su compra")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La línea del <code>if</code> termina con dos puntos, y las líneas que dependen de la decisión van corridas hacia la derecha. Con una venta de 25,00, el programa muestra las dos frases; con 12,50, solo «Gracias por su compra», porque esa línea ya no está corrida y se ejecuta siempre.</p><p>Para elegir entre dos caminos se agrega <code>else</code> (si no): las líneas del <code>else</code> se ejecutan solo cuando la condición es falsa. Y para elegir entre varios, <code>elif</code>, abreviatura de <i>else if</i> (si no, si): otra condición que se revisa solo si la anterior fue falsa. Con las tres, la caja de Amparo cumple sus dos reglas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">DESCUENTO = 0.05</span>
+<span class="ln">venta = float(input("Monto de la venta: "))</span>
+<span class="ln"></span>
+<span class="ln">if venta &lt;= 0:</span>
+<span class="ln">    print("Venta rechazada: el monto debe ser mayor que 0.")</span>
+<span class="ln">elif venta &gt;= 20:</span>
+<span class="ln">    descuento = venta * DESCUENTO</span>
+<span class="ln">    print(f"Descuento (5 %): {descuento:.2f} USD")</span>
+<span class="ln">    print(f"A cobrar: {venta - descuento:.2f} USD")</span>
+<span class="ln">else:</span>
+<span class="ln">    print(f"Sin descuento. A cobrar: {venta:.2f} USD")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Con 25,00, el programa muestra <code>Descuento (5 %): 1.25 USD</code> y <code>A cobrar: 23.75 USD</code>. Con 20, el borde, <code>Descuento (5 %): 1.00 USD</code> y <code>A cobrar: 19.00 USD</code>. Con 12,50, <code>Sin descuento. A cobrar: 12.50 USD</code>. Con 0 o con −3, <code>Venta rechazada: el monto debe ser mayor que 0.</code></p><p>La regla de la cadena <code>if</code>, <code>elif</code>, <code>else</code> es una sola: <b>Python revisa las condiciones de arriba abajo y ejecuta solo la primera rama verdadera</b>. En cuanto encuentra una, ejecuta su bloque y salta al final de la cadena, sin mirar las demás. El <code>else</code>, si lo hay, atrapa todo lo que no cumplió ninguna condición. Puede haber tantos <code>elif</code> como hagan falta, y el <code>else</code> es opcional.</p></div><figure class="fig fig-flujo" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 560" style="min-width:720px" role="img" aria-label="El diagrama de flujo de cobrar una venta. Arriba, el óvalo de inicio y un paralelogramo de entrada: leer el monto. Debajo, el primer rombo: venta menor o igual que 0. Por el sí, a la derecha, una caja naranja: rechazar la venta. Por el no, hacia abajo, el segundo rombo: venta mayor o igual que 20. Por su sí, a la derecha, una caja verde: descuento igual a venta por 0,05 y cobrar venta menos descuento. Por su no, hacia abajo, una caja: cobrar la venta completa. Las tres ramas se juntan antes del óvalo de fin. A la izquierda de cada rombo, la línea de Python que le corresponde: if, elif y else.">
+<defs><marker id="f04d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="340" y="14" width="120" height="36" rx="18" class="caja"/>
+<text x="400" y="37" class="t t-b" text-anchor="middle">inicio</text>
+<path d="M400 50V72" class="ln" marker-end="url(#f04d3-a)"/>
+<path d="M320 76H500L480 120H300Z" class="c-red"/>
+<text x="400" y="103" class="t" text-anchor="middle">leer el monto: <tspan class="t-mono">venta</tspan></text>
+<path d="M400 120V146" class="ln" marker-end="url(#f04d3-a)"/>
+<path d="M400 150L500 200L400 250L300 200Z" class="c-tra"/><text x="400" y="205" class="t t-mono t-b k-tra" text-anchor="middle">¿venta &lt;= 0?</text>
+<path d="M500 200H596" class="ln" marker-end="url(#f04d3-a)"/>
+<text x="548" y="192" class="t t-s t-b" text-anchor="middle">sí</text>
+<rect x="600" y="174" width="220" height="52" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="710" y="205" class="t t-b k-warm" text-anchor="middle">rechazar la venta</text>
+<path d="M400 250V276" class="ln" marker-end="url(#f04d3-a)"/>
+<text x="410" y="268" class="t t-s t-b">no</text>
+<path d="M400 280L500 330L400 380L300 330Z" class="c-tra"/><text x="400" y="335" class="t t-mono t-b k-tra" text-anchor="middle">¿venta &gt;= 20?</text>
+<path d="M500 330H596" class="ln" marker-end="url(#f04d3-a)"/>
+<text x="548" y="322" class="t t-s t-b" text-anchor="middle">sí</text>
+<rect x="600" y="296" width="220" height="68" rx="8" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="710" y="322" class="t t-s t-mono" text-anchor="middle">descuento = venta × 0,05</text>
+<text x="710" y="344" class="t t-s t-mono" text-anchor="middle">cobrar venta − descuento</text>
+<path d="M400 380V410" class="ln" marker-end="url(#f04d3-a)"/>
+<text x="410" y="400" class="t t-s t-b">no</text>
+<rect x="300" y="414" width="200" height="44" rx="8" class="caja"/>
+<text x="400" y="441" class="t" text-anchor="middle">cobrar la venta completa</text>
+<path d="M820 200H860V498H464" class="ln" marker-end="url(#f04d3-a)"/>
+<path d="M710 364V498" class="ln"/>
+<path d="M400 458V476" class="ln" marker-end="url(#f04d3-a)"/>
+<rect x="340" y="480" width="120" height="36" rx="18" class="caja"/>
+<text x="400" y="503" class="t t-b" text-anchor="middle">fin</text>
+<text x="40" y="205" class="t t-mono k-tra">if venta &lt;= 0:</text>
+<path d="M159 201H294" class="ln ln-d"/>
+<text x="40" y="335" class="t t-mono k-tra">elif venta &gt;= 20:</text>
+<path d="M183 331H294" class="ln ln-d"/>
+<text x="40" y="441" class="t t-mono k-tra">else:</text>
+<path d="M89 437H296" class="ln ln-d"/>
+<text x="450" y="544" class="t t-s t-m" text-anchor="middle">Python revisa las preguntas de arriba abajo y sigue solo el primer «sí».</text>
+</svg></div><figcaption><b>El diagrama de flujo de cobrar una venta.</b> Arriba, el óvalo de inicio y un paralelogramo de entrada, «leer el monto». Debajo, el primer rombo: «¿venta &lt;= 0?». Por el «sí», a la derecha, una caja naranja: «rechazar la venta». Por el «no», hacia abajo, el segundo rombo: «¿venta &gt;= 20?». Por su «sí», a la derecha, una caja verde: «descuento = venta × 0,05» y «cobrar venta − descuento». Por su «no», hacia abajo, una caja: «cobrar la venta completa». Las tres ramas bajan y se juntan antes del óvalo de fin. A la izquierda, unida por una línea punteada, la línea de Python que corresponde a cada paso: <code>if</code>, <code>elif</code> y <code>else</code>.</figcaption></figure><div class="prose"><p>El laboratorio dibuja ese diagrama y lo enciende según el monto. Debajo trae el mismo programa en Python, listo para ejecutar, con el monto ya puesto en la caja «Entradas»: como en el capítulo 3, cada <code>input()</code> toma un renglón de esa caja.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Diagrama de flujo en vivo: cambia el monto de una venta y mira qué rama se ilumina (descuento, sin descuento, venta rechazada)</h3></div><p class="hint">Mueve el deslizador o escribe un monto. El diagrama ilumina el camino que sigue la venta, rombo por rombo, y la lectura dice qué preguntas se hicieron y cuánto se cobra. Prueba los bordes: 0, 19,99 y 20. Debajo está el programa en Python con el monto en la caja «Entradas»: pulsa «Ejecutar» y comprueba que Python toma la misma rama que el diagrama.</p><style>
+[id="04-lab-1"] .m04a-ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}
+[id="04-lab-1"] .m04a-ctl label{font:600 .84rem var(--f-display)}
+[id="04-lab-1"] .m04a-monto{width:7.5em;font:500 .95rem var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="04-lab-1"] .m04a-rango{width:100%;accent-color:var(--accent)}
+[id="04-lab-1"] .m04a-pre{margin:8px 0}
+[id="04-lab-1"] .m04a-pre button{font-family:var(--f-mono)}
+[id="04-lab-1"] .m04a-svg{display:block;width:100%;max-width:520px;height:auto;margin:6px auto;font-family:var(--f-display)}
+[id="04-lab-1"] .m04a-svg .n{fill:var(--card);stroke:var(--line);stroke-width:1.5;transition:fill .2s,stroke .2s}
+[id="04-lab-1"] .m04a-svg text{fill:var(--muted);font-size:13px;transition:fill .2s}
+[id="04-lab-1"] .m04a-svg .c{font-family:var(--f-mono);font-size:12px;font-variant-ligatures:none}
+[id="04-lab-1"] .m04a-svg .e{stroke:var(--line);stroke-width:2;fill:none;transition:stroke .2s}
+[id="04-lab-1"] .m04a-svg .on text,[id="04-lab-1"] .m04a-svg text.on{fill:var(--ink);font-weight:700}
+[id="04-lab-1"] .m04a-svg .on .n{stroke:var(--accent);stroke-width:2.5;fill:var(--accent-soft)}
+[id="04-lab-1"] .m04a-svg .on.mal .n{stroke:var(--warm);fill:var(--warm-soft)}
+[id="04-lab-1"] .m04a-svg .on.bien .n{stroke:var(--good);fill:var(--good-soft)}
+[id="04-lab-1"] .m04a-svg .e.on{stroke:var(--accent);stroke-width:3.5}
+[id="04-lab-1"] .m04a-svg .fl{fill:var(--muted)}
+[id="04-lab-1"] .m04a-sep{margin:12px 0 4px;font:600 .84rem var(--f-display);color:var(--muted)}
+@media (prefers-reduced-motion: reduce){[id="04-lab-1"] .m04a-svg *{transition:none}}
+</style>
+<div class="m04a-ctl">
+  <label for="m04a-monto-in">Monto (USD)</label>
+  <input type="number" id="m04a-monto-in" class="m04a-monto" step="0.01" value="25">
+  <label for="m04a-rango-in">Deslizador</label>
+  <input type="range" id="m04a-rango-in" class="m04a-rango" min="-5" max="30" step="0.5" value="25">
+</div>
+<div class="btns m04a-pre" role="group" aria-label="Montos de ejemplo">
+  <button type="button" data-v="-3">−3</button><button type="button" data-v="0">0</button><button type="button" data-v="12.5">12.50</button><button type="button" data-v="19.99">19.99</button><button type="button" data-v="20">20</button><button type="button" data-v="25">25</button>
+</div>
+<svg class="m04a-svg" viewBox="0 0 400 450" role="img" aria-label="Diagrama de flujo de cobrar una venta: inicio, leer el monto, la pregunta venta menor o igual que 0 (si es sí, rechazar la venta), la pregunta venta mayor o igual que 20 (si es sí, descuento de 5 %; si es no, cobrar completo) y fin. Se ilumina el camino que sigue el monto elegido.">
+<defs><marker id="m04a-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl"/></marker></defs>
+<path class="e m04a-e0" d="M130 44V62" marker-end="url(#m04a-fl)"/>
+<path class="e m04a-e1" d="M130 104V122" marker-end="url(#m04a-fl)"/>
+<path class="e m04a-e-si1" d="M200 166H262" marker-end="url(#m04a-fl)"/>
+<path class="e m04a-e-no1" d="M130 208V230" marker-end="url(#m04a-fl)"/>
+<path class="e m04a-e-si2" d="M200 274H262" marker-end="url(#m04a-fl)"/>
+<path class="e m04a-e-no2" d="M130 316V342" marker-end="url(#m04a-fl)"/>
+<path class="e m04a-e-f1" d="M378 166H392V417H322"/>
+<path class="e m04a-e-f2" d="M322 304V417"/>
+<path class="e m04a-e-fj" d="M322 417H184" marker-end="url(#m04a-fl)"/>
+<path class="e m04a-e-f3" d="M130 384V396" marker-end="url(#m04a-fl)"/>
+<text class="m04a-t-si1" x="231" y="158" text-anchor="middle">sí</text>
+<text class="m04a-t-no1" x="142" y="224">no</text>
+<text class="m04a-t-si2" x="231" y="266" text-anchor="middle">sí</text>
+<text class="m04a-t-no2" x="142" y="334">no</text>
+<g class="m04a-n0"><rect class="n" x="80" y="10" width="100" height="34" rx="17"/><text x="130" y="32" text-anchor="middle">inicio</text></g>
+<g class="m04a-n1"><path class="n" d="M64 64H220L196 104H40Z"/><text x="130" y="89" text-anchor="middle">leer el monto</text></g>
+<g class="m04a-q1"><path class="n" d="M130 124L200 166L130 208L60 166Z"/><text class="c" x="130" y="170" text-anchor="middle">venta &lt;= 0 ?</text></g>
+<g class="m04a-q2"><path class="n" d="M130 232L200 274L130 316L60 274Z"/><text class="c" x="130" y="278" text-anchor="middle">venta &gt;= 20 ?</text></g>
+<g class="m04a-r mal"><rect class="n" x="266" y="140" width="112" height="52" rx="8"/><text x="322" y="162" text-anchor="middle">rechazar</text><text x="322" y="180" text-anchor="middle">la venta</text></g>
+<g class="m04a-d bien"><rect class="n" x="266" y="244" width="112" height="60" rx="8"/><text x="322" y="266" text-anchor="middle">descuento 5 %</text><text class="m04a-dv" x="322" y="286" text-anchor="middle">cobrar −5 %</text></g>
+<g class="m04a-s"><rect class="n" x="60" y="344" width="140" height="40" rx="8"/><text class="m04a-sv" x="130" y="369" text-anchor="middle">cobrar completo</text></g>
+<g class="m04a-fin"><rect class="n" x="80" y="400" width="100" height="34" rx="17"/><text x="130" y="422" text-anchor="middle">fin</text></g>
+<text class="c" x="10" y="170">if</text><text class="c" x="10" y="278">elif</text><text class="c" x="10" y="368">else</text>
+</svg>
+<div class="readout texto" aria-live="polite"><span class="m04a-lectura"></span></div>
+<p class="m04a-sep">El mismo programa en Python. La caja «Entradas» sigue al monto de arriba.</p>
+<div class="m04a-ed"></div>
+<div class="readout texto" aria-live="polite"><span class="m04a-py">Pulsa «Ejecutar» para que Python decida con el monto de la caja «Entradas».</span></div></div><div class="prose"><p>El orden de las ramas importa, y mucho. Mira esta versión, que parece razonable:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">venta = 25.00</span>
+<span class="ln">if venta &gt; 0:</span>
+<span class="ln">    print("Sin descuento")</span>
+<span class="ln">elif venta &gt;= 20:</span>
+<span class="ln">    print("Con descuento")</span>
+<span class="ln">else:</span>
+<span class="ln">    print("Rechazada")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Sin descuento</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Una venta de 25,00 sale «sin descuento». La primera condición, <code>venta &gt; 0</code>, es verdadera para cualquier venta positiva, así que atrapa también las de 20 o más, y la rama del descuento no se alcanza nunca. Python no se queja: el programa es válido, solo que hace otra cosa. Es un <b>error de lógica</b> (<i>logic error</i>), de los que el capítulo 12 enseña a cazar. La regla práctica: las condiciones más específicas van primero, o cada una se escribe de modo que no se superponga con las anteriores.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Rompe y arregla el orden de las ramas</h3></div><p>Vas a reproducir el error del orden en el editor del laboratorio «Diagrama de flujo en vivo» y corregirlo.</p><ol class="steps"><li><span>En el laboratorio, pon el monto en 25 con el deslizador. Pulsa «Ejecutar» y anota lo que muestra el programa.</span></li><li><span>En el editor, cambia la condición <code>venta &lt;= 0</code> por <code>venta &gt; 0</code>, y el mensaje de esa rama por <code>"Sin descuento"</code>. Ejecuta otra vez con 25.</span></li><li><span>Ahora prueba con 12.50 y con −3 (escríbelos en la caja «Entradas» o con el campo del monto).</span></li><li><span>Arregla el programa sin volver al original: reordena las ramas para que la del descuento vaya primero. Pruébalo con 25, 20, 12.50 y −3.</span></li><li><span>Pulsa «Restaurar» para volver al programa original.</span></li></ol><p><b>Qué observar:</b> con el cambio, 25 sale «Sin descuento» aunque el diagrama, que sigue las reglas correctas, ilumine la rama del descuento: Python se detuvo en la primera condición verdadera. 12.50 también sale «Sin descuento», que esta vez es correcto. Y −3 es lo peor: ninguna condición lo atrapa, cae en el <code>else</code> y el programa cobra <code>-3.00 USD</code>, una venta que debía rechazarse. Con <code>venta &gt;= 20</code> primero, luego <code>venta &gt; 0</code> y un <code>else</code> para el resto, los cuatro montos vuelven a dar lo correcto: 25 y 20 con descuento, 12.50 sin descuento y −3 rechazada.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Prueba los bordes en tu computadora</h3></div><p>Vas a correr la decisión del descuento con los montos que más fallan: los bordes. Necesitas el proyecto del curso, <a href="caja-tienda.zip">caja-tienda.zip</a>, descomprimido, y una terminal abierta en la carpeta <code>caja-tienda</code>, como en el capítulo 3.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py cap04_condiciones/03_descuento.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cap04_condiciones/03_descuento.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre el comando de tu sistema, escribe <code>20</code> y pulsa Enter.</span></li><li><span>Córrelo otra vez con <code>19.99</code>, después con <code>0</code> y por último con <code>0.01</code>.</span></li><li><span>Abre el archivo <code>03_descuento.py</code> en un editor de texto, cambia <code>venta &gt;= 20</code> por <code>venta &gt; 20</code>, guarda y vuelve a probar con <code>20</code>.</span></li><li><span>Deshaz el cambio y guarda.</span></li></ol><p><b>Qué observar:</b> 20 lleva descuento (1,00 USD; a cobrar 19,00), y 19,99 no (<code>Sin descuento. A cobrar: 19.99 USD</code>). 0 se rechaza y 0,01 se cobra completo. Con <code>&gt;</code> en lugar de <code>&gt;=</code>, la venta de 20 pierde el descuento, aunque la regla diga «20 USD o más»: un solo carácter cambió la regla de la tienda, y solo el valor del borde lo delata.</p></div></section>
+<section><h2>Condiciones anidadas y cómo aplanarlas</h2><div class="prose"><p>Dentro de un bloque puede ir cualquier instrucción, también otro <code>if</code>. Una decisión dentro de otra se llama <b>condición anidada</b> (<i>nested conditional</i>).</p></div><div class="analogia"><b>Imagínalo así</b><p>Una muñeca rusa guarda otra muñeca, que guarda otra. Para llegar a la del centro hay que abrirlas todas, una por una. Las decisiones anidadas son así: para saber qué pasa en el centro, hay que recordar qué respuesta se dio en cada capa de afuera. Con dos capas se puede; con cuatro, uno se pierde.</p></div><div class="prose"><p>Así queda la regla de la tienda escrita con un <code>if</code> dentro de otro:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">if venta &gt; 0:</span>
+<span class="ln">    if venta &gt;= 20:</span>
+<span class="ln">        print("Con descuento")</span>
+<span class="ln">    else:</span>
+<span class="ln">        print("Sin descuento")</span>
+<span class="ln">else:</span>
+<span class="ln">    print("Rechazada")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Funciona: da lo mismo que la cadena de la sección anterior para cualquier monto, como comprueba el programa <code>04_anidado_y_plano.py</code> de la carpeta del capítulo, que corre las dos versiones con el mismo monto. Pero para entender la línea «Sin descuento» hay que retener dos condiciones a la vez: la venta es mayor que 0 (por el <code>if</code> de afuera) y no llega a 20 (por el <code>else</code> de adentro). Cada nivel más de sangría agrega una condición que hay que recordar.</p><p>Casi siempre, una decisión anidada se puede <b>aplanar</b> (<i>flatten</i>): reescribir como una sola cadena, sin <code>if</code> dentro de <code>if</code>. Dos reglas cubren la mayoría de los casos:</p><ul><li><b>Un <code>else</code> que solo contiene un <code>if</code> se vuelve <code>elif</code>.</b> Es exactamente lo que <code>elif</code> significa: «si no, si».</li><li><b>Un <code>if</code> dentro de otro, sin <code>else</code>, se vuelve un <code>and</code>.</b> Un <code>if venta &gt; 0:</code> con un <code>if pagado:</code> adentro, y ningún <code>else</code>, hace lo mismo que <code>if venta &gt; 0 and pagado:</code>.</li></ul><p>A veces, además, invertir la primera pregunta ayuda: en lugar de «¿es válida?», preguntar primero «¿es inválida?». El caso raro, el de rechazo, se despacha arriba y el resto del código ya no necesita recordarlo. La versión aplanada de la regla de la tienda es justamente la cadena de la sección anterior:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">if venta &lt;= 0:</span>
+<span class="ln">    print("Rechazada")</span>
+<span class="ln">elif venta &gt;= 20:</span>
+<span class="ln">    print("Con descuento")</span>
+<span class="ln">else:</span>
+<span class="ln">    print("Sin descuento")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><figure class="fig fig-comparacion" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:760px" role="img" aria-label="Anidado frente a aplanado. Dos columnas con la misma regla. A la izquierda, la versión anidada: el bloque del if venta mayor que 0 contiene otro if con su else, y la línea Sin descuento queda dos niveles adentro, con la nota: para llegar aquí, venta mayor que 0 y no venta mayor o igual que 20. A la derecha, la versión aplanada: tres ramas al mismo nivel, cada una con su condición completa a la vista. Abajo, las dos reglas para aplanar: un else con un if adentro se vuelve elif, y un if dentro de otro if, sin else, se vuelve and.">
+<text x="30" y="30" class="t t-xs t-m">ANIDADO: DOS NIVELES</text>
+<text x="500" y="30" class="t t-xs t-m">APLANADO: UN NIVEL</text>
+<rect x="55.2" y="72" width="214.79999999999998" height="104" rx="6" class="c-red" style="fill-opacity:.5"/>
+<rect x="86.4" y="98" width="183.6" height="26" rx="5" class="c-tra" style="fill-opacity:.6"/>
+<rect x="86.4" y="150" width="183.6" height="26" rx="5" class="c-tra" style="fill-opacity:.6"/>
+<rect x="55.2" y="202" width="152.4" height="26" rx="5" class="c-red" style="fill-opacity:.5"/>
+<text x="30" y="64" class="t t-mono" xml:space="preserve">if venta &gt; 0:</text>
+<text x="30" y="90" class="t t-mono" xml:space="preserve">    if venta &gt;= 20:</text>
+<text x="30" y="116" class="t t-mono" xml:space="preserve">        print("Con descuento")</text>
+<text x="30" y="142" class="t t-mono" xml:space="preserve">    else:</text>
+<text x="30" y="168" class="t t-mono" xml:space="preserve">        print("Sin descuento")</text>
+<text x="30" y="194" class="t t-mono" xml:space="preserve">else:</text>
+<text x="30" y="220" class="t t-mono" xml:space="preserve">    print("Rechazada")</text>
+<path d="M276 163H295" class="ln ln-d" style="stroke:var(--warm)"/>
+<text x="299" y="160" class="t t-s k-warm">para llegar aquí:</text>
+<text x="299" y="176" class="t t-s k-warm">venta &gt; 0, y no</text>
+<text x="299" y="192" class="t t-s k-warm">venta &gt;= 20</text>
+<rect x="525.2" y="72" width="152.4" height="26" rx="5" class="c-red" style="fill-opacity:.5"/>
+<rect x="525.2" y="124" width="183.6" height="26" rx="5" class="c-red" style="fill-opacity:.5"/>
+<rect x="525.2" y="176" width="183.6" height="26" rx="5" class="c-red" style="fill-opacity:.5"/>
+<text x="500" y="64" class="t t-mono" xml:space="preserve">if venta &lt;= 0:</text>
+<text x="500" y="90" class="t t-mono" xml:space="preserve">    print("Rechazada")</text>
+<text x="500" y="116" class="t t-mono" xml:space="preserve">elif venta &gt;= 20:</text>
+<text x="500" y="142" class="t t-mono" xml:space="preserve">    print("Con descuento")</text>
+<text x="500" y="168" class="t t-mono" xml:space="preserve">else:</text>
+<text x="500" y="194" class="t t-mono" xml:space="preserve">    print("Sin descuento")</text>
+<text x="500" y="234" class="t t-s t-m">cada rama dice su condición completa:</text>
+<text x="500" y="252" class="t t-s t-m">no hay que recordar nada de afuera</text>
+<rect x="30" y="300" width="840" height="66" rx="10" class="caja"/>
+<text x="50" y="324" class="t t-xs t-m">DOS REGLAS PARA APLANAR</text>
+<text x="50" y="350" class="t t-s"><tspan class="t-b">1.</tspan> un <tspan class="t-mono">else</tspan> que solo tiene un <tspan class="t-mono">if</tspan> adentro → <tspan class="t-mono">elif</tspan></text>
+<text x="470" y="350" class="t t-s"><tspan class="t-b">2.</tspan> un <tspan class="t-mono">if</tspan> dentro de otro, sin <tspan class="t-mono">else</tspan> → <tspan class="t-mono">and</tspan></text>
+</svg></div><figcaption><b>Anidado frente a aplanado.</b> Dos columnas con la misma regla. A la izquierda, la versión anidada, con cada bloque encerrado en un recuadro: el recuadro del <code>if venta &gt; 0</code> contiene otro recuadro con su propio <code>if</code> y <code>else</code>, y la línea «Sin descuento» queda dos niveles adentro, con una nota: «para llegar aquí: venta &gt; 0 y no venta &gt;= 20». A la derecha, la versión aplanada: tres ramas al mismo nivel, una debajo de otra, cada una con su condición completa a la vista. Abajo, un recuadro con las dos reglas para aplanar: «un else que solo tiene un if adentro → elif» y «un if dentro de otro, sin else → and».</figcaption></figure><div class="prose"><p>No hay que aplanar todo siempre. Si las dos preguntas son de temas distintos, por ejemplo, primero si la venta es válida y después, dentro, si hay que imprimir un recibo, la anidación puede contar mejor la historia. La pregunta útil es si alguien que lee una línea del centro puede decir, sin esfuerzo, qué condiciones la llevaron hasta ahí. En el capítulo 7, las funciones darán otra herramienta para lo mismo: despachar los casos raros al principio y salir.</p></div></section>
+<section><h2>Bloques y sangría: cómo sabe el lenguaje qué está dentro de la decisión</h2><div class="prose"><p>En los ejemplos, algunas líneas van corridas hacia la derecha y otras no. No es adorno: en Python, eso dice qué líneas pertenecen a cada decisión.</p></div><div class="analogia"><b>Imagínalo así</b><p>En el cuaderno de Amparo, las compras de una clienta van con una sangría bajo su nombre: «Clienta del martes», y debajo, corridos, «pan», «leche», «café». Cuando una línea vuelve al margen, empieza otra cosa. Nadie necesita una raya que cierre la lista: el margen la cierra. Python lee el código así.</p></div><div class="prose"><p>Un <b>bloque</b> (<i>block</i>) es un grupo de líneas que se ejecutan juntas, como el cuerpo de un <code>if</code> o de un <code>else</code>. Cada lenguaje necesita una forma de marcar dónde empieza y dónde termina. Python usa la <b>sangría</b> (<i>indentation</i>), los espacios al principio de la línea: el bloque empieza después de los dos puntos, con las líneas corridas, y termina en la primera línea que vuelve al margen anterior. La guía de estilo de Python, el PEP 8, pide cuatro espacios por nivel. En los editores de esta página, la tecla Tab escribe esos cuatro espacios.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">venta = 12.50</span>
+<span class="ln">if venta &gt;= 20:</span>
+<span class="ln">    print("Descuento")</span>
+<span class="ln">print("Gracias")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Gracias</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El <code>print("Gracias")</code> está en el margen, así que no pertenece al <code>if</code> y se ejecuta siempre. Si lo corres cuatro espacios a la derecha, pasa a ser parte del bloque, y con 12,50 el programa no muestra nada. Una sangría distinta es otro programa.</p><p>Cuando la sangría no tiene sentido, Python no ejecuta nada y avisa con un <b>error de sangría</b> (<i>IndentationError</i>). Los dos más comunes son olvidar correr la línea después de los dos puntos y desalinear una línea dentro de un bloque:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">IndentationError: expected an indented block after 'if' statement on line 2</span>
+<span class="ln">IndentationError: unindent does not match any outer indentation level</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El primero dice que después del <code>if</code> de la línea 2 esperaba un bloque corrido y no lo encontró. El segundo, que una línea volvió hacia la izquierda pero no quedó alineada con ningún nivel anterior. Un tercero, <code>TabError</code>, aparece al mezclar tabuladores y espacios en el mismo bloque: se ven iguales en pantalla, pero para Python no lo son.</p><h3>En otros lenguajes</h3><p>La mayoría marca los bloques con llaves, <code>{</code> para abrir y <code>}</code> para cerrar, y la condición del <code>if</code> va entre paréntesis. Esta es la misma regla de la tienda en JavaScript y en Go:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">if (venta &lt;= 0) {</span>
+<span class="ln">  console.log("Rechazada");</span>
+<span class="ln">} else if (venta &gt;= 20) {</span>
+<span class="ln">  console.log("Con descuento");</span>
+<span class="ln">} else {</span>
+<span class="ln">  console.log("Sin descuento");</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">if venta &lt;= 0 {</span>
+<span class="ln">	fmt.Println("Rechazada")</span>
+<span class="ln">} else if venta &gt;= 20 {</span>
+<span class="ln">	fmt.Println("Con descuento")</span>
+<span class="ln">} else {</span>
+<span class="ln">	fmt.Println("Sin descuento")</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>En JavaScript la sangría es solo para las personas: el lenguaje mira las llaves. Go no pide paréntesis alrededor de la condición, pero exige las llaves siempre, aunque el bloque tenga una sola línea, y su formateador oficial, <code>gofmt</code>, deja la sangría igual en todos los programas. En los tres lenguajes, la idea es la misma: una condición y un bloque que se ejecuta o no.</p></div><figure class="fig fig-comparacion" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:760px" role="img" aria-label="El mismo bloque en tres lenguajes. Tres columnas con la decisión del descuento. En Python, los dos puntos abren el bloque y la sangría lo marca: una franja de color cubre las líneas corridas. En JavaScript, la condición va entre paréntesis y el bloque entre llaves; la franja va de la llave que abre a la que cierra, y la sangría es solo para las personas. En Go, sin paréntesis y con llaves obligatorias; el formateador gofmt pone la sangría. Abajo, la idea común: una condición y un bloque que se ejecuta o no.">
+<rect x="20" y="14" width="260" height="250" rx="12" class="caja"/>
+<text x="36" y="40" class="t t-b">Python</text>
+<rect x="42.4" y="84" width="180.8" height="20" rx="5" class="c-enl" style="fill-opacity:.7"/>
+<rect x="42.4" y="132" width="180.8" height="20" rx="5" class="c-enl" style="fill-opacity:.7"/>
+<text x="32" y="76" class="t t-s t-mono" style="font-size:12px" xml:space="preserve">if venta &gt;= 20<tspan class="k-apl t-b" style="font-size:15px">:</tspan></text>
+<text x="32" y="100" class="t t-s t-mono" style="font-size:12px" xml:space="preserve">    print("Con descuento")</text>
+<text x="32" y="124" class="t t-s t-mono" style="font-size:12px" xml:space="preserve">else<tspan class="k-apl t-b" style="font-size:15px">:</tspan></text>
+<text x="32" y="148" class="t t-s t-mono" style="font-size:12px" xml:space="preserve">    print("Sin descuento")</text>
+<text x="150" y="222" class="t t-s" text-anchor="middle">los dos puntos abren el bloque;</text>
+<text x="150" y="240" class="t t-s" text-anchor="middle">la sangría lo marca</text>
+<rect x="320" y="14" width="260" height="250" rx="12" class="caja"/>
+<text x="336" y="40" class="t t-b">JavaScript</text>
+<rect x="342.4" y="84" width="216.8" height="20" rx="5" class="c-enl" style="fill-opacity:.7"/>
+<rect x="342.4" y="132" width="216.8" height="20" rx="5" class="c-enl" style="fill-opacity:.7"/>
+<text x="332" y="76" class="t t-s t-mono" style="font-size:12px" xml:space="preserve">if (venta &gt;= 20) <tspan class="k-apl t-b" style="font-size:15px">{</tspan></text>
+<text x="332" y="100" class="t t-s t-mono" style="font-size:12px" xml:space="preserve">  console.log("Con descuento");</text>
+<text x="332" y="124" class="t t-s t-mono" style="font-size:12px" xml:space="preserve"><tspan class="k-apl t-b" style="font-size:15px">}</tspan> else <tspan class="k-apl t-b" style="font-size:15px">{</tspan></text>
+<text x="332" y="148" class="t t-s t-mono" style="font-size:12px" xml:space="preserve">  console.log("Sin descuento");</text>
+<text x="332" y="172" class="t t-s t-mono" style="font-size:12px" xml:space="preserve"><tspan class="k-apl t-b" style="font-size:15px">}</tspan></text>
+<text x="450" y="222" class="t t-s" text-anchor="middle">las llaves marcan el bloque;</text>
+<text x="450" y="240" class="t t-s" text-anchor="middle">la sangría es para las personas</text>
+<rect x="620" y="14" width="260" height="250" rx="12" class="caja"/>
+<text x="636" y="40" class="t t-b">Go</text>
+<rect x="642.4" y="84" width="224.0" height="20" rx="5" class="c-enl" style="fill-opacity:.7"/>
+<rect x="642.4" y="132" width="224.0" height="20" rx="5" class="c-enl" style="fill-opacity:.7"/>
+<text x="632" y="76" class="t t-s t-mono" style="font-size:12px" xml:space="preserve">if venta &gt;= 20 <tspan class="k-apl t-b" style="font-size:15px">{</tspan></text>
+<text x="632" y="100" class="t t-s t-mono" style="font-size:12px" xml:space="preserve">    fmt.Println("Con descuento")</text>
+<text x="632" y="124" class="t t-s t-mono" style="font-size:12px" xml:space="preserve"><tspan class="k-apl t-b" style="font-size:15px">}</tspan> else <tspan class="k-apl t-b" style="font-size:15px">{</tspan></text>
+<text x="632" y="148" class="t t-s t-mono" style="font-size:12px" xml:space="preserve">    fmt.Println("Sin descuento")</text>
+<text x="632" y="172" class="t t-s t-mono" style="font-size:12px" xml:space="preserve"><tspan class="k-apl t-b" style="font-size:15px">}</tspan></text>
+<text x="750" y="222" class="t t-s" text-anchor="middle">sin paréntesis, llaves obligatorias;</text>
+<text x="750" y="240" class="t t-s" text-anchor="middle">gofmt pone la sangría</text>
+<text x="450" y="300" class="t t-b" text-anchor="middle">En los tres: una condición → un bloque que se ejecuta o no.</text>
+</svg></div><figcaption><b>El mismo bloque en tres lenguajes.</b> Tres columnas con la decisión del descuento. Una franja verde cubre las líneas de cada bloque, y los signos que lo abren y lo cierran van en otro color. En Python, los dos puntos abren el bloque y la sangría lo marca. En JavaScript, la condición va entre paréntesis y el bloque entre las llaves resaltadas, <code>{</code> y <code>}</code>, con la nota «la sangría es para las personas». En Go, sin paréntesis y con llaves obligatorias, con la nota «gofmt pone la sangría». Debajo, una fila común: «condición → bloque que se ejecuta o no».</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mueve una línea y cambia el programa</h3></div><p>Vas a ver en el editor del laboratorio «Diagrama de flujo en vivo» cómo la sangría decide qué se ejecuta, y a provocar los dos errores de sangría más comunes.</p><ol class="steps"><li><span>En el laboratorio, pon el monto en 12.50. Al final del programa, en una línea nueva y pegada al margen, escribe <code>print("Gracias por su compra")</code>. Ejecuta.</span></li><li><span>Pon el cursor al principio de esa línea y pulsa Tab, para correrla cuatro espacios. Ejecuta otra vez con 12.50.</span></li><li><span>Sin tocar el código, pon el monto en 25 y ejecuta.</span></li><li><span>Pulsa «Restaurar». Borra los cuatro espacios del principio de la línea <code>descuento = venta * DESCUENTO</code>, para que quede pegada al margen, y ejecuta.</span></li><li><span>Pulsa «Restaurar» otra vez. Ahora borra solo dos de los cuatro espacios de la línea <code>print(f"A cobrar: …")</code> y ejecuta.</span></li></ol><p><b>Qué observar:</b> en el paso 1, «Gracias por su compra» aparece con cualquier monto, porque la línea está en el margen. En el paso 2 también aparece, pero por otra razón: corrida, la línea pasó a ser la última del bloque del <code>else</code>, y con 12.50 el <code>else</code> se ejecuta. En el paso 3, con 25, desaparece: se ejecutó el <code>elif</code> y el <code>else</code> no. Mover cuatro espacios cambió qué hace el programa. En el paso 4, Python no ejecuta nada y responde <code>IndentationError: expected an indented block after 'elif' statement on line 6</code>, con la línea 7 marcada en naranja. En el paso 5, <code>IndentationError: unindent does not match any outer indentation level</code>: dos espacios no coinciden con ningún nivel de sangría anterior.</p></div><div class="ml"><b>En la práctica</b><p><b>Una línea que no estaba donde parecía.</b> En febrero de 2014, Apple publicó una actualización urgente de iOS y de macOS por un error en el código que comprobaba las conexiones seguras. El código estaba escrito en C, donde un <code>if</code> sin llaves controla solo la línea siguiente. Alguien había dejado repetida una línea, <code>goto fail;</code>, justo debajo de otra igual que dependía de un <code>if</code>. Las dos tenían la misma sangría y parecían parte de la misma decisión, pero el compilador mira las llaves, no los espacios: la segunda línea se ejecutaba siempre y saltaba la verificación de la firma del servidor, de modo que alguien en la misma red podía hacerse pasar por un sitio seguro. El fallo se conoce como «goto fail» (CVE-2014-1266). Por casos como este, muchas guías de estilo de C, C++ y JavaScript exigen llaves en todo <code>if</code>, aunque tenga una sola línea; Go las hizo obligatorias, y en Python el problema no puede ocurrir, porque la sangría es la que manda.</p></div></section>
+<section><h2>La lógica proposicional a fondo está en Lógica simbólica</h2><div class="prose"><p>Las condiciones de este capítulo son una parte pequeña de una disciplina más antigua que la computación: la <b>lógica proposicional</b> (<i>propositional logic</i>), que estudia cómo se combinan las afirmaciones verdaderas o falsas, a las que llama proposiciones, y qué se puede concluir de ellas. Allí <code>and</code>, <code>or</code> y <code>not</code> se llaman conectivos, las tablas de verdad se construyen para cualquier número de proposiciones, y las leyes de De Morgan son solo dos de muchas equivalencias que permiten simplificar una expresión complicada o demostrar que dos son iguales.</p><p>Para programar, alcanza con lo que viste: comparar, combinar con <code>and</code>, <code>or</code> y <code>not</code>, y probar los bordes. Si quieres ir más lejos, por ejemplo para simplificar condiciones largas con método o para entender cómo se construyen los circuitos de una computadora a partir de estas tres operaciones, el curso <a href="https://aaramirez.github.io/logica-simbolica/temario.html" target="_blank" rel="noopener">Lógica simbólica</a> lo trata a fondo.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Escribir cada decisión como una pregunta con respuesta sí o no.</b> El tipo booleano tiene dos valores, <code>True</code> y <code>False</code>, y casi siempre nace de una comparación: <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> y <code>&lt;=</code>. Los bordes deciden las reglas: «20 USD o más» es <code>venta &gt;= 20</code>, y el valor exacto del borde es el primero que hay que probar. <code>=</code> guarda y <code>==</code> pregunta; los textos distinguen mayúsculas, y los reales no se comparan con <code>==</code>. Las condiciones se combinan con <code>and</code> (las dos), <code>or</code> (al menos una, también las dos) y <code>not</code> (al revés), en ese orden de prioridad, y una tabla de verdad muestra todas las combinaciones. <code>if</code> ejecuta un bloque solo si su condición es verdadera; <code>else</code> atrapa el resto, y <code>elif</code> agrega caminos. Python revisa la cadena de arriba abajo y ejecuta solo la primera rama verdadera, así que el orden importa. Una decisión anidada casi siempre se aplana: un <code>else</code> con un <code>if</code> adentro es un <code>elif</code>, y un <code>if</code> dentro de otro sin <code>else</code> es un <code>and</code>. En Python, la sangría marca los bloques; en JavaScript y Go, las llaves. Con decisiones, la caja de Amparo ya cobra bien una venta. En el capítulo siguiente aprende a cobrar muchas, una detrás de otra, sin copiar el código.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué valor guarda <code>listo = 7 &gt; 3</code> y de qué tipo es?</summary><p>Guarda <code>True</code>, de tipo <code>bool</code>. La comparación se calcula como cualquier expresión y su respuesta se guarda en la variable.</p></details><details><summary>La regla dice «5 % de descuento a las ventas de 20 USD o más». ¿Por qué <code>venta &gt; 20</code> está mal?</summary><p>Porque deja afuera la venta de exactamente 20, que según la regla sí lleva descuento. La condición correcta es <code>venta &gt;= 20</code>.</p></details><details><summary>¿Cuánto vale <code>True or False and False</code>?</summary><p><code>True</code>. <code>and</code> se calcula antes que <code>or</code>: <code>False and False</code> da <code>False</code>, y <code>True or False</code> da <code>True</code>.</p></details><details><summary>En una cadena <code>if</code>, <code>elif</code>, <code>elif</code>, <code>else</code>, las dos primeras condiciones son verdaderas. ¿Qué ramas se ejecutan?</summary><p>Solo la primera. Python ejecuta la primera rama verdadera y salta al final de la cadena sin revisar las demás.</p></details><details><summary>¿Cómo se aplana un <code>else</code> cuyo único contenido es otro <code>if</code> con su propio <code>else</code>?</summary><p>Se reemplaza por un <code>elif</code> con la condición del <code>if</code> interno, y el <code>else</code> interno pasa a ser el <code>else</code> de la cadena.</p></details><details><summary>Un programa tiene <code>if venta &gt;= 20:</code> y debajo, sin sangría, <code>print("Gracias")</code>. ¿Cuándo se muestra «Gracias»?</summary><p>Siempre. Como no está corrida, no pertenece al bloque del <code>if</code>, y se ejecuta con cualquier venta.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la evaluación en cortocircuito (<i>short-circuit evaluation</i>) de <code>and</code> y <code>or</code>, y por qué evita algunos errores?<small>Pista: busca «short-circuit evaluation Python and or».</small></li><li>¿Por qué <code>"Zapato" &lt; "arroz"</code> da <code>True</code> en Python, si la a va antes que la zeta?<small>Pista: busca «Unicode code point ord Python» y prueba <code>ord("Z")</code> y <code>ord("a")</code>.</small></li><li>¿Qué valores considera Python «falsos» cuando se usan directamente en un <code>if</code>, como <code>if 0:</code> o <code>if "":</code>?<small>Pista: busca «truthy falsy Python» o «valor de verdad» en la documentación de Python.</small></li><li>¿Qué es la instrucción <code>match</code> de Python y en qué se parece al <code>switch</code> de otros lenguajes?<small>Pista: busca «PEP 636 structural pattern matching».</small></li><li>¿Qué es la expresión condicional de Python (<code>a if condición else b</code>) y qué operador equivale en JavaScript?<small>Pista: busca «conditional expression Python» y «operador ternario JavaScript».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/es/3/tutorial/controlflow.html" target="_blank" rel="noopener">Más herramientas para control de flujo <small>el tutorial oficial de Python, en español, empieza con <code>if</code>, <code>elif</code> y <code>else</code></small></a><a class="vid" href="https://docs.python.org/es/3/reference/expressions.html" target="_blank" rel="noopener">Expresiones de Python: comparaciones y operaciones booleanas <small>la referencia oficial de los comparadores, <code>and</code>, <code>or</code> y <code>not</code>, en español</small></a><a class="vid" href="https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Statements/if...else" target="_blank" rel="noopener">if...else en JavaScript <small>la misma decisión con llaves, en MDN, en español</small></a><a class="vid" href="https://go.dev/tour/flowcontrol/6" target="_blank" rel="noopener">If and else, en el tour de Go <small>las decisiones en Go, con un editor para probar, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Boole/" target="_blank" rel="noopener">George Boole <small>la biografía de Boole en el archivo MacTutor de la Universidad de St Andrews, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="04-lab-2"]');
+  const $=s=>raiz.querySelector(s);
+  const E={
+    and:{f:(a,b)=>a&&b,t:'a and b',si:'se cumplen las dos: la venta es válida y lleva descuento',no:'no se cumplen las dos: la venta no es válida, o no lleva descuento'},
+    or:{f:(a,b)=>a||b,t:'a or b',si:'se cumple al menos una: la venta es válida o lleva descuento',no:'no se cumple ninguna de las dos'},
+    not:{f:(a,b)=>!a,t:'not a',si:'a es falsa: la venta no es válida y se rechaza',no:'a es verdadera: la venta es válida'},
+    andnot:{f:(a,b)=>a&&!b,t:'a and not b',si:'la venta es válida y no llega al descuento: se cobra completa',no:'no es una venta válida sin descuento'},
+    nand:{f:(a,b)=>!(a&&b),t:'not (a and b)',si:'no se cumplen las dos a la vez',no:'se cumplen las dos: válida y con descuento',par:'morgan'},
+    morgan:{f:(a,b)=>!a||!b,t:'not a or not b',si:'al menos una de las dos es falsa',no:'las dos son verdaderas: válida y con descuento',par:'nand'}
+  };
+  const FILAS=[[true,true],[true,false],[false,true],[false,false]];
+  const py=v=>v?'True':'False';
+  let a=true,b=false;
+  function pintar(){
+    const k=$('.m04b-expr').value,e=E[k],par=e.par?E[e.par]:null;
+    $('.m04b-a').textContent='a = '+py(a);$('.m04b-a').setAttribute('aria-pressed',String(a));
+    $('.m04b-b').textContent='b = '+py(b);$('.m04b-b').setAttribute('aria-pressed',String(b));
+    $('.m04b-cab').innerHTML='<th>a</th><th>b</th><th>'+e.t+'</th>'+(par?'<th>'+par.t+'</th>':'');
+    $('.m04b-filas').innerHTML=FILAS.map(([x,y])=>{
+      const r=e.f(x,y),c=v=>'<td class="'+(v?'m04b-v':'m04b-f')+'">'+py(v)+'</td>';
+      return '<tr'+(x===a&&y===b?' class="ahora"':'')+'>'+c(x)+c(y)+c(r)+(par?c(par.f(x,y)):'')+'</tr>';
+    }).join('');
+    const r=e.f(a,b);
+    $('.m04b-lampara').classList.toggle('on',r);$('.m04b-lt').textContent=py(r);
+    let t='Con a = '+py(a)+' y b = '+py(b)+', <code>'+e.t+'</code> da <b class="'+(r?'ok':'warn')+'">'+py(r)+'</b>: '+(r?e.si:e.no)+'.';
+    if(!a&&b)t+=' Ojo: esta fila no puede darse en la tienda, porque ninguna venta es a la vez de 0 o menos y de 20 o más. La tabla la incluye igual, porque solo mira a y b.';
+    if(par){
+      const igual=FILAS.every(([x,y])=>e.f(x,y)===par.f(x,y));
+      t+=' Compara las dos últimas columnas: '+(igual?'coinciden en las cuatro filas. Es una ley de De Morgan.':'no coinciden.');
+    }
+    if(k==='or'&&a&&b)t+=' Fíjate: <code>or</code> es verdadero también cuando las dos son verdaderas.';
+    $('.m04b-lectura').innerHTML=t;
+  }
+  $('.m04b-a').addEventListener('click',()=>{a=!a;pintar();});
+  $('.m04b-b').addEventListener('click',()=>{b=!b;pintar();});
+  $('.m04b-expr').addEventListener('change',pintar);
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="04-lab-1"]');
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const $=s=>raiz.querySelector(s),num=$('.m04a-monto'),rango=$('.m04a-rango'),lectura=$('.m04a-lectura'),py=$('.m04a-py');
+  const f2=x=>(Math.round(x*100)/100).toFixed(2);
+  const rama=v=>v<=0?'rechazada':v>=20?'descuento':'sin';
+  const NOMBRE={rechazada:'venta rechazada',descuento:'con descuento',sin:'sin descuento'};
+  const on=(sel,si)=>raiz.querySelectorAll(sel).forEach(e=>e.classList.toggle('on',!!si));
+  let ent=null;
+  function pintar(v,deEntrada){
+    const r=rama(v);
+    on('.m04a-n0,.m04a-n1,.m04a-q1,.m04a-e0,.m04a-e1,.m04a-fin',true);
+    on('.m04a-e-si1,.m04a-t-si1,.m04a-r,.m04a-e-f1',r==='rechazada');
+    on('.m04a-e-no1,.m04a-t-no1,.m04a-q2',r!=='rechazada');
+    on('.m04a-e-si2,.m04a-t-si2,.m04a-d',r==='descuento');
+    on('.m04a-e-f2',r==='descuento');
+    on('.m04a-e-fj',r!=='sin');
+    on('.m04a-e-no2,.m04a-t-no2,.m04a-s,.m04a-e-f3',r==='sin');
+    $('.m04a-dv').textContent=r==='descuento'?'cobrar '+f2(v-v*0.05):'cobrar −5 %';
+    $('.m04a-sv').textContent=r==='sin'?'cobrar '+f2(v):'cobrar completo';
+    const m=f2(v);
+    let t='Pregunta 1: ¿'+m+' &lt;= 0? <b>'+(r==='rechazada'?'Sí':'No')+'</b>. ';
+    if(r==='rechazada')t+='<span class="warn">Venta rechazada.</span> La segunda pregunta ni se hace.';
+    else{
+      t+='Pregunta 2: ¿'+m+' &gt;= 20? <b>'+(r==='descuento'?'Sí':'No')+'</b>. ';
+      t+=r==='descuento'
+        ?'<span class="ok">Con descuento:</span> 5 % de '+m+' es '+f2(v*0.05)+' USD; se cobran <b>'+f2(v-v*0.05)+' USD</b>.'
+        :'Sin descuento: se cobran <b>'+m+' USD</b>.';
+    }
+    if(v===20)t+=' Es justo el borde: con <code>&gt;</code> en lugar de <code>&gt;=</code>, esta venta perdería el descuento.';
+    if(v===0)t+=' Es justo el borde: el 0 se rechaza porque la condición es <code>&lt;=</code>.';
+    lectura.innerHTML=t;
+    if(ent&&!deEntrada){ent.value=String(v);py.textContent='El monto cambió. Pulsa «Ejecutar» para que Python decida con '+String(v)+'.';}
+  }
+  function poner(v,desde){
+    if(!isFinite(v))return;
+    if(desde!=='num')num.value=String(v);
+    if(desde!=='rango')rango.value=String(Math.max(-5,Math.min(30,v)));
+    pintar(v);
+  }
+  num.addEventListener('input',()=>{const v=parseFloat(num.value);if(isFinite(v))poner(v,'num');});
+  rango.addEventListener('input',()=>poner(parseFloat(rango.value),'rango'));
+  raiz.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>poner(parseFloat(b.dataset.v))));
+  const CODIGO='DESCUENTO = 0.05\nventa = float(input("Monto de la venta: "))\n\nif venta <= 0:\n    print("Venta rechazada: el monto debe ser mayor que 0.")\nelif venta >= 20:\n    descuento = venta * DESCUENTO\n    print(f"Descuento (5 %): {descuento:.2f} USD")\n    print(f"A cobrar: {venta - descuento:.2f} USD")\nelse:\n    print(f"Sin descuento. A cobrar: {venta:.2f} USD")\n';
+  FP.editor($('.m04a-ed'),{
+    codigo:CODIGO,entradas:['25'],
+    alCorrer(r){
+      if(r.error){py.innerHTML='<span class="warn">'+FP.esc(r.error.tipo)+(r.error.linea?' en la línea '+r.error.linea:'')+'.</span> Lee la última línea del mensaje: dice qué pasó.';return;}
+      const v=parseFloat((FP.lineas(ent.value)[0]||'').trim());
+      const s=r.salida;
+      const pr=/rechazada/i.test(s)?'rechazada':/Descuento \(/.test(s)?'descuento':/Sin descuento/i.test(s)?'sin':null;
+      if(!pr||!isFinite(v)){py.innerHTML='<span class="ok">El programa corrió.</span> Compara su salida con el diagrama.';return;}
+      const dr=rama(v);
+      py.innerHTML=pr===dr
+        ?'<span class="ok">Coinciden.</span> Con '+FP.esc(String(v))+', Python tomó la rama «'+NOMBRE[pr]+'», la misma que ilumina el diagrama.'
+        :'<span class="warn">No coinciden.</span> Con '+FP.esc(String(v))+', Python dice «'+NOMBRE[pr]+'» y las reglas de la tienda dicen «'+NOMBRE[dr]+'». ¿Cambiaste una condición o el orden de las ramas? Python ejecuta solo la primera rama verdadera.';
+    },
+    alRestaurar(){ent.value=String(parseFloat(num.value));py.textContent='Volviste al programa original, con el monto de arriba en la caja «Entradas».';}
+  });
+  ent=$('.fp-ed-ent textarea');
+  ent.addEventListener('input',()=>{const v=parseFloat((FP.lineas(ent.value)[0]||'').trim());if(isFinite(v)){num.value=String(v);rango.value=String(Math.max(-5,Math.min(30,v)));pintar(v,true);}});
+  poner(25);
+})();
+</script>
+</body>
+</html>

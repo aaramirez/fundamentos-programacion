@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo se ejecuta · Fundamentos de programación · Fundamentos de programación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lo que vale en cualquier lenguaje: qué es un algoritmo, valores y variables, condiciones, bucles, funciones, colecciones, recursión, errores y una primera prueba, con ejemplos en Python que corren en la misma página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="como-se-ejecuta">
+<header class="topbar"><a class="brand" href="index.html">Fundamentos de <b>programación</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 14</span><h1>Cómo se ejecuta un programa</h1><p class="lede">Escribes cinco líneas, pulsas «Ejecutar» y aparece el resultado. En el medio pasan muchas cosas. Este capítulo abre la computadora y la reduce a cuatro piezas: procesador, memoria, almacenamiento y entrada y salida. Ejecutas un programa en una computadora de juguete para ver cómo viajan los datos entre la memoria y el procesador, conoces las dos formas de traducir tu código al idioma de la máquina, el intérprete y el compilador, y descubres en qué momento se entera cada uno de un error. Al final conoces el entorno donde se programa: el editor, la consola y dónde corre cada cosa, también en esta página.</p></header>
+<section><h2>La computadora en cuatro piezas: procesador, memoria, almacenamiento y entrada y salida</h2><div class="prose"><p>En el capítulo 1 escribiste tu primer programa y lo ejecutaste. Ahora la pregunta es qué hizo la computadora con esas líneas. Para responderla no hace falta saber de electrónica. Alcanza con conocer cuatro piezas y qué hace cada una.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en Tienda Amparo un día cualquiera. Amparo es la que hace el trabajo: suma, cobra, decide. Sobre el mostrador tiene lo que está usando en ese momento: el cuaderno abierto en la página del día, la calculadora, el billete que le acaban de dar. Cuando cierra, despeja el mostrador. En la trastienda guarda todo lo demás: los cuadernos de meses anteriores, las cajas de productos, las facturas. Ahí las cosas duran, pero ir a buscarlas toma tiempo. Y la tienda tiene una puerta por donde entran los pedidos de las clientas y salen los productos y los recibos.</p></div><div class="prose"><p>Una computadora tiene esas mismas cuatro piezas:</p><ul><li>El <b>procesador</b> (<i>processor</i>, o CPU, de <i>central processing unit</i>, unidad central de procesamiento) es Amparo: el que ejecuta las instrucciones. Hace cosas muy simples, como sumar dos números, compararlos o copiarlos de un lugar a otro, pero muy rápido: un procesador actual ejecuta miles de millones de instrucciones simples por segundo.</li><li>La <b>memoria</b> (<i>memory</i>, o RAM, de <i>random access memory</i>, memoria de acceso aleatorio) es el mostrador: donde están el programa que se está ejecutando y los datos que usa. El procesador la alcanza enseguida. Pero es <b>volátil</b> (<i>volatile</i>): cuando se apaga la computadora, se borra.</li><li>El <b>almacenamiento</b> (<i>storage</i>) es la trastienda: el disco de la computadora, que hoy suele ser una unidad de estado sólido (<i>solid-state drive</i>, SSD). Ahí viven tus archivos, también los programas que escribes, y no se borran al apagar. Es más lento que la memoria, así que para ejecutar un programa, primero se copia del almacenamiento a la memoria.</li><li>La <b>entrada y salida</b> (<i>input/output</i>, E/S) es la puerta: todo lo que comunica la computadora con el mundo. Por la entrada llegan datos: el teclado, el ratón, la pantalla táctil, el micrófono, la red. Por la salida se van: la pantalla, los parlantes, la impresora, la red otra vez.</li></ul></div><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:720px" role="img" aria-label="La computadora en cuatro piezas. En el centro, el procesador, que ejecuta las instrucciones: en la tienda, Amparo. A su derecha, la memoria, con el programa y sus datos mientras corre: el mostrador. Procesador y memoria se unen con flechas de ida y vuelta. Debajo de la memoria, el almacenamiento, con los archivos: la trastienda; una flecha hacia la memoria dice se copia para ejecutar y otra de vuelta dice se guarda. A la izquierda, la entrada, teclado, ratón y red, con una flecha hacia el procesador, y la salida, pantalla, impresora y red, con una flecha que sale de él: la puerta de la tienda. Notas: la memoria es rápida y se borra al apagar; el almacenamiento es más lento y guarda los datos aunque se vaya la luz.">
+<defs>
+<marker id="f02d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<rect x="20" y="30" width="230" height="104" rx="10" class="d-casa"/>
+<text x="36" y="56" class="t t-b k-casa">Entrada</text>
+<text x="36" y="78" class="t t-s">teclado, ratón, pantalla táctil,</text>
+<text x="36" y="94" class="t t-s">micrófono, red</text>
+<text x="36" y="122" class="t t-s t-m">en la tienda: la puerta</text>
+
+<rect x="20" y="186" width="230" height="104" rx="10" class="d-casa"/>
+<text x="36" y="212" class="t t-b k-casa">Salida</text>
+<text x="36" y="234" class="t t-s">pantalla, parlantes,</text>
+<text x="36" y="250" class="t t-s">impresora, red</text>
+<text x="36" y="278" class="t t-s t-m">en la tienda: la puerta</text>
+
+<rect x="330" y="110" width="240" height="120" rx="12" class="c-apl"/>
+<text x="450" y="140" class="t t-b k-apl" text-anchor="middle">Procesador (CPU)</text>
+<text x="450" y="164" class="t t-s" text-anchor="middle">ejecuta las instrucciones,</text>
+<text x="450" y="180" class="t t-s" text-anchor="middle">una tras otra, muy rápido</text>
+<text x="450" y="212" class="t t-s t-m" text-anchor="middle">en la tienda: Amparo</text>
+
+<rect x="650" y="110" width="230" height="120" rx="12" class="c-tra"/>
+<text x="765" y="140" class="t t-b k-tra" text-anchor="middle">Memoria (RAM)</text>
+<text x="765" y="164" class="t t-s" text-anchor="middle">el programa y sus datos</text>
+<text x="765" y="180" class="t t-s" text-anchor="middle">mientras corre</text>
+<text x="765" y="212" class="t t-s t-m" text-anchor="middle">en la tienda: el mostrador</text>
+
+<rect x="650" y="300" width="230" height="110" rx="12" class="c-fis"/>
+<text x="765" y="330" class="t t-b k-fis" text-anchor="middle">Almacenamiento (SSD)</text>
+<text x="765" y="354" class="t t-s" text-anchor="middle">los archivos, también</text>
+<text x="765" y="370" class="t t-s" text-anchor="middle">tus programas .py</text>
+<text x="765" y="396" class="t t-s t-m" text-anchor="middle">en la tienda: la trastienda</text>
+
+<path d="M250 90C300 90 300 140 328 140" class="ln" marker-end="url(#f02d1-a)"/>
+<path d="M330 200C300 200 300 238 252 238" class="ln" marker-end="url(#f02d1-a)"/>
+<path d="M572 150H648" class="ln" marker-end="url(#f02d1-a)"/>
+<path d="M648 190H572" class="ln" marker-end="url(#f02d1-a)"/>
+<text x="610" y="142" class="t t-xs t-m" text-anchor="middle">LEE</text>
+<text x="610" y="206" class="t t-xs t-m" text-anchor="middle">ESCRIBE</text>
+<path d="M740 298V232" class="ln" marker-end="url(#f02d1-a)"/>
+<path d="M790 232V298" class="ln" marker-end="url(#f02d1-a)"/>
+<text x="732" y="270" class="t t-s" text-anchor="end">se copia para ejecutar</text>
+<text x="798" y="270" class="t t-s">se guarda</text>
+
+<text x="20" y="340" class="t t-s"><tspan class="t-b k-tra">La memoria</tspan> es rápida y se borra al apagar.</text>
+<text x="20" y="364" class="t t-s"><tspan class="t-b k-fis">El almacenamiento</tspan> es más lento y guarda</text>
+<text x="20" y="380" class="t t-s">los datos aunque se vaya la luz.</text>
+</svg></div><figcaption><b>La computadora en cuatro piezas.</b> En el centro, el procesador, unido por flechas de ida y vuelta a la memoria, a su derecha. Abajo, el almacenamiento, unido a la memoria con una flecha que dice «se copia para ejecutar». A la izquierda, la entrada (teclado, ratón, red) con una flecha hacia el procesador, y la salida (pantalla, impresora, red) con una flecha que sale de él. Junto a cada pieza, su papel en la tienda: Amparo, el mostrador, la trastienda y la puerta. Notas debajo: la memoria es rápida y se borra al apagar; el almacenamiento es más lento y guarda los datos aunque se vaya la luz.</figcaption></figure><div class="prose"><p>Con estas cuatro piezas se entiende lo que pasa cuando haces doble clic en un programa. El archivo del programa está en el almacenamiento. El sistema lo copia a la memoria. El procesador lee de la memoria la primera instrucción y la ejecuta, después la segunda, y así. Si el programa necesita un dato del teclado, lo pide a la entrada. Si tiene que mostrar algo, lo manda a la salida. Y si quiere que algo dure después de apagar, lo guarda en el almacenamiento.</p><p>Eso también explica algo que le pasa a todo el mundo alguna vez: si se corta la luz mientras escribes un documento, pierdes lo que no habías guardado. Estaba en la memoria, el mostrador, y no había llegado a la trastienda.</p></div></section>
+<section><h2>El modelo entrada, proceso y salida</h2><div class="prose"><p>Casi cualquier programa, del más chico al más grande, se puede describir con tres palabras: recibe algo, lo transforma y entrega un resultado. Es el <b>modelo entrada, proceso y salida</b> (<i>input-process-output model</i>, o IPO).</p></div><div class="analogia"><b>Imagínalo así</b><p>Una licuadora: entran frutas, leche y hielo; se licúan; sale un batido. Si cambias lo que entra, cambia lo que sale, pero el proceso es el mismo. Y si el proceso está mal, por ejemplo si te olvidas de tapar el vaso, el resultado es un desastre aunque las frutas estuvieran perfectas.</p></div><div class="prose"><p>La caja de Amparo encaja en el modelo. La <b>entrada</b> son los montos de las ventas, que Amparo escribe con el teclado. El <b>proceso</b> es la suma. La <b>salida</b> es el total, que aparece en la pantalla. Un cajero automático también: entran la tarjeta, la clave y el monto; el proceso verifica la clave, revisa el saldo y lo descuenta; salen los billetes y el recibo. Y una aplicación de mapas: entran el lugar donde estás y adonde quieres ir; el proceso busca el camino más corto; sale la ruta dibujada.</p></div><figure class="fig fig-esquema" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:700px" role="img" aria-label="Entrada, proceso y salida. Tres columnas unidas por flechas: entrada, proceso y salida. Arriba, resaltada, la caja de la tienda: entran 12.50 y 3.75, el proceso suma, sale Total: 16.25. Debajo, dos ejemplos con la misma forma: el cajero automático, donde entran la tarjeta, la clave y el monto, el proceso verifica la clave y descuenta el saldo, y salen los billetes y el recibo; y la aplicación de mapas, donde entran dónde estás y adónde vas, el proceso busca el camino más corto y sale la ruta dibujada. Una nota: el proceso es el algoritmo, y es lo que escribe quien programa.">
+<defs><marker id="f02d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="140" y="26" class="t t-xs t-b k-casa" text-anchor="middle">ENTRADA</text>
+<text x="450" y="26" class="t t-xs t-b k-apl" text-anchor="middle">PROCESO</text>
+<text x="760" y="26" class="t t-xs t-b k-casa" text-anchor="middle">SALIDA</text>
+<text x="20" y="52" class="t t-s t-b k-apl">La caja de la tienda</text>
+<rect x="20" y="60" width="240" height="60" rx="10" class="d-casa"/>
+<text x="140" y="86" class="t t-mono" text-anchor="middle">12.50</text>
+<text x="140" y="104" class="t t-mono" text-anchor="middle">3.75</text>
+<rect x="330" y="60" width="240" height="60" rx="10" class="c-apl"/>
+<text x="450" y="95" class="t" text-anchor="middle">sumar</text>
+<rect x="640" y="60" width="240" height="60" rx="10" class="d-casa"/>
+<text x="760" y="95" class="t t-mono" text-anchor="middle">Total: 16.25</text>
+<path d="M262 90H326" class="ln" marker-end="url(#f02d2-a)"/>
+<path d="M572 90H636" class="ln" marker-end="url(#f02d2-a)"/>
+<text x="20" y="162" class="t t-s t-b t-m">Un cajero automático</text>
+<rect x="20" y="170" width="240" height="60" rx="10" class="caja"/>
+<text x="140" y="196" class="t" text-anchor="middle">tarjeta, clave</text>
+<text x="140" y="214" class="t" text-anchor="middle">y monto</text>
+<rect x="330" y="170" width="240" height="60" rx="10" class="caja"/>
+<text x="450" y="196" class="t" text-anchor="middle">verificar la clave,</text>
+<text x="450" y="214" class="t" text-anchor="middle">revisar y descontar</text>
+<rect x="640" y="170" width="240" height="60" rx="10" class="caja"/>
+<text x="760" y="196" class="t" text-anchor="middle">billetes</text>
+<text x="760" y="214" class="t" text-anchor="middle">y recibo</text>
+<path d="M262 200H326" class="ln" marker-end="url(#f02d2-a)"/>
+<path d="M572 200H636" class="ln" marker-end="url(#f02d2-a)"/>
+<text x="20" y="272" class="t t-s t-b t-m">Una aplicación de mapas</text>
+<rect x="20" y="280" width="240" height="60" rx="10" class="caja"/>
+<text x="140" y="306" class="t" text-anchor="middle">dónde estás</text>
+<text x="140" y="324" class="t" text-anchor="middle">y adónde vas</text>
+<rect x="330" y="280" width="240" height="60" rx="10" class="caja"/>
+<text x="450" y="306" class="t" text-anchor="middle">buscar el camino</text>
+<text x="450" y="324" class="t" text-anchor="middle">más corto</text>
+<rect x="640" y="280" width="240" height="60" rx="10" class="caja"/>
+<text x="760" y="306" class="t" text-anchor="middle">la ruta</text>
+<text x="760" y="324" class="t" text-anchor="middle">dibujada</text>
+<path d="M262 310H326" class="ln" marker-end="url(#f02d2-a)"/>
+<path d="M572 310H636" class="ln" marker-end="url(#f02d2-a)"/>
+<text x="450" y="386" class="t t-s t-m" text-anchor="middle">el proceso es el algoritmo: lo que escribe quien programa</text>
+</svg></div><figcaption><b>Entrada, proceso y salida.</b> Tres cajas de izquierda a derecha unidas por flechas: entrada, proceso y salida. Arriba, la caja de la tienda: entran 12,50 y 3,75; el proceso suma; sale «Total: 16.25». Debajo, dos ejemplos más con la misma forma: el cajero automático (tarjeta, clave y monto; verificar y descontar; billetes y recibo) y la aplicación de mapas (dónde estás y adónde vas; buscar el camino; la ruta). Una nota: el proceso es el algoritmo, y es lo que escribe quien programa.</figcaption></figure><div class="prose"><p>El modelo sirve para empezar a pensar cualquier programa. Antes de escribir una línea, conviene responder tres preguntas: ¿qué datos necesito?, ¿qué tengo que hacer con ellos?, ¿qué tengo que mostrar? Si no sabes responder alguna, todavía no entiendes el problema, y es mejor darte cuenta ahora que después de cien líneas.</p><p>Las cuatro piezas de la computadora participan en las tres etapas. Los datos llegan por la entrada, se guardan en la memoria, el procesador los transforma y el resultado sale por la salida. El laboratorio lo muestra con una computadora de juguete, mucho más simple que una real, pero con las mismas piezas.</p><p>La computadora de juguete tiene una memoria de ocho <b>celdas</b> (<i>cells</i>), numeradas del 0 al 7. El número de cada celda es su <b>dirección</b> (<i>address</i>), como el número de una casilla de correo. En las primeras seis celdas está el programa, una instrucción por celda; en las dos últimas, los datos. Esa es una idea central de las computadoras de hoy: el programa y los datos viven juntos en la misma memoria. El procesador tiene tres casilleros propios, que se llaman <b>registros</b> (<i>registers</i>): el <b>contador de programa</b> (<i>program counter</i>), que dice en qué celda está la próxima instrucción; el <b>registro de instrucción</b>, que guarda la instrucción que se está ejecutando, y el <b>acumulador</b> (<i>accumulator</i>), donde se hacen las cuentas.</p><p>El programa tiene cinco instrucciones y una sexta que le dice que pare:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">celda 0   LEER 6      lee un número de la entrada y lo guarda en la celda 6</span>
+<span class="ln">celda 1   LEER 7      lee otro número y lo guarda en la celda 7</span>
+<span class="ln">celda 2   CARGAR 6    copia el número de la celda 6 al acumulador</span>
+<span class="ln">celda 3   SUMAR 7     suma al acumulador el número de la celda 7</span>
+<span class="ln">celda 4   MOSTRAR     manda el acumulador a la salida</span>
+<span class="ln">celda 5   PARAR       termina</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La computadora de juguete: ejecuta un programa de cinco instrucciones y mira cómo se mueven los datos entre memoria y procesador</h3></div><p class="hint">Pulsa «Paso» para avanzar: cada instrucción tiene dos tiempos, buscarla en la memoria y ejecutarla. Las celdas y los registros que cambian se iluminan, y la lectura dice qué dato viajó y de dónde a dónde. Cambia las dos ventas de la entrada y vuelve a empezar. Después elige otra versión del programa: con dos instrucciones cambiadas de orden o sin la instrucción PARAR, y mira qué sale. La computadora es una simulación: las reales tienen miles de millones de celdas y cientos de instrucciones distintas.</p><style>
+[id="02-lab-1"] .m02a-maq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;align-items:start;margin-top:10px}
+[id="02-lab-1"] .m02a-panel{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);min-width:0}
+[id="02-lab-1"] .m02a-panel h4{margin:0 0 6px;font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+[id="02-lab-1"] .m02a-cpu{border-color:var(--c-apl)}
+[id="02-lab-1"] .m02a-mem{border-color:var(--c-tra)}
+[id="02-lab-1"] .m02a-es{border-color:var(--d-casa)}
+[id="02-lab-1"] .m02a-celdas{display:grid;gap:3px;margin:0;padding:0;list-style:none}
+[id="02-lab-1"] .m02a-celdas li{display:grid;grid-template-columns:1.8em minmax(0,1fr);gap:6px;align-items:center;padding:3px 6px;border-radius:5px;border:1.5px solid var(--line);font:500 .85rem var(--f-mono);background:var(--paper)}
+[id="02-lab-1"] .m02a-celdas li span:first-child{color:var(--muted)}
+[id="02-lab-1"] .m02a-reg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;padding:5px 8px;border-radius:6px;border:1.5px solid var(--line);margin-bottom:5px;font:500 .82rem var(--f-display);background:var(--paper)}
+[id="02-lab-1"] .m02a-reg b{font:700 .9rem var(--f-mono)}
+[id="02-lab-1"] .m02a-luz{border-color:var(--accent)!important;background:var(--accent-soft)!important;box-shadow:0 0 0 2px var(--accent)}
+[id="02-lab-1"] .m02a-pc{border-left:5px solid var(--c-apl)!important}
+[id="02-lab-1"] .m02a-error{border-color:var(--warm)!important;background:var(--warm-soft)!important}
+[id="02-lab-1"] .m02a-pant{min-height:3.2em;margin:0;padding:6px 8px;border-radius:6px;background:var(--paper);font:500 .9rem/1.5 var(--f-mono);white-space:pre-wrap}
+[id="02-lab-1"] .m02a-ent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
+[id="02-lab-1"] .m02a-ent label{display:grid;gap:2px;font:600 .74rem var(--f-display);color:var(--muted)}
+[id="02-lab-1"] .m02a-ent input{font:500 .9rem var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box;min-width:0}
+[id="02-lab-1"] .m02a-ent input.m02a-usado{text-decoration:line-through;color:var(--muted)}
+[id="02-lab-1"] .m02a-viaje{font:600 .86rem var(--f-mono);min-height:1.5em;color:var(--accent);margin:8px 0 0}
+[id="02-lab-1"] .readout.texto{display:block;line-height:1.55}
+</style>
+<div class="opciones">
+  <label>Versión del programa<select class="m02a-ver"><option value="bien">El programa correcto</option><option value="orden">SUMAR antes del segundo LEER</option><option value="sinparar">Sin la instrucción PARAR</option></select></label>
+</div>
+<div class="btns" style="margin-top:8px"><button type="button" class="primary m02a-paso">Paso</button><button type="button" class="m02a-todo">Ejecutar hasta el final</button><button type="button" class="m02a-reini">Volver a empezar</button></div>
+<p class="m02a-viaje" aria-live="polite"></p>
+<div class="m02a-maq">
+  <div class="m02a-panel m02a-es">
+    <h4>Entrada y salida</h4>
+    <div class="m02a-ent"><label>Venta 1<input type="text" inputmode="decimal" class="m02a-e1" value="12.50" aria-label="Primera venta de la entrada"></label><label>Venta 2<input type="text" inputmode="decimal" class="m02a-e2" value="3.75" aria-label="Segunda venta de la entrada"></label></div>
+    <h4>Pantalla</h4>
+    <pre class="m02a-pant" aria-label="Pantalla de la computadora de juguete"></pre>
+  </div>
+  <div class="m02a-panel m02a-cpu">
+    <h4>Procesador</h4>
+    <div class="m02a-reg m02a-r-pc">contador de programa <b>0</b></div>
+    <div class="m02a-reg m02a-r-ir">registro de instrucción <b>—</b></div>
+    <div class="m02a-reg m02a-r-acc">acumulador <b>0.00</b></div>
+    <p class="hint" style="margin:6px 0 0">El contador dice en qué celda está la próxima instrucción.</p>
+  </div>
+  <div class="m02a-panel m02a-mem">
+    <h4>Memoria</h4>
+    <ol class="m02a-celdas" start="0"></ol>
+  </div>
+</div>
+<div class="readout texto m02a-out" aria-live="polite"></div></div></section>
+<section><h2>Código fuente, intérprete y compilador: dos formas de llegar a la máquina</h2><div class="prose"><p>Hay un problema. El procesador solo entiende instrucciones como las de la computadora de juguete, escritas como números. Pero tú escribiste <code>print("Tienda Amparo")</code>. Alguien tiene que traducir.</p><p>El texto que escribes en un lenguaje de programación se llama <b>código fuente</b> (<i>source code</i>): la fuente de la que sale todo lo demás. Se guarda en un archivo de texto común; en Python, con la extensión <code>.py</code>. Para que la computadora lo ejecute, hay dos formas de traducirlo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina que Amparo recibe una carta en japonés con instrucciones para preparar un pedido grande. Tiene dos opciones. La primera: llamar a un intérprete que le vaya leyendo la carta en voz alta, frase por frase, en español; Amparo hace cada cosa en cuanto la escucha. La segunda: mandar la carta a un traductor, esperar a que la devuelva traducida completa y recién entonces ponerse a trabajar. Con el intérprete empieza enseguida, pero necesita al intérprete al lado cada vez. Con el traductor espera al principio, pero después tiene la traducción para siempre, y el traductor, al leer todo, le avisa antes de empezar si una frase no tiene sentido.</p></div><div class="prose"><p>Un <b>intérprete</b> (<i>interpreter</i>) es un programa que lee tu código fuente y lo ejecuta, instrucción por instrucción. No produce ningún archivo nuevo: cada vez que quieras correr el programa, necesitas el código fuente y el intérprete. Un <b>compilador</b> (<i>compiler</i>), en cambio, traduce todo el código fuente de una vez, antes de ejecutar nada, y produce un <b>archivo ejecutable</b> (<i>executable</i>): el programa ya traducido al idioma de la máquina. Después, ese archivo se ejecuta solo, sin el compilador y sin el código fuente. Cuando haces doble clic en una aplicación instalada, estás ejecutando un archivo que alguien compiló.</p><p>La diferencia más visible está en los errores. El compilador lee el programa entero antes de ejecutarlo, así que encuentra muchos errores antes de que corra una sola línea. El intérprete descubre un error recién cuando llega a la línea que lo tiene; las anteriores ya se ejecutaron.</p></div><figure class="fig fig-comparacion" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 540" style="min-width:740px" role="img" aria-label="Intérprete frente a compilador. Arriba, el intérprete: el código fuente entra al intérprete, que toma una línea, la ejecuta y vuelve por la siguiente, en un ciclo; la salida aparece de a poco. Se suelen interpretar Python y JavaScript. En el medio, el compilador: el código fuente entra entero al compilador, que lo traduce todo y produce un archivo ejecutable; el ejecutable corre después, por separado, sin el compilador, y da la salida. Se compilan C, Go y Rust. Abajo, el camino de Python: programa.py se traduce entero a bytecode, y aquí aparece un error de sintaxis, sin que corra nada; después la máquina virtual ejecuta el bytecode instrucción por instrucción, y aquí aparece un nombre mal escrito, cuando las líneas anteriores ya corrieron.">
+<defs>
+<marker id="f02d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<text x="20" y="24" class="t t-b k-tra">Intérprete: traduce y ejecuta línea por línea</text>
+<rect x="20" y="38" width="150" height="70" rx="8" class="caja"/>
+<text x="95" y="68" class="t t-b" text-anchor="middle">código fuente</text>
+<text x="95" y="88" class="t t-s t-m" text-anchor="middle">el texto que escribes</text>
+<path d="M172 73H228" class="ln" marker-end="url(#f02d3-a)"/>
+<rect x="230" y="38" width="380" height="70" rx="8" class="c-tra"/>
+<text x="250" y="62" class="t t-b k-tra">intérprete</text>
+<text x="250" y="84" class="t t-s">toma una línea → la ejecuta → vuelve por la</text>
+<text x="250" y="99" class="t t-s">siguiente</text>
+<path d="M560 98C600 98 600 52 560 52" class="ln s-tra" marker-end="url(#f02d3-a)"/>
+<path d="M612 73H688" class="ln" marker-end="url(#f02d3-a)"/>
+<rect x="690" y="38" width="190" height="70" rx="8" class="d-casa"/>
+<text x="785" y="68" class="t t-b k-casa" text-anchor="middle">salida</text>
+<text x="785" y="88" class="t t-s" text-anchor="middle">aparece de a poco</text>
+<text x="20" y="132" class="t t-s t-m">se suelen interpretar: Python, JavaScript · cada vez que corre, hacen falta el código fuente y el intérprete</text>
+
+<path d="M20 152H880" class="ln ln-d"/>
+
+<text x="20" y="182" class="t t-b k-apl">Compilador: traduce todo antes de ejecutar</text>
+<rect x="20" y="196" width="150" height="70" rx="8" class="caja"/>
+<text x="95" y="226" class="t t-b" text-anchor="middle">código fuente</text>
+<text x="95" y="246" class="t t-s t-m" text-anchor="middle">entero</text>
+<path d="M172 231H208" class="ln" marker-end="url(#f02d3-a)"/>
+<rect x="210" y="196" width="180" height="70" rx="8" class="c-apl"/>
+<text x="300" y="226" class="t t-b k-apl" text-anchor="middle">compilador</text>
+<text x="300" y="246" class="t t-s" text-anchor="middle">revisa y traduce todo</text>
+<path d="M392 231H438" class="ln" marker-end="url(#f02d3-a)"/>
+<rect x="440" y="196" width="170" height="70" rx="8" class="c-fis"/>
+<text x="525" y="226" class="t t-b k-fis" text-anchor="middle">ejecutable</text>
+<text x="525" y="246" class="t t-s" text-anchor="middle">idioma de la máquina</text>
+<path d="M612 231H688" class="ln ln-d" marker-end="url(#f02d3-a)"/>
+<text x="650" y="222" class="t t-xs t-m" text-anchor="middle">DESPUÉS</text>
+<rect x="690" y="196" width="190" height="70" rx="8" class="d-casa"/>
+<text x="785" y="226" class="t t-b k-casa" text-anchor="middle">salida</text>
+<text x="785" y="246" class="t t-s" text-anchor="middle">el ejecutable corre solo</text>
+<text x="20" y="290" class="t t-s t-m">se compilan: C, Go, Rust · los errores de escritura se descubren antes de ejecutar nada</text>
+
+<path d="M20 310H880" class="ln ln-d"/>
+
+<text x="20" y="340" class="t t-b">El camino de Python (CPython): un poco de cada uno</text>
+<rect x="20" y="354" width="130" height="66" rx="8" class="caja"/>
+<text x="85" y="384" class="t t-b t-mono" text-anchor="middle">programa.py</text>
+<text x="85" y="404" class="t t-s t-m" text-anchor="middle">código fuente</text>
+<path d="M152 387H178" class="ln" marker-end="url(#f02d3-a)"/>
+<rect x="180" y="354" width="190" height="66" rx="8" class="c-apl"/>
+<text x="275" y="380" class="t t-b k-apl" text-anchor="middle">1. traducir todo</text>
+<text x="275" y="400" class="t t-s" text-anchor="middle">el archivo a bytecode</text>
+<path d="M372 387H398" class="ln" marker-end="url(#f02d3-a)"/>
+<rect x="400" y="354" width="110" height="66" rx="8" class="c-fis"/>
+<text x="455" y="384" class="t t-b k-fis" text-anchor="middle">bytecode</text>
+<text x="455" y="404" class="t t-s t-mono" text-anchor="middle">.pyc</text>
+<path d="M512 387H538" class="ln" marker-end="url(#f02d3-a)"/>
+<rect x="540" y="354" width="190" height="66" rx="8" class="c-tra"/>
+<text x="635" y="380" class="t t-b k-tra" text-anchor="middle">2. máquina virtual</text>
+<text x="635" y="400" class="t t-s" text-anchor="middle">ejecuta una a una</text>
+<path d="M732 387H758" class="ln" marker-end="url(#f02d3-a)"/>
+<rect x="760" y="354" width="120" height="66" rx="8" class="d-casa"/>
+<text x="820" y="392" class="t t-b k-casa" text-anchor="middle">salida</text>
+
+<path d="M275 422V450" class="ln s-warm"/>
+<text x="275" y="468" class="t t-s t-b k-warm" text-anchor="middle">aquí aparece un SyntaxError:</text>
+<text x="275" y="484" class="t t-s" text-anchor="middle">no se ejecuta ninguna línea</text>
+<path d="M635 422V450" class="ln s-warm"/>
+<text x="635" y="468" class="t t-s t-b k-warm" text-anchor="middle">aquí aparece un NameError:</text>
+<text x="635" y="484" class="t t-s" text-anchor="middle">las líneas anteriores ya corrieron</text>
+<text x="20" y="524" class="t t-s t-m">el bytecode no es el idioma del procesador: es el de un procesador imaginario, que simula la máquina virtual</text>
+</svg></div><figcaption><b>Intérprete frente a compilador.</b> Dos franjas. Arriba, el intérprete: el código fuente entra al intérprete, que toma una línea, la ejecuta y vuelve por la siguiente, en un ciclo; la salida aparece de a poco. Abajo, el compilador: el código fuente entra entero al compilador, que produce un archivo ejecutable; el ejecutable corre después, por separado, y da la salida. Debajo de cada franja, ejemplos de lenguajes: C, Go y Rust se compilan; Python y JavaScript se interpretan. Al pie, el camino de Python: el código fuente se traduce entero a bytecode y una máquina virtual lo ejecuta instrucción por instrucción.</figcaption></figure><div class="prose"><p>Lenguajes como C, Go y Rust se compilan. Python y JavaScript se suelen llamar interpretados. Pero la línea entre los dos no es tan nítida. El intérprete de Python que se descarga de python.org, que se llama CPython, trabaja en dos tiempos. Primero traduce el archivo entero a <b>bytecode</b> (<i>bytecode</i>, código de bytes): instrucciones simples, parecidas a las de la computadora de juguete, que no son las del procesador sino las de un procesador imaginario. Después, una <b>máquina virtual</b> (<i>virtual machine</i>), que es un programa, ejecuta ese bytecode instrucción por instrucción. Los navegadores hacen algo parecido con JavaScript, e incluso lo compilan al idioma de la máquina mientras lo ejecutan, para que corra más rápido.</p><p>¿Y eso importa? Sí, porque explica cuándo se entera Python de cada error. En la primera traducción, Python revisa que todo el archivo esté bien escrito. Si encuentra un error de sintaxis, como un paréntesis sin cerrar, se detiene sin ejecutar nada, como un compilador. Pero otros errores, como un nombre mal escrito, solo aparecen al ejecutar la línea que lo tiene, como en un intérprete. Mira este programa, el de las dos ventas en cinco líneas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">print("Abriendo la caja")</span>
+<span class="ln">print("Venta 1: 12,50 USD")</span>
+<span class="ln">print("Venta 2: 3,75 USD")</span>
+<span class="ln">print("Total:", 12.50 + 3.75)</span>
+<span class="ln">print("Caja cerrada")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Si a la línea 4 le falta el paréntesis de cierre, Python no muestra nada de la tienda, ni siquiera «Abriendo la caja»:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">  File "programa.py", line 4</span>
+<span class="ln">    print("Total:", 12.50 + 3.75</span>
+<span class="ln">         ^</span>
+<span class="ln">SyntaxError: '(' was never closed</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Si en la línea 4 dice <code>prnt</code> en lugar de <code>print</code>, Python ejecuta las tres primeras líneas y se detiene en la cuarta:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Abriendo la caja</span>
+<span class="ln">Venta 1: 12,50 USD</span>
+<span class="ln">Venta 2: 3,75 USD</span>
+<span class="ln">Traceback (most recent call last):</span>
+<span class="ln">  File "programa.py", line 4, in &lt;module&gt;</span>
+<span class="ln">    prnt("Total:", 12.50 + 3.75)</span>
+<span class="ln">    ^^^^</span>
+<span class="ln">NameError: name 'prnt' is not defined. Did you mean: 'print'?</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Un <b>error de nombre</b> (<code>NameError</code>) significa que Python no conoce esa palabra. <code>prnt</code> está bien escrito como palabra suelta, así que pasa la traducción; el problema aparece al buscar qué es <code>prnt</code> para ejecutarlo. Python, además, sugiere lo que quizás quisiste decir: <i>Did you mean: 'print'?</i>, «¿quisiste decir print?». El capítulo 12 trata las familias de errores a fondo.</p><p>El laboratorio pone las dos formas de traducir lado a lado, con el mismo programa y el mismo error en la línea 4, y al final te deja comprobar qué hace Python de verdad.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Intérprete frente a compilador: el mismo programa con un error en la línea 4, y en qué momento se entera cada uno</h3></div><p class="hint">Elige el programa: sin errores, con un paréntesis que falta en la línea 4 o con <code>prnt</code> en la línea 4. Pulsa «Paso» y mira avanzar a los dos al mismo tiempo: el intérprete ejecuta una línea por paso; el compilador primero revisa todo y solo después ejecuta. La lectura cuenta cuántas líneas alcanzó a ejecutar cada uno antes de enterarse del error. El intérprete y el compilador del laboratorio son simulaciones. El botón «Comprobar con Python» corre el mismo programa en el Python de verdad.</p><style>
+[id="02-lab-2"] .m02b-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;align-items:start;margin-top:10px}
+[id="02-lab-2"] .m02b-panel{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);min-width:0}
+[id="02-lab-2"] .m02b-int{border-color:var(--c-tra)}
+[id="02-lab-2"] .m02b-com{border-color:var(--c-apl)}
+[id="02-lab-2"] .m02b-panel h4{margin:0 0 2px;font:700 .8rem var(--f-display)}
+[id="02-lab-2"] .m02b-panel .hint{margin:0 0 6px;font-size:.78rem}
+[id="02-lab-2"] .m02b-cod{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+[id="02-lab-2"] .m02b-cod li{display:grid;grid-template-columns:1.4em 1.4em minmax(0,1fr);gap:4px;align-items:center;padding:2px 6px;border-radius:5px;font:500 .78rem var(--f-mono);background:var(--paper);border:1.5px solid transparent}
+[id="02-lab-2"] .m02b-cod li code{background:none;padding:0;font-size:inherit;white-space:pre;overflow:hidden;text-overflow:ellipsis}
+[id="02-lab-2"] .m02b-cod li .m02b-n{color:var(--muted)}
+[id="02-lab-2"] .m02b-cod li.m02b-rev{border-color:var(--c-apl)}
+[id="02-lab-2"] .m02b-cod li.m02b-ej{border-color:var(--c-tra);background:var(--c-tra-s)}
+[id="02-lab-2"] .m02b-cod li.m02b-mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="02-lab-2"] .m02b-sal{margin:6px 0 0;padding:6px 8px;border-radius:6px;background:var(--paper);font:500 .8rem/1.45 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;min-height:2.9em}
+[id="02-lab-2"] .m02b-sal .m02b-e{color:var(--warm);display:block}
+[id="02-lab-2"] .m02b-estado{font:600 .8rem var(--f-display);margin:6px 0 0;color:var(--muted)}
+[id="02-lab-2"] .m02b-py{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+[id="02-lab-2"] .readout.texto{display:block;line-height:1.55}
+</style>
+<div class="opciones">
+  <label>El programa<select class="m02b-ver"><option value="bien">Sin errores</option><option value="sintaxis">Línea 4: falta el paréntesis de cierre</option><option value="nombre">Línea 4: prnt en lugar de print</option></select></label>
+</div>
+<div class="btns" style="margin-top:8px"><button type="button" class="primary m02b-paso">Paso</button><button type="button" class="m02b-todo">Hasta el final</button><button type="button" class="m02b-reini">Volver a empezar</button></div>
+<div class="m02b-cols">
+  <div class="m02b-panel m02b-int">
+    <h4>Intérprete (simulado)</h4>
+    <p class="hint">lee una línea y la ejecuta, una por paso</p>
+    <ol class="m02b-cod m02b-cod-i"></ol>
+    <pre class="m02b-sal m02b-sal-i" aria-label="Salida del intérprete"></pre>
+    <p class="m02b-estado m02b-est-i"></p>
+  </div>
+  <div class="m02b-panel m02b-com">
+    <h4>Compilador (simulado)</h4>
+    <p class="hint">primero revisa todo; si no hay errores, después ejecuta</p>
+    <ol class="m02b-cod m02b-cod-c"></ol>
+    <pre class="m02b-sal m02b-sal-c" aria-label="Salida del programa compilado"></pre>
+    <p class="m02b-estado m02b-est-c"></p>
+  </div>
+</div>
+<div class="readout texto m02b-out" aria-live="polite"></div>
+<div class="m02b-py">
+  <div class="btns"><button type="button" class="m02b-real">Comprobar con Python</button><span class="hint m02b-cargando" aria-live="polite"></span></div>
+  <pre class="m02b-sal m02b-sal-py" hidden aria-label="Salida de Python"></pre>
+  <div class="readout texto m02b-out-py" aria-live="polite" hidden></div>
+</div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Pídele a Python que traduzca sin ejecutar</h3></div><p>Vas a usar <code>py_compile</code>, una herramienta que trae Python, para hacer solo la primera traducción, sin ejecutar el programa. Necesitas Python 3.11 o más nuevo y el proyecto <code>caja-tienda</code> descomprimido; abre una terminal en la carpeta <code>caja-tienda</code>, como en la práctica del capítulo 1.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py cap02_como_se_ejecuta/02_error_de_sintaxis.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py -m py_compile cap02_como_se_ejecuta/02_error_de_sintaxis.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py cap02_como_se_ejecuta/03_error_de_nombre.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py -m py_compile cap02_como_se_ejecuta/03_error_de_nombre.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cap02_como_se_ejecuta/02_error_de_sintaxis.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m py_compile cap02_como_se_ejecuta/02_error_de_sintaxis.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 cap02_como_se_ejecuta/03_error_de_nombre.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m py_compile cap02_como_se_ejecuta/03_error_de_nombre.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre los cuatro comandos, uno por uno, y anota qué muestra cada uno.</span></li><li><span>Abre la carpeta <code>cap02_como_se_ejecuta</code> en el explorador de archivos y busca una carpeta nueva, <code>__pycache__</code>.</span></li></ol><p><b>Qué observar:</b> el programa con el paréntesis que falta da el mismo <code>SyntaxError</code> cuando lo corres y cuando solo lo traduces, sin ejecutar ninguna línea: el error se encuentra en la traducción. El programa con <code>prnt</code>, al correrlo, muestra tres líneas y después el <code>NameError</code>; al traducirlo, no muestra nada, porque para la traducción <code>prnt</code> es un nombre como cualquier otro. Dentro de <code>__pycache__</code> quedó un archivo que termina en <code>.pyc</code>: es el bytecode de <code>03_error_de_nombre.py</code>, la traducción que la máquina virtual ejecutaría. Del programa con el error de sintaxis no hay <code>.pyc</code>, porque la traducción falló. Puedes borrar la carpeta <code>__pycache__</code> sin problema: Python la vuelve a crear cuando la necesita.</p></div><div class="prose"><h3>En otros lenguajes</h3><p>En JavaScript pasa lo mismo que en Python. Si el programa de cinco líneas, escrito con <code>console.log</code>, tiene un paréntesis sin cerrar en la línea 4, Node.js (el programa que ejecuta JavaScript fuera del navegador) responde <code>SyntaxError: missing ) after argument list</code> sin mostrar nada. Si la línea 4 dice <code>consle.log</code>, muestra las tres primeras líneas y después <code>ReferenceError: consle is not defined</code>. Go, en cambio, es un lenguaje compilado: con <code>prnt</code> en la línea 4, el compilador se niega a producir el ejecutable y avisa <code>undefined: prnt</code> antes de ejecutar nada. En Go, los dos errores se descubren antes de correr el programa.</p></div></section>
+<section><h2>Una instrucción a la vez: el programa como una secuencia que avanza</h2><div class="prose"><p>Volvamos a la computadora de juguete. Cada paso del laboratorio tenía dos tiempos: buscar la instrucción en la memoria y ejecutarla. Un procesador real hace eso mismo, una y otra vez, mientras la computadora está encendida. Se llama el <b>ciclo de instrucción</b> (<i>instruction cycle</i>), y tiene tres tiempos:</p><ol class="steps"><li><span><b>Buscar</b> (<i>fetch</i>): el procesador mira el contador de programa, va a esa celda de la memoria, copia la instrucción a su registro de instrucción y le suma uno al contador, para que apunte a la siguiente.</span></li><li><span><b>Decodificar</b> (<i>decode</i>): el procesador mira qué instrucción es y qué necesita: sumar, copiar, leer de la entrada.</span></li><li><span><b>Ejecutar</b> (<i>execute</i>): la hace. Puede mover un dato de la memoria a un registro, hacer una cuenta, mandar algo a la salida o cambiar el contador de programa.</span></li></ol></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en alguien que sigue una receta con el dedo sobre el papel. Lee el paso donde está el dedo, entiende qué pide, lo hace y baja el dedo al paso siguiente. Nunca hace dos pasos a la vez y nunca se salta uno, salvo que la receta lo diga: «si la masa está muy seca, vuelve al paso 3». El dedo es el contador de programa.</p></div><figure class="fig fig-flujo" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:720px" role="img" aria-label="El ciclo de instrucción. A la izquierda, tres cajas en círculo unidas por flechas que vuelven a empezar: buscar, decodificar y ejecutar. A la derecha, la memoria de la computadora de juguete con sus ocho celdas: LEER 6, LEER 7, CARGAR 6, SUMAR 7, MOSTRAR, PARAR, y los datos 12.50 y 3.75. El contador de programa apunta a la celda 2. Debajo, una nota por cada tiempo: buscar copia la instrucción de la celda 2, CARGAR 6, y pasa el contador a 3; decodificar descubre que hay que copiar la celda 6 al acumulador; ejecutar copia 12.50 al acumulador. A la derecha de la memoria, una flecha punteada salta hacia atrás, con la nota: una instrucción de salto cambia el contador, y así se decide y se repite, en los capítulos 4 y 5.">
+<defs><marker id="f02d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+<marker id="f02d4-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<rect x="130" y="30" width="170" height="64" rx="12" class="c-apl"/>
+<text x="215" y="58" class="t t-b k-apl" text-anchor="middle">1. Buscar</text>
+<text x="215" y="78" class="t t-s t-m" text-anchor="middle">fetch</text>
+<rect x="250" y="190" width="170" height="64" rx="12" class="c-tra"/>
+<text x="335" y="218" class="t t-b k-tra" text-anchor="middle">2. Decodificar</text>
+<text x="335" y="238" class="t t-s t-m" text-anchor="middle">decode</text>
+<rect x="10" y="190" width="170" height="64" rx="12" class="c-red"/>
+<text x="95" y="218" class="t t-b k-red" text-anchor="middle">3. Ejecutar</text>
+<text x="95" y="238" class="t t-s t-m" text-anchor="middle">execute</text>
+<path d="M290 96C330 120 340 150 338 186" class="ln" marker-end="url(#f02d4-a)"/>
+<path d="M248 222H184" class="ln" marker-end="url(#f02d4-a)"/>
+<path d="M92 186C90 150 100 120 138 96" class="ln" marker-end="url(#f02d4-a)"/>
+<text x="215" y="150" class="t t-s t-m" text-anchor="middle">sin parar, mientras</text>
+<text x="215" y="166" class="t t-s t-m" text-anchor="middle">la computadora está encendida</text>
+<text x="690" y="24" class="t t-xs t-m" text-anchor="middle">MEMORIA</text>
+<rect x="620" y="34" width="150" height="30" rx="4" class="caja"/>
+<text x="632" y="54" class="t t-s t-m t-mono">0</text>
+<text x="656" y="54" class="t t-mono">LEER 6</text>
+<rect x="620" y="68" width="150" height="30" rx="4" class="caja"/>
+<text x="632" y="88" class="t t-s t-m t-mono">1</text>
+<text x="656" y="88" class="t t-mono">LEER 7</text>
+<rect x="620" y="102" width="150" height="30" rx="4" class="c-apl"/>
+<text x="632" y="122" class="t t-s t-m t-mono">2</text>
+<text x="656" y="122" class="t t-mono t-b">CARGAR 6</text>
+<rect x="620" y="136" width="150" height="30" rx="4" class="caja"/>
+<text x="632" y="156" class="t t-s t-m t-mono">3</text>
+<text x="656" y="156" class="t t-mono">SUMAR 7</text>
+<rect x="620" y="170" width="150" height="30" rx="4" class="caja"/>
+<text x="632" y="190" class="t t-s t-m t-mono">4</text>
+<text x="656" y="190" class="t t-mono">MOSTRAR</text>
+<rect x="620" y="204" width="150" height="30" rx="4" class="caja"/>
+<text x="632" y="224" class="t t-s t-m t-mono">5</text>
+<text x="656" y="224" class="t t-mono">PARAR</text>
+<rect x="620" y="238" width="150" height="30" rx="4" class="c-fis"/>
+<text x="632" y="258" class="t t-s t-m t-mono">6</text>
+<text x="656" y="258" class="t t-mono">12.50</text>
+<rect x="620" y="272" width="150" height="30" rx="4" class="c-fis"/>
+<text x="632" y="292" class="t t-s t-m t-mono">7</text>
+<text x="656" y="292" class="t t-mono">3.75</text>
+<rect x="440" y="96" width="140" height="50" rx="8" class="c-apl"/>
+<text x="510" y="116" class="t t-s t-b k-apl" text-anchor="middle">contador de programa</text>
+<text x="510" y="137" class="t t-mono t-b" text-anchor="middle">2 → 3</text>
+<path d="M582 121H616" class="ln s-apl" marker-end="url(#f02d4-b)"/>
+<rect x="440" y="170" width="140" height="50" rx="8" class="c-red"/>
+<text x="510" y="190" class="t t-s t-b k-red" text-anchor="middle">acumulador</text>
+<text x="510" y="211" class="t t-mono t-b" text-anchor="middle">12.50</text>
+<path d="M772 202C840 202 840 82 776 82" class="ln ln-d s-warm" marker-end="url(#f02d4-a)"/>
+<text x="842" y="130" class="t t-s t-b k-warm">salto</text>
+<text x="20" y="330" class="t t-s"><tspan class="t-b">1. Buscar:</tspan> copia la instrucción de la celda 2 (CARGAR 6) y pasa el contador a 3.</text>
+<text x="20" y="352" class="t t-s"><tspan class="t-b">2. Decodificar:</tspan> descubre que hay que copiar la celda 6 al acumulador.</text>
+<text x="20" y="374" class="t t-s"><tspan class="t-b">3. Ejecutar:</tspan> copia 12.50 de la celda 6 al acumulador. Vuelve a buscar, ahora en la celda 3.</text>
+<text x="20" y="414" class="t t-s"><tspan class="t-b k-warm">Un salto</tspan> cambia el contador a otra celda, adelante o atrás: así se decide (capítulo 4) y se repite (capítulo 5).</text>
+</svg></div><figcaption><b>El ciclo de instrucción.</b> Tres cajas en círculo: buscar, decodificar y ejecutar, unidas por flechas que vuelven a empezar. Al lado, la memoria de la computadora de juguete con sus ocho celdas y, apuntando a la celda 2, una flecha que sale del contador de programa. Debajo, una nota por cada tiempo: buscar copia la instrucción de la celda 2 (CARGAR 6) y pasa el contador a 3; decodificar descubre que hay que copiar la celda 6 al acumulador; ejecutar copia el 12.50. A la derecha de la memoria, una flecha punteada que salta hacia atrás, con la nota «un salto cambia el contador a otra celda: así se decide (capítulo 4) y se repite (capítulo 5)».</figcaption></figure><div class="prose"><p>De ahí sale la idea más importante del capítulo, y el patrón que te llevas: un programa es una secuencia de instrucciones que se ejecutan una a la vez, en orden, al pie de la letra. La computadora no mira el programa entero para entender qué quisiste hacer. No sabe que es una caja de una tienda. Solo sabe cuál es la próxima instrucción.</p><p>Lo mismo pasa con Python, un nivel más arriba. Cada línea de tu programa se convierte en varias instrucciones de bytecode, y cada instrucción de bytecode en muchas del procesador, pero desde tu punto de vista Python ejecuta tus líneas una a la vez, de arriba hacia abajo. Por eso, en el laboratorio del capítulo 1, cambiar el orden de las líneas cambió el orden de la salida.</p><p>¿Y si las instrucciones solo avanzan, cómo hace un programa para decidir o para repetir? Con instrucciones especiales que cambian el contador de programa: en lugar de pasar a la siguiente, saltan a otra. Un salto hacia adelante, si se cumple una condición, sirve para saltear un paso; eso es una decisión, y es el tema del capítulo 4. Un salto hacia atrás sirve para repetir pasos; eso es un bucle, y es el tema del capítulo 5. El resto del curso está hecho de esa idea simple.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira el programa avanzar en Python Tutor</h3></div><p>Python Tutor es un sitio público y gratuito que ejecuta programas de Python paso a paso y dibuja lo que pasa. No pide registrarse. Vas a mirar cómo avanza el programa de cinco líneas.</p><ol class="steps"><li><span>Abre pythontutor.com y elige la opción para visualizar código de Python (<i>Visualize Python code</i>).</span></li><li><span>Escribe o pega el programa de cinco líneas de esta sección, el que no tiene errores.</span></li><li><span>Pulsa <i>Visualize Execution</i>. Aparecen el código con dos flechas a la izquierda y, a la derecha, la salida.</span></li><li><span>Pulsa <i>Next</i> una vez por línea y mira qué aparece en la salida (<i>Print output</i>) con cada paso.</span></li><li><span>Pulsa <i>Edit this code</i>, cambia <code>print</code> por <code>prnt</code> en la línea 4 y vuelve a visualizar. Avanza hasta el final.</span></li></ol><p><b>Qué observar:</b> la flecha roja marca la próxima línea que se va a ejecutar, y la verde clara, la que se acaba de ejecutar: es el contador de programa de Python. Cada <i>Next</i> agrega una línea a la salida, nunca dos. Con <code>prnt</code>, las tres primeras líneas se ejecutan bien y en el cuarto paso aparece el <code>NameError</code>; la línea 5 nunca se ejecuta. En el capítulo 6 vas a usar esta forma de mirar un programa, la traza, para encontrar errores.</p></div></section>
+<section><h2>El entorno de programación: editor, consola y dónde corre cada cosa</h2><div class="prose"><p>Para programar hacen falta tres cosas: un lugar donde escribir el código, un programa que lo ejecute y un lugar donde ver el resultado. Ese conjunto se llama el <b>entorno de programación</b> (<i>programming environment</i>).</p></div><div class="analogia"><b>Imagínalo así</b><p>Una cocina tiene una mesada donde se prepara todo, un horno que cocina y una ventanita por donde salen los platos. Puedes tenerlo todo en una cocina profesional de un solo bloque, o una mesa por un lado y un horno por otro. La comida es la misma; cambia la comodidad.</p></div><div class="prose"><p>Las piezas del entorno son estas:</p><ul><li>El <b>editor de código</b> (<i>code editor</i>) es donde escribes el código fuente y lo guardas en un archivo <code>.py</code>. Sirve cualquier editor de texto plano, hasta el Bloc de notas, pero un editor de código colorea las palabras del lenguaje, numera las líneas y marca algunos errores mientras escribes. El más usado hoy es Visual Studio Code, gratuito.</li><li>El <b>intérprete</b> es el programa <code>python</code> (en Windows también <code>py</code>, y en macOS y Linux, <code>python3</code>), que lee el archivo y lo ejecuta.</li><li>La <b>consola</b> (<i>console</i>), también llamada terminal, es la ventana de texto donde escribes la orden para ejecutar el programa y donde aparece lo que muestra <code>print</code>. Ahí también llegan los mensajes de error.</li></ul><p>Hay una forma más de usar Python: el <b>intérprete interactivo</b> (<i>interactive interpreter</i>, o REPL, de <i>read-eval-print loop</i>, el ciclo de leer, evaluar y mostrar). Si escribes <code>python</code> en la consola sin el nombre de un archivo, Python muestra el signo <code>&gt;&gt;&gt;</code> y espera. Escribes una línea, pulsas Enter y te responde enseguida. Es ideal para probar algo rápido, como una cuenta. Lo que escribes ahí no se guarda en ningún archivo.</p><p>Muchos programadores usan un <b>entorno de desarrollo integrado</b> (<i>integrated development environment</i>, IDE): un solo programa que junta el editor, la consola y otras herramientas, como el depurador, que ejecuta paso a paso. Python trae uno sencillo, IDLE. Thonny es otro, gratuito y pensado para quien empieza. Visual Studio Code, con su extensión de Python, funciona casi como un IDE.</p></div><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:720px" role="img" aria-label="El entorno de programación y dónde corre cada cosa. Arriba, en tu computadora: el editor, donde escribes y guardas 03_dos_ventas.py; el archivo, que queda en el almacenamiento; el intérprete python, que lo lee y lo ejecuta; y la consola, donde aparece Total: 16.25 USD. Abajo, en esta página: el editor del laboratorio, el navegador, que descargó Pyodide y ejecuta el código, y la caja de salida. Una nota: el código no viaja a ningún servidor; Python corre dentro de tu navegador.">
+<defs><marker id="f02d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="10" y="14" width="880" height="176" rx="12" class="d-sis"/>
+<text x="26" y="38" class="t t-xs t-b k-sis">EN TU COMPUTADORA</text>
+<rect x="26" y="54" width="190" height="116" rx="8" class="caja"/>
+<text x="121" y="80" class="t t-b " text-anchor="middle">editor</text>
+<text x="121" y="102" class="t t-s" text-anchor="middle">VS Code, Thonny o IDLE</text>
+<text x="121" y="119" class="t t-s" text-anchor="middle">escribes y guardas</text>
+<text x="121" y="136" class="t t-s t-mono" text-anchor="middle">03_dos_ventas.py</text>
+<rect x="246" y="54" width="190" height="116" rx="8" class="c-fis"/>
+<text x="341" y="80" class="t t-b k-fis" text-anchor="middle">archivo .py</text>
+<text x="341" y="102" class="t t-s" text-anchor="middle">queda en el</text>
+<text x="341" y="119" class="t t-s" text-anchor="middle">almacenamiento</text>
+<rect x="466" y="54" width="190" height="116" rx="8" class="c-apl"/>
+<text x="561" y="80" class="t t-b k-apl" text-anchor="middle">intérprete</text>
+<text x="561" y="102" class="t t-s t-mono" text-anchor="middle">python, py o python3</text>
+<text x="561" y="119" class="t t-s" text-anchor="middle">lo lee y lo ejecuta</text>
+<rect x="686" y="54" width="190" height="116" rx="8" class="caja"/>
+<text x="781" y="80" class="t t-b " text-anchor="middle">consola</text>
+<text x="781" y="102" class="t t-s" text-anchor="middle">lo que muestra print</text>
+<text x="781" y="119" class="t t-s" text-anchor="middle">y los errores:</text>
+<text x="781" y="136" class="t t-s t-mono" text-anchor="middle">Total: 16.25 USD</text>
+<path d="M218 112H244" class="ln" marker-end="url(#f02d5-a)"/>
+<path d="M438 112H464" class="ln" marker-end="url(#f02d5-a)"/>
+<path d="M658 112H684" class="ln" marker-end="url(#f02d5-a)"/>
+<rect x="10" y="210" width="880" height="176" rx="12" class="d-inet"/>
+<text x="26" y="234" class="t t-xs t-b k-inet">EN ESTA PÁGINA</text>
+<rect x="26" y="250" width="250" height="116" rx="8" class="caja"/>
+<text x="151" y="276" class="t t-b " text-anchor="middle">editor del laboratorio</text>
+<text x="151" y="298" class="t t-s" text-anchor="middle">escribes y pulsas «Ejecutar»</text>
+<text x="151" y="315" class="t t-s" text-anchor="middle">el archivo se llama</text>
+<text x="151" y="332" class="t t-s t-mono" text-anchor="middle">programa.py</text>
+<rect x="316" y="250" width="270" height="116" rx="8" class="c-apl"/>
+<text x="451" y="276" class="t t-b k-apl" text-anchor="middle">tu navegador</text>
+<text x="451" y="298" class="t t-s" text-anchor="middle">descargó Pyodide la primera vez</text>
+<text x="451" y="315" class="t t-s" text-anchor="middle">y ejecuta el código ahí mismo,</text>
+<text x="451" y="332" class="t t-s" text-anchor="middle">dentro de la pestaña</text>
+<rect x="626" y="250" width="250" height="116" rx="8" class="caja"/>
+<text x="751" y="276" class="t t-b " text-anchor="middle">caja de salida</text>
+<text x="751" y="298" class="t t-s" text-anchor="middle">lo que muestra print</text>
+<text x="751" y="315" class="t t-s" text-anchor="middle">y los errores</text>
+<path d="M278 308H312" class="ln" marker-end="url(#f02d5-a)"/>
+<path d="M588 308H622" class="ln" marker-end="url(#f02d5-a)"/>
+<text x="876" y="234" class="t t-s t-b k-inet" text-anchor="end">el código no viaja a ningún servidor</text>
+</svg></div><figcaption><b>El entorno de programación y dónde corre cada cosa.</b> Dos franjas. Arriba, «en tu computadora»: el editor, donde escribes y guardas <code>03_dos_ventas.py</code>; el archivo, en el almacenamiento; el intérprete <code>python</code>, que lo lee y lo ejecuta; y la consola, donde aparece <code>Total: 16.25 USD</code>. Abajo, «en esta página»: el editor del laboratorio, el navegador, que descargó Pyodide, y la caja de salida. Una nota en la franja de abajo: el código no viaja a ningún servidor; Python corre dentro de tu navegador.</figcaption></figure><div class="prose"><p>¿Y en las páginas de este curso, dónde corre Python? En tu navegador. La primera vez que pulsas «Ejecutar», la página descarga Pyodide, un Python completo preparado para funcionar dentro de un navegador. Por eso tarda unos segundos la primera vez y después responde enseguida. Tu código no viaja a ningún servidor: lo traduce y lo ejecuta tu propia computadora, dentro de la pestaña. En el editor de la página, tu programa se llama <code>programa.py</code>, y ese es el nombre que verás en los mensajes de error.</p><p>En el trabajo, el mismo código puede correr en lugares muy distintos: en la computadora de quien lo escribe, mientras lo prueba; en un servidor de la empresa o en la nube, donde atiende a miles de personas; en el teléfono de una clienta, o en el navegador, como aquí. Las cuatro piezas son las mismas en todos; cambia el tamaño.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Usa Python como calculadora en el intérprete interactivo</h3></div><p>Vas a abrir el intérprete interactivo, hacer unas cuentas de la tienda y salir. Necesitas Python instalado. Abre una terminal en cualquier carpeta.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Aparece un saludo con la versión de Python y el signo <code>&gt;&gt;&gt;</code>. Escribe estas líneas, una por vez, y pulsa Enter después de cada una:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">12.50 + 3.75</span>
+<span class="ln">print("Total:", 12.50 + 3.75)</span>
+<span class="ln">0.25 * 4</span>
+<span class="ln">prnt("hola")</span>
+<span class="ln">exit()</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Con la última, <code>exit()</code>, sales del intérprete y vuelves a la consola.</span></li></ol><p><b>Qué observar:</b> en el intérprete no hace falta <code>print</code> para ver una cuenta: escribes <code>12.50 + 3.75</code> y responde <code>16.25</code>. Con <code>print</code>, muestra la línea completa, <code>Total: 16.25</code>. <code>0.25 * 4</code> da <code>1.0</code>, el precio de cuatro panes; el asterisco es el signo de multiplicar. <code>prnt("hola")</code> da el mismo <code>NameError</code> del laboratorio, pero el intérprete no se cierra: sigue esperando la próxima línea. Nada de lo que escribiste quedó guardado: para eso están los archivos <code>.py</code>.</p></div><div class="ml"><b>En la práctica</b><p><b>«En mi computadora funciona».</b> Es una frase famosa entre programadores, y tiene que ver con este capítulo. Un programa no corre solo: corre en un entorno, con una versión del intérprete, un sistema operativo y unos archivos alrededor. Si el programa funciona en la computadora de quien lo escribió y falla en la de otra persona, casi siempre la diferencia está en el entorno: otra versión de Python, un archivo que no está, una carpeta distinta. Por eso los equipos de software escriben qué versión necesita cada programa, como hace este curso al pedir Python 3.11 o más nuevo, y usan herramientas que arman el mismo entorno en todas las máquinas. El curso de <a href="https://aaramirez.github.io/programacion-python/temario.html" target="_blank" rel="noopener">Programación en Python</a> enseña a armar ese entorno con los entornos virtuales.</p></div></section>
+<section><h2>La arquitectura a fondo está en Arquitectura del computador, y la terminal en Línea de comandos y PowerShell</h2><div class="prose"><p>Este capítulo simplificó a propósito. Una computadora real tiene varios niveles de memoria, procesadores con varios núcleos que ejecutan instrucciones al mismo tiempo y un sistema operativo que reparte el procesador entre muchos programas. Para escribir buenos programas en cualquier lenguaje no hace falta más que las cuatro piezas y el ciclo de instrucción. Si quieres ver cómo está hecho un procesador por dentro, cómo se guardan los números en binario, qué es la memoria caché o cómo se escribe en ensamblador, el curso <a href="https://aaramirez.github.io/arquitectura-del-computador/temario.html" target="_blank" rel="noopener">Arquitectura del computador</a> lo explica a fondo.</p><p>Tampoco hace falta dominar la terminal para seguir este curso: todo se puede hacer en los editores de las páginas, y las prácticas de terminal dan cada comando listo para copiar. Si quieres moverte con soltura entre carpetas, ejecutar programas y automatizar tareas desde la consola, en Windows, macOS o Linux, el curso <a href="https://aaramirez.github.io/linea-de-comandos/temario.html" target="_blank" rel="noopener">Línea de comandos y PowerShell</a> empieza desde cero. Y cómo trabaja un compilador por dentro, del texto al ejecutable, es el tema del curso <a href="https://aaramirez.github.io/compiladores/temario.html" target="_blank" rel="noopener">Compiladores</a>.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Un programa es una secuencia de instrucciones que la computadora sigue al pie de la letra.</b> La computadora tiene cuatro piezas: el procesador, que ejecuta; la memoria, rápida y volátil, donde están el programa y sus datos mientras corre; el almacenamiento, donde los archivos duran, y la entrada y la salida, que la comunican con el mundo. Casi cualquier programa se piensa como entrada, proceso y salida. El procesador repite sin parar el ciclo de buscar, decodificar y ejecutar, guiado por el contador de programa, y solo los saltos lo hacen cambiar de camino. El código fuente se traduce de dos formas: el compilador traduce todo antes de ejecutar y produce un ejecutable; el intérprete ejecuta línea por línea. Python está en el medio: traduce el archivo entero a bytecode, así que un error de sintaxis frena todo, y después lo ejecuta línea por línea, así que un nombre mal escrito aparece recién al llegar a su línea. El entorno de programación junta el editor, el intérprete y la consola; en esta página, Python corre dentro de tu navegador. En el capítulo siguiente, la caja de Amparo empieza a guardar sus ventas con nombre: las variables.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>Escribes un documento, se corta la luz y pierdes lo último que escribiste. ¿En qué pieza de la computadora estaba y por qué se perdió?</summary><p>Estaba en la memoria, que es volátil: se borra al apagarse la computadora. Lo que ya habías guardado estaba en el almacenamiento, que no se borra.</p></details><details><summary>¿Cuáles son la entrada, el proceso y la salida de la caja de Amparo?</summary><p>La entrada son los montos de las ventas; el proceso es la suma; la salida es el total que aparece en la pantalla.</p></details><details><summary>¿Para qué sirve el contador de programa?</summary><p>Dice en qué celda de la memoria está la próxima instrucción. Después de buscarla, el procesador le suma uno; una instrucción de salto lo cambia a otra celda.</p></details><details><summary>¿Qué diferencia hay entre un compilador y un intérprete?</summary><p>El compilador traduce todo el código fuente antes de ejecutar y produce un archivo ejecutable que corre solo. El intérprete lee el código y lo ejecuta instrucción por instrucción, sin producir un ejecutable.</p></details><details><summary>Un programa de Python tiene un error de sintaxis en la línea 4. ¿Cuántas líneas ejecuta antes de mostrar el error? ¿Y si el error es un nombre mal escrito?</summary><p>Con el error de sintaxis, ninguna: Python traduce el archivo entero a bytecode antes de ejecutar y la traducción falla. Con el nombre mal escrito, ejecuta las líneas 1 a 3 y se detiene en la 4, porque los nombres se buscan al ejecutar.</p></details><details><summary>¿Dónde corre el Python de los editores de esta página?</summary><p>En tu navegador. La página descarga Pyodide y ejecuta el código en tu computadora, sin mandarlo a un servidor.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué significa que un procesador funcione a 3 GHz, y por qué esa cifra sola no dice qué tan rápido es?<small>Pista: busca «frecuencia de reloj» y «instrucciones por ciclo».</small></li><li>¿Qué es la arquitectura de Von Neumann y quién propuso guardar el programa y los datos en la misma memoria?<small>Pista: busca «arquitectura de von Neumann» y «programa almacenado».</small></li><li>¿Qué es la memoria caché y por qué los procesadores tienen varios niveles?<small>Pista: busca «caché L1 L2 L3».</small></li><li>¿Qué es la compilación justo a tiempo (<i>just-in-time</i>, JIT) y qué lenguajes la usan?<small>Pista: busca «compilación JIT» y el motor V8 de JavaScript.</small></li><li>¿Por qué el mismo archivo ejecutable no funciona en Windows y en macOS, ni en un procesador Intel y en uno ARM?<small>Pista: busca «conjunto de instrucciones» y «formato de ejecutable».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/es/3/tutorial/interpreter.html" target="_blank" rel="noopener">Usar el intérprete de Python <small>el capítulo 2 del tutorial oficial: cómo se abre el intérprete, el modo interactivo y cómo se ejecuta un archivo, en español</small></a><a class="vid" href="https://docs.python.org/es/3/glossary.html#term-bytecode" target="_blank" rel="noopener">Glosario de Python: bytecode <small>la definición oficial de bytecode y de máquina virtual en CPython, en español</small></a><a class="vid" href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor <small>el visualizador de Philip Guo que ejecuta programas paso a paso, gratuito y sin registro, en inglés</small></a><a class="vid" href="https://pyodide.org/en/stable/" target="_blank" rel="noopener">What is Pyodide? <small>la documentación de Pyodide, el Python que corre en el navegador, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-1"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const PROG={
+    bien:['LEER 6','LEER 7','CARGAR 6','SUMAR 7','MOSTRAR','PARAR'],
+    orden:['LEER 6','CARGAR 6','SUMAR 7','LEER 7','MOSTRAR','PARAR'],
+    sinparar:['LEER 6','LEER 7','CARGAR 6','SUMAR 7','MOSTRAR','']
+  };
+  let mem,pc,ir,acc,fase,entradas,usadas,pantalla,terminado,ciclo,timer=null;
+  const f2=x=>(Math.round(x*100)/100).toFixed(2);
+  function leerEntradas(){
+    return [$('.m02a-e1'),$('.m02a-e2')].map(i=>{const v=parseFloat(String(i.value).replace(',','.'));return isFinite(v)?v:0;});
+  }
+  function reiniciar(msg){
+    if(timer){clearInterval(timer);timer=null;}
+    mem=PROG[$('.m02a-ver').value].slice();mem[6]=null;mem[7]=null;
+    pc=0;ir=null;acc=0;fase='buscar';entradas=leerEntradas();usadas=0;pantalla='';terminado=false;ciclo=0;
+    $('.m02a-e1').classList.remove('m02a-usado');$('.m02a-e2').classList.remove('m02a-usado');
+    pintar({},msg||'La computadora está lista. El contador de programa apunta a la celda 0. Pulsa «Paso».','');
+  }
+  function pintar(luz,texto,viaje){
+    const ol=$('.m02a-celdas');
+    ol.innerHTML=mem.map((c,i)=>{
+      const v=c===null?'(vacía)':typeof c==='number'?f2(c):(c||'(vacía)');
+      const cl=[];if(i===pc&&!terminado)cl.push('m02a-pc');if(luz['m'+i])cl.push('m02a-luz');if(luz.err===i)cl.push('m02a-error');
+      return '<li class="'+cl.join(' ')+'"><span>'+i+'</span><span>'+v+'</span></li>';
+    }).join('');
+    const reg=(s,v,k)=>{const e=$(s);e.querySelector('b').textContent=v;e.classList.toggle('m02a-luz',!!luz[k]);};
+    reg('.m02a-r-pc',terminado?'—':String(pc),'pc');reg('.m02a-r-ir',ir||'—','ir');reg('.m02a-r-acc',f2(acc),'acc');
+    $('.m02a-pant').textContent=pantalla||' ';
+    $('.m02a-pant').classList.toggle('m02a-luz',!!luz.sal);
+    $('.m02a-viaje').textContent=viaje||'';
+    $('.m02a-out').innerHTML=texto;
+    $('.m02a-paso').disabled=terminado;$('.m02a-todo').disabled=terminado;
+  }
+  function paso(){
+    if(terminado)return;
+    if(fase==='buscar'){
+      ciclo++;
+      const c=mem[pc];
+      if(typeof c!=='string'||!c){
+        terminado=true;
+        pintar({err:pc},'<span class="warn">Error en el ciclo '+ciclo+'.</span> El contador apunta a la celda '+pc+', que '+(c===null||c===''?'está vacía':'tiene el dato '+f2(c))+': no hay una instrucción. Faltaba PARAR, y la computadora no sabe que el programa terminó: sigue buscando la próxima instrucción. Una computadora real ejecutaría lo que haya en esa celda, aunque sea basura o un dato, con resultados imprevisibles; la de juguete se detiene.','');
+        return;
+      }
+      ir=c;const de=pc;pc++;fase='ejecutar';
+      pintar({['m'+de]:1,ir:1,pc:1},'<b>Ciclo '+ciclo+', buscar.</b> El procesador lee la celda '+de+' (la que decía el contador), copia <code>'+c+'</code> al registro de instrucción y suma uno al contador, que pasa a '+pc+'.','celda '+de+' → registro de instrucción: '+c);
+      return;
+    }
+    const [op,arg]=ir.split(' '),n=+arg;fase='buscar';
+    if(op==='LEER'){
+      if(usadas>=2){terminado=true;pintar({err:n},'<span class="warn">Error.</span> LEER pide un dato a la entrada, pero ya no quedan.','');return;}
+      const v=entradas[usadas];usadas++;mem[n]=v;
+      (usadas===1?$('.m02a-e1'):$('.m02a-e2')).classList.add('m02a-usado');
+      pintar({['m'+n]:1},'<b>Ciclo '+ciclo+', ejecutar <code>'+ir+'</code>.</b> Toma el siguiente número de la entrada, '+f2(v)+', y lo guarda en la celda '+n+'. Es la etapa de entrada.','entrada → celda '+n+': '+f2(v));
+    }else if(op==='CARGAR'){
+      acc=mem[n]===null?0:mem[n];
+      pintar({['m'+n]:1,acc:1},'<b>Ciclo '+ciclo+', ejecutar <code>'+ir+'</code>.</b> Copia el número de la celda '+n+' al acumulador. La celda conserva su valor: copiar no es mover.','celda '+n+' → acumulador: '+f2(acc));
+    }else if(op==='SUMAR'){
+      const v=mem[n]===null?0:mem[n],antes=acc;acc=Math.round((acc+v)*100)/100;
+      pintar({['m'+n]:1,acc:1},'<b>Ciclo '+ciclo+', ejecutar <code>'+ir+'</code>.</b> Suma al acumulador el número de la celda '+n+': '+f2(antes)+' + '+f2(v)+' = '+f2(acc)+'. Es la etapa de proceso.'+(mem[n]===null?' <span class="warn">Pero la celda '+n+' está vacía</span>: la computadora la toma como 0 y sigue, porque no sabe que ahí faltaba la segunda venta.':''),'celda '+n+' → procesador: '+f2(acc));
+    }else if(op==='MOSTRAR'){
+      pantalla+=f2(acc)+'\n';
+      pintar({acc:1,sal:1},'<b>Ciclo '+ciclo+', ejecutar <code>MOSTRAR</code>.</b> Manda el acumulador a la pantalla: '+f2(acc)+'. Es la etapa de salida.','acumulador → pantalla: '+f2(acc));
+    }else if(op==='PARAR'){
+      terminado=true;
+      const e=leerEntradas(),esp=Math.round((e[0]+e[1])*100)/100,ok=Math.abs(acc-esp)<0.001&&pantalla;
+      pintar({},'<b>Ciclo '+ciclo+', ejecutar <code>PARAR</code>.</b> La computadora se detiene. '+(ok
+        ?'<span class="ok">La pantalla muestra '+f2(acc)+', la suma de las dos ventas.</span> Fueron '+ciclo+' ciclos de buscar y ejecutar.'
+        :'<span class="warn">La pantalla muestra '+f2(acc)+', pero la suma de las dos ventas es '+f2(esp)+'.</span> La computadora sumó antes de leer la segunda venta: siguió las instrucciones al pie de la letra, en el orden en que estaban. La segunda venta quedó guardada en la celda 7, sin usar.'),'');
+    }
+  }
+  $('.m02a-paso').addEventListener('click',paso);
+  $('.m02a-todo').addEventListener('click',()=>{
+    if(timer)return;
+    const lento=!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!lento){let g=0;while(!terminado&&g++<40)paso();return;}
+    timer=setInterval(()=>{if(terminado){clearInterval(timer);timer=null;return;}paso();},550);
+  });
+  $('.m02a-reini').addEventListener('click',()=>reiniciar());
+  $('.m02a-ver').addEventListener('change',()=>{
+    const v=$('.m02a-ver').value;
+    reiniciar({bien:'El programa correcto: dos LEER, CARGAR, SUMAR, MOSTRAR y PARAR. Pulsa «Paso».',orden:'Las celdas 1 y 3 cambiaron de lugar: ahora SUMAR va antes del segundo LEER. ¿Qué mostrará la pantalla?',sinparar:'La celda 5 quedó vacía: no hay PARAR. ¿Qué hará la computadora después de MOSTRAR?'}[v]);
+  });
+  [$('.m02a-e1'),$('.m02a-e2')].forEach(i=>i.addEventListener('change',()=>reiniciar('Cambiaste las ventas de la entrada. La computadora volvió a empezar.')));
+  reiniciar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="02-lab-2"]');
+  if(!raiz)return;
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const $=s=>raiz.querySelector(s);
+  const BASE=['print("Abriendo la caja")','print("Venta 1: 12,50 USD")','print("Venta 2: 3,75 USD")','print("Total:", 12.50 + 3.75)','print("Caja cerrada")'];
+  const SALE=['Abriendo la caja','Venta 1: 12,50 USD','Venta 2: 3,75 USD','Total: 16.25','Caja cerrada'];
+  const L4={sintaxis:'print("Total:", 12.50 + 3.75',nombre:'prnt("Total:", 12.50 + 3.75)'};
+  const ERR={sintaxis:'Línea 4: falta cerrar un paréntesis.',nombre:'Línea 4: no conozco el nombre prnt.'};
+  let ver,lin,t,ti,tc;
+  function lineas(){const l=BASE.slice();if(L4[ver])l[3]=L4[ver];return l;}
+  function reiniciar(){ver=$('.m02b-ver').value;lin=lineas();t=0;ti={hecho:0,error:false,fin:false};tc={rev:0,error:false,compilado:false,ej:0,fin:false};
+    $('.m02b-sal-py').hidden=true;$('.m02b-out-py').hidden=true;pintar('Pulsa «Paso». Los dos empiezan al mismo tiempo, con el mismo programa.');}
+  function lista(el,est){
+    el.innerHTML=lin.map((l,i)=>{const e=est(i);return '<li class="'+e.c+'"><span class="m02b-n">'+(i+1)+'</span><span aria-hidden="true">'+e.s+'</span><code>'+FP.esc(l)+'</code></li>';}).join('');
+  }
+  function pintar(msg){
+    lista($('.m02b-cod-i'),i=>{
+      if(ti.error&&i===3)return {c:'m02b-mal',s:'✗'};
+      if(i<ti.hecho)return {c:'m02b-ej',s:'▶'};
+      return {c:'',s:''};});
+    lista($('.m02b-cod-c'),i=>{
+      if(tc.error&&i===3)return {c:'m02b-mal',s:'✗'};
+      if(i<tc.ej)return {c:'m02b-ej',s:'▶'};
+      if(i<tc.rev)return {c:'m02b-rev',s:'✓'};
+      return {c:'',s:''};});
+    $('.m02b-sal-i').innerHTML=FP.esc(SALE.slice(0,ti.hecho).join('\n'))+(ti.error?'<span class="m02b-e">'+ERR[ver]+'</span>':'');
+    $('.m02b-sal-c').innerHTML=FP.esc(SALE.slice(0,tc.ej).join('\n'))+(tc.error?'<span class="m02b-e">'+ERR[ver]+' No se generó el ejecutable.</span>':'');
+    $('.m02b-est-i').textContent=ti.error?'Se detuvo en la línea 4, después de ejecutar 3.':ti.fin?'Terminó: ejecutó las 5 líneas.':ti.hecho?'Ejecutó '+ti.hecho+' de 5 líneas.':'Esperando.';
+    $('.m02b-est-c').textContent=tc.error?'Encontró el error al revisar: no ejecutó ninguna línea.':tc.fin?'Terminó: revisó 5, compiló y ejecutó 5.':tc.compilado?'Ejecutable listo. Ejecutó '+tc.ej+' de 5 líneas.':tc.rev?'Revisó '+tc.rev+' de 5 líneas. Todavía no ejecutó nada.':'Esperando.';
+    $('.m02b-out').innerHTML=msg;
+    const fin=(ti.fin||ti.error)&&(tc.fin||tc.error);
+    $('.m02b-paso').disabled=fin;$('.m02b-todo').disabled=fin;
+  }
+  function paso(){
+    t++;
+    if(!ti.fin&&!ti.error){
+      if(ti.hecho===3&&ver!=='bien')ti.error=true;else{ti.hecho++;if(ti.hecho===5)ti.fin=true;}
+    }
+    if(!tc.fin&&!tc.error){
+      if(tc.rev<5){if(tc.rev===3&&ver!=='bien')tc.error=true;else tc.rev++;}
+      else if(!tc.compilado)tc.compilado=true;
+      else{tc.ej++;if(tc.ej===5)tc.fin=true;}
+    }
+    let m='<b>Paso '+t+'.</b> ';
+    if(ti.error&&tc.error)m+='<span class="warn">Los dos se enteraron del error de la línea 4, pero en momentos distintos.</span> El intérprete ya había ejecutado 3 líneas: «Abriendo la caja» y las dos ventas están en su salida. El compilador lo encontró al revisar, antes de ejecutar nada, y no produjo el programa ejecutable. ¿Y Python? Pulsa «Comprobar con Python».';
+    else if(ti.fin&&tc.fin)m+='<span class="ok">Los dos dan la misma salida.</span> El intérprete tardó 5 pasos: ejecutó cada línea apenas la leyó. El compilador tardó 11: revisó 5 líneas, generó el ejecutable y ejecutó 5. A cambio, el ejecutable ya traducido puede correr mil veces más sin volver a revisar.';
+    else if(ti.fin&&!tc.compilado)m+='El intérprete ya terminó. El compilador sigue revisando: la salida todavía está vacía.';
+    else if(ti.fin)m+=(tc.ej?'El compilador ejecuta el programa ya traducido, línea '+tc.ej+'.':'El compilador terminó de revisar sin errores y generó el ejecutable. Recién ahora empieza a ejecutar.');
+    else m+='El intérprete ejecutó la línea '+ti.hecho+' y su salida creció; el compilador revisó la línea '+tc.rev+' y su salida sigue vacía.';
+    pintar(m);
+  }
+  $('.m02b-paso').addEventListener('click',paso);
+  $('.m02b-todo').addEventListener('click',()=>{let g=0;while(!$('.m02b-paso').disabled&&g++<20)paso();});
+  $('.m02b-reini').addEventListener('click',reiniciar);
+  $('.m02b-ver').addEventListener('change',reiniciar);
+  $('.m02b-real').addEventListener('click',async()=>{
+    const b=$('.m02b-real'),est=$('.m02b-cargando'),sal=$('.m02b-sal-py'),out=$('.m02b-out-py');
+    b.disabled=true;est.textContent='Ejecutando…';
+    try{
+      const r=await FP.correr(lineas().join('\n')+'\n',{},s=>{est.textContent=s;});
+      sal.hidden=false;out.hidden=false;
+      sal.innerHTML=FP.esc(r.salida)+(r.error?'<span class="m02b-e">'+FP.esc(r.error.texto)+'</span>':'');
+      const n=FP.lineas(r.salida).length;
+      if(!r.error)out.innerHTML='<span class="ok">Python ejecutó las 5 líneas.</span> Sin errores, intérprete, compilador y Python dan lo mismo.';
+      else if(r.error.tipo==='SyntaxError')out.innerHTML='<span class="warn">Python no mostró ninguna línea</span> ('+n+' de salida) y avisó <code>SyntaxError</code> en la línea '+r.error.linea+'. Aquí se portó como el compilador: antes de ejecutar, traduce el archivo entero a bytecode, y la traducción falló.';
+      else out.innerHTML='<span class="warn">Python mostró '+n+' líneas</span> y se detuvo con <code>'+FP.esc(r.error.tipo)+'</code> en la línea '+r.error.linea+'. Aquí se portó como el intérprete: <code>prnt</code> es un nombre bien escrito, así que pasó la traducción; Python descubrió que no existe recién al ejecutar la línea 4.';
+      est.textContent='Listo.';
+    }catch(e){est.textContent=e.message;}
+    finally{b.disabled=false;}
+  });
+  reiniciar();
+})();
+</script>
+</body>
+</html>

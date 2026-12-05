@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bucles · Fundamentos de programación · Fundamentos de programación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lo que vale en cualquier lenguaje: qué es un algoritmo, valores y variables, condiciones, bucles, funciones, colecciones, recursión, errores y una primera prueba, con ejemplos en Python que corren en la misma página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="bucles">
+<header class="topbar"><a class="brand" href="index.html">Fundamentos de <b>programación</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 14</span><h1>Bucles: repetir sin copiar</h1><p class="lede">Al cerrar el día, Amparo repasa el cuaderno renglón por renglón y suma cada venta. Hace siempre lo mismo, una vez por renglón, hasta que se acaban. Eso es un bucle: un paso que se escribe una sola vez y se repite las veces que haga falta. En este capítulo conoces las dos formas de repetir que tiene casi cualquier lenguaje, while (mientras algo sea cierto) y for (por cada elemento o un número de veces), cómo asegurarte de que un bucle termina, cómo salir antes o saltar una vuelta, y los patrones que más se usan: el acumulador, el contador, el mayor y el menor. Al final, la caja de Tienda Amparo hace su primer cierre del día: pide ventas hasta que escribes fin y muestra el total, la venta mayor y el promedio.</p></header>
+<section><h2>Por qué repetir con un bucle y no copiando líneas</h2><div class="prose"><p>En el capítulo 3, la caja de Tienda Amparo sumó tres ventas. En el capítulo 4 aprendió a decidir si una venta lleva descuento. Pero un día de verdad no tiene tres ventas: tiene las que tenga. El día de ejemplo del curso tiene seis: 12,50, 3,75, 8,20, 1,10, 25,00 y 4,60 USD.</p></div><div class="analogia"><b>Imagínalo así</b><p>Al cerrar la tienda, Amparo abre el cuaderno y pone el dedo en el primer renglón. Suma la venta, baja el dedo al renglón siguiente, suma, baja, suma. No necesita una instrucción distinta para cada renglón: tiene una sola, «suma la venta de este renglón y baja», y la repite hasta que el dedo llega a un renglón vacío. Un bucle es esa instrucción repetida.</p></div><div class="prose"><p>Con lo que sabes hasta ahora, el total del día se escribe así, una línea por venta:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">total = 0</span>
+<span class="ln">total = total + 12.50</span>
+<span class="ln">total = total + 3.75</span>
+<span class="ln">total = total + 8.20</span>
+<span class="ln">total = total + 1.10</span>
+<span class="ln">total = total + 25.00</span>
+<span class="ln">total = total + 4.60</span>
+<span class="ln">print(f"Total del día: {total:.2f} USD")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Total del día: 55.15 USD</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Funciona, pero tiene tres problemas. El primero: con 200 ventas son 200 líneas. El segundo: mañana habrá otra cantidad de ventas y habrá que reescribir el programa. El tercero: si copias una línea con un error, el error se copia también.</p><p>Un <b>bucle</b> (<i>loop</i>) es un bloque de código que se ejecuta una y otra vez. Cada repetición se llama <b>vuelta</b> o <b>iteración</b> (<i>iteration</i>), y las líneas que se repiten forman el <b>cuerpo del bucle</b> (<i>loop body</i>). Arriba del cuerpo va la <b>cabecera</b> (<i>header</i>): la línea que dice cuántas veces, o hasta cuándo, se repite. Como en las condiciones del capítulo 4, el cuerpo se marca con sangría: todo lo que está corrido hacia la derecha, debajo de la cabecera, se repite.</p></div><figure class="fig fig-comparacion" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:740px" role="img" aria-label="Copiar líneas frente a un bucle. A la izquierda, el total del día escrito sin bucle: seis líneas casi iguales, total igual a total más 12.50, más 3.75, más 8.20, más 1.10, más 25.00 y más 4.60, una por venta. Debajo, tres problemas: con 200 ventas son 200 líneas, si el número de ventas cambia cada día hay que reescribir el programa, y un error en una línea copiada se repite. A la derecha, el mismo cálculo con un bucle: tres líneas, total igual a 0, para cada venta de la lista, total igual a total más venta. El cuerpo del bucle, la línea con sangría, se repite una vez por venta; una flecha curva vuelve de esa línea a la cabecera, rotulada una vuelta por venta, seis vueltas. Debajo: con 6 ventas o con 200, el código es el mismo.">
+<defs><marker id="f05d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="215" y="28" class="t t-b k-warm" text-anchor="middle">copiando líneas</text>
+<rect x="30" y="44" width="370" height="196" rx="10" class="caja"/>
+<g class="t t-mono" style="font-size:14px">
+<text x="50" y="72">total = 0</text>
+<text x="50" y="96">total = total + 12.50</text>
+<text x="50" y="120">total = total + 3.75</text>
+<text x="50" y="144">total = total + 8.20</text>
+<text x="50" y="168">total = total + 1.10</text>
+<text x="50" y="192">total = total + 25.00</text>
+<text x="50" y="216">total = total + 4.60</text>
+</g>
+<path d="M330 84V222" class="ln s-warm" style="stroke-width:2"/>
+<text x="340" y="150" class="t t-s k-warm">6 líneas</text>
+<text x="340" y="165" class="t t-s k-warm">casi iguales</text>
+<rect x="30" y="258" width="370" height="104" rx="10" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="46" y="280" class="t t-xs k-warm">LOS PROBLEMAS</text>
+<text x="46" y="302" class="t t-s">• 200 ventas son 200 líneas.</text>
+<text x="46" y="322" class="t t-s">• Si mañana hay 9 ventas, hay que reescribirlo.</text>
+<text x="46" y="342" class="t t-s">• Un error en una copia se repite en todas.</text>
+
+<text x="670" y="28" class="t t-b" style="fill:var(--good)" text-anchor="middle">con un bucle</text>
+<rect x="470" y="44" width="400" height="196" rx="10" class="caja"/>
+<g class="t t-mono" style="font-size:14px">
+<text x="490" y="80">total = 0</text>
+<text x="490" y="118"><tspan class="k-tra" style="font-weight:700">for</tspan> venta <tspan class="k-tra" style="font-weight:700">in</tspan> [12.50, 3.75, …]:</text>
+</g>
+<rect x="506" y="134" width="236" height="32" rx="6" class="c-apl"/>
+<text x="518" y="155" class="t t-mono" style="font-size:14px">total = total + venta</text>
+<path d="M742 150C800 150 800 112 778 112" class="ln" style="stroke-width:1.6" marker-end="url(#f05d1-a)"/>
+<text x="806" y="128" class="t t-s t-m">una vuelta</text>
+<text x="806" y="143" class="t t-s t-m">por venta:</text>
+<text x="806" y="158" class="t t-s t-m">6 vueltas</text>
+<text x="506" y="190" class="t t-s t-m">cuerpo del bucle: la línea con sangría</text>
+<text x="490" y="222" class="t t-mono" style="font-size:14px">print(total)</text>
+<rect x="470" y="258" width="400" height="104" rx="10" class="c-apl"/>
+<text x="486" y="280" class="t t-xs k-apl">LO QUE GANAS</text>
+<text x="486" y="302" class="t t-s">• Con 6 ventas o con 200, el código es el mismo.</text>
+<text x="486" y="322" class="t t-s">• El paso que se repite se escribe una sola vez.</text>
+<text x="486" y="342" class="t t-s">• Si está mal, se corrige en un solo lugar.</text>
+</svg></div><figcaption><b>Copiar líneas frente a un bucle.</b> A la izquierda, el total escrito sin bucle: seis líneas casi iguales, una por venta, y debajo, en naranja, los tres problemas (200 ventas son 200 líneas, otro día exige reescribir, un error copiado se repite). A la derecha, el mismo cálculo con un bucle: la cabecera <code>for</code>, una sola línea en el cuerpo y una flecha curva que vuelve a la cabecera, «una vuelta por venta». Debajo, lo que se gana: el código es el mismo con 6 ventas o con 200.</figcaption></figure><div class="prose"><p>Todos los lenguajes de programación tienen bucles, y casi todos tienen las dos formas que verás a continuación: repetir <i>mientras</i> algo sea cierto y repetir <i>por cada</i> elemento de un grupo. Cambia la forma de escribirlas; la idea es la misma.</p></div></section>
+<section><h2>Repetir mientras algo sea cierto: <code>while</code></h2><div class="prose"><p>La primera forma de repetir hace una pregunta antes de cada vuelta. Si la respuesta es sí, da la vuelta; si es no, sigue con lo que viene después.</p></div><div class="analogia"><b>Imagínalo así</b><p>«Mientras haya clientes en la fila, atiende al siguiente.» Antes de cada cliente, Amparo mira la fila. Si hay alguien, lo atiende y vuelve a mirar. Si la fila está vacía, cierra la caja. Nunca atiende a alguien sin mirar primero, y si al abrir no hay nadie, no atiende a nadie.</p></div><div class="prose"><p>En Python se escribe con la palabra <code>while</code> (en inglés, «mientras»), una condición y dos puntos. La condición es una expresión booleana, como las del capítulo 4. Este programa pide tres ventas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">total = 0</span>
+<span class="ln">vuelta = 1</span>
+<span class="ln">while vuelta &lt;= 3:</span>
+<span class="ln">    venta = float(input("Venta " + str(vuelta) + ": "))</span>
+<span class="ln">    total = total + venta</span>
+<span class="ln">    vuelta = vuelta + 1</span>
+<span class="ln">print(f"Total: {total:.2f} USD")</span>
+<span class="ln">print("Al salir, vuelta vale", vuelta)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Con las entradas 12.50, 3.75 y 8.20, muestra:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Venta 1: 12.50</span>
+<span class="ln">Venta 2: 3.75</span>
+<span class="ln">Venta 3: 8.20</span>
+<span class="ln">Total: 24.45 USD</span>
+<span class="ln">Al salir, vuelta vale 4</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Sigue el programa línea por línea. <code>vuelta</code> empieza en 1. La línea 3 pregunta: ¿1 es menor o igual que 3? Sí, así que entra al cuerpo: pide una venta, la suma y le suma 1 a <code>vuelta</code>, que pasa a 2. Al terminar el cuerpo, el programa vuelve a la línea 3 y pregunta otra vez: ¿2 ≤ 3? Sí. Otra vuelta, y <code>vuelta</code> pasa a 3. ¿3 ≤ 3? Sí. Otra vuelta, y <code>vuelta</code> pasa a 4. ¿4 ≤ 3? No: el bucle termina y el programa sigue en la línea 7.</p><p>La variable <code>vuelta</code> es un <b>contador</b> (<i>counter</i>): una variable que lleva la cuenta de las vueltas. Fíjate en la última línea de la salida: al salir, <code>vuelta</code> vale 4, no 3. Hicieron falta tres vueltas y cuatro preguntas, porque la última pregunta es la que dice «no».</p></div><figure class="fig fig-esquema" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 450" style="min-width:740px" role="img" aria-label="Diagrama de flujo de while. Arriba, la preparación: total igual a 0 y vuelta igual a 1. Debajo, un rombo con la pregunta: vuelta menor o igual que 3. Si la respuesta es sí, se baja al cuerpo del bucle: pedir una venta, sumarla a total y sumar 1 a vuelta. Una flecha sale del cuerpo y sube por la izquierda hasta el rombo: después de cada vuelta, la pregunta se hace otra vez. Si la respuesta es no, una flecha sale por la derecha hacia mostrar el total y el fin. A la derecha, la tabla de las preguntas: con vuelta igual a 1, sí; con 2, sí; con 3, sí; con 4, no, y el bucle termina. Tres vueltas y cuatro preguntas: la pregunta siempre se hace una vez más que las vueltas. Nota: si la condición es falsa desde el principio, el cuerpo no se ejecuta nunca.">
+<defs><marker id="f05d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="150" y="20" width="220" height="50" rx="10" class="caja"/>
+<text x="260" y="41" class="t t-mono" text-anchor="middle">total = 0</text>
+<text x="260" y="59" class="t t-mono" text-anchor="middle">vuelta = 1</text>
+<path d="M260 70V100" class="ln" marker-end="url(#f05d2-a)"/>
+<polygon points="260,104 370,154 260,204 150,154" class="c-tra"/>
+<text x="260" y="150" class="t t-b t-mono" text-anchor="middle">vuelta &lt;= 3</text>
+<text x="260" y="168" class="t t-s t-m" text-anchor="middle">¿es cierto?</text>
+<path d="M260 204V240" class="ln" marker-end="url(#f05d2-a)"/>
+<text x="270" y="228" class="t t-s t-b" style="fill:var(--good)">sí</text>
+<rect x="140" y="244" width="240" height="96" rx="8" class="c-apl"/>
+<text x="152" y="264" class="t t-xs k-apl">CUERPO DEL BUCLE</text>
+<text x="152" y="286" class="t t-mono t-s">venta = float(input(…))</text>
+<text x="152" y="306" class="t t-mono t-s">total = total + venta</text>
+<text x="152" y="326" class="t t-mono t-s">vuelta = vuelta + 1</text>
+<path d="M140 292H80V154H146" class="ln" style="stroke-width:1.6" marker-end="url(#f05d2-a)"/>
+<text x="72" y="222" class="t t-s t-m" text-anchor="end" transform="rotate(-90 72 222)">otra vez a la pregunta</text>
+<path d="M370 154H460" class="ln" marker-end="url(#f05d2-a)"/>
+<text x="404" y="146" class="t t-s t-b k-warm">no</text>
+<rect x="464" y="132" width="150" height="44" rx="10" class="caja"/>
+<text x="539" y="159" class="t t-mono t-s" text-anchor="middle">print(total)</text>
+<path d="M539 176V206" class="ln" marker-end="url(#f05d2-a)"/>
+<text x="539" y="224" class="t t-s t-m" text-anchor="middle">fin</text>
+
+<text x="660" y="40" class="t t-xs t-m">LAS PREGUNTAS, UNA POR UNA</text>
+<rect x="660" y="52" width="220" height="168" rx="8" class="caja"/>
+<text x="676" y="76" class="t t-s t-b">vuelta</text><text x="776" y="76" class="t t-s t-b">¿vuelta &lt;= 3?</text>
+<path d="M670 84H870" class="ln" style="stroke-width:1"/>
+<g class="t t-mono">
+<text x="696" y="106">1</text><text x="776" y="106" style="fill:var(--good)">sí → vuelta 1</text>
+<text x="696" y="132">2</text><text x="776" y="132" style="fill:var(--good)">sí → vuelta 2</text>
+<text x="696" y="158">3</text><text x="776" y="158" style="fill:var(--good)">sí → vuelta 3</text>
+<text x="696" y="184" class="k-warm">4</text><text x="776" y="184" class="k-warm">no → sale</text>
+</g>
+<text x="676" y="208" class="t t-s t-m">3 vueltas, 4 preguntas</text>
+<rect x="460" y="270" width="420" height="70" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="476" y="294" class="t t-s">La pregunta va <tspan class="t-b">antes</tspan> de cada vuelta. Si es falsa</text>
+<text x="476" y="312" class="t t-s">desde el principio (por ejemplo, vuelta = 5), el cuerpo</text>
+<text x="476" y="330" class="t t-s">no se ejecuta ni una vez.</text>
+<text x="460" y="380" class="t t-s t-m">Para que el bucle termine, algo dentro del cuerpo tiene que</text>
+<text x="460" y="398" class="t t-s t-m">acercar la condición a falso: aquí, <tspan class="t-mono">vuelta = vuelta + 1</tspan>.</text>
+</svg></div><figcaption><b>El diagrama de flujo de <code>while</code>.</b> Arriba, la preparación (<code>total = 0</code>, <code>vuelta = 1</code>). Debajo, el rombo de la pregunta, <code>vuelta &lt;= 3</code>. Por el «sí» se baja al cuerpo del bucle (pedir la venta, sumarla, avanzar <code>vuelta</code>) y una flecha sube por la izquierda de vuelta al rombo. Por el «no» se sale hacia la derecha, a <code>print(total)</code>. A la derecha, la tabla de las cuatro preguntas: con <code>vuelta</code> en 1, 2 y 3 la respuesta es sí; con 4 es no. Abajo, la advertencia: si la condición es falsa desde el principio, el cuerpo no se ejecuta nunca.</figcaption></figure><div class="prose"><p>Dos detalles importan. El primero: la pregunta va antes de cada vuelta, así que un <code>while</code> puede dar cero vueltas. Si <code>vuelta</code> empezara en 5, el programa no pediría ninguna venta. El segundo: algo dentro del cuerpo tiene que cambiar la respuesta. Aquí es <code>vuelta = vuelta + 1</code>. Sin esa línea, la pregunta daría «sí» para siempre, como verás en la sección del bucle infinito.</p></div></section>
+<section><h2>Repetir un número de veces o por cada elemento: <code>for</code></h2><div class="prose"><p>Muchas veces no hace falta una pregunta: ya sabes qué vas a recorrer. Las seis ventas del día, los ocho productos de la tienda, los números del 1 al 6.</p></div><div class="analogia"><b>Imagínalo así</b><p>«Por cada producto del pedido, pásalo por el lector y ponlo en la bolsa.» Quien atiende no cuenta los productos antes de empezar ni pregunta en cada uno si quedan más. Toma el primero, después el siguiente, y cuando no queda ninguno, termina. La lista de productos manda.</p></div><div class="prose"><p>Esa es la segunda forma de repetir: <code>for</code> (en inglés, «para», en el sentido de «para cada»). En Python se escribe <code>for</code>, el nombre de una variable, la palabra <code>in</code> («en») y lo que se va a recorrer:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">total = 0</span>
+<span class="ln">for venta in [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]:</span>
+<span class="ln">    total = total + venta</span>
+<span class="ln">print(f"Total del día: {total:.2f} USD")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Total del día: 55.15 USD</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Los corchetes arman una <b>lista</b> (<i>list</i>): varios valores juntos, en orden, separados por comas. Este capítulo la usa solo para tener algo que recorrer; el capítulo 9 explica las listas a fondo. Lo que importa aquí es el <code>for</code>. En la primera vuelta, <code>venta</code> vale 12.5; en la segunda, 3.75; en la tercera, 8.2, y así hasta 4.6. Después de la sexta no quedan ventas y el bucle termina. No hay condición escrita ni contador que avanzar: el <code>for</code> sabe solo cuándo se acaba la lista.</p><p>Para repetir un número de veces se usa <code>range</code> (en inglés, «rango»), que da una serie de números enteros:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">for numero in range(1, 7):</span>
+<span class="ln">    print("Venta número", numero)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Venta número 1</span>
+<span class="ln">Venta número 2</span>
+<span class="ln">Venta número 3</span>
+<span class="ln">Venta número 4</span>
+<span class="ln">Venta número 5</span>
+<span class="ln">Venta número 6</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>range(1, 7)</code> empieza en 1 y se detiene <b>antes</b> de 7: da 1, 2, 3, 4, 5 y 6. El segundo número es un tope que nunca se incluye. Si escribes un solo número, <code>range(6)</code>, empieza en 0 y da 0, 1, 2, 3, 4 y 5: también seis números. Que el tope quede afuera parece raro al principio, pero tiene una ventaja: <code>range(6)</code> da exactamente 6 vueltas, y <code>range(1, 7)</code> da 7 − 1 = 6. El capítulo 6 vuelve sobre este detalle, porque es la fuente de uno de los errores más comunes.</p></div><figure class="fig fig-esquema" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:740px" role="img" aria-label="Diagrama de flujo de for y los números de range. A la izquierda, el flujo de for venta in la lista de ventas: un rombo pregunta si quedan elementos sin visitar. Si sí, venta toma el siguiente elemento y se ejecuta el cuerpo, total igual a total más venta; una flecha vuelve al rombo. Si no, el bucle termina. El programa no escribe ninguna condición ni ningún contador: for los maneja solo. A la derecha, arriba, la fila de las seis ventas, 12.50, 3.75, 8.20, 1.10, 25.00 y 4.60, con una flecha que marca la que toma venta en la tercera vuelta, 8.20. Debajo, range de 1 a 7 da los números 1, 2, 3, 4, 5 y 6: el 7, el tope, queda afuera, tachado. Más abajo, range de 6 da 0, 1, 2, 3, 4 y 5: empieza en 0 y también da seis números. Regla: el tope nunca se incluye.">
+<defs><marker id="f05d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-m">EL FLUJO DE FOR</text>
+<rect x="40" y="38" width="300" height="34" rx="8" class="caja"/>
+<text x="190" y="60" class="t t-mono t-s" text-anchor="middle">for venta in [12.50, 3.75, …]:</text>
+<path d="M190 72V96" class="ln" marker-end="url(#f05d3-a)"/>
+<polygon points="190,100 300,146 190,192 80,146" class="c-tra"/>
+<text x="190" y="142" class="t t-b" text-anchor="middle">¿quedan ventas</text>
+<text x="190" y="160" class="t t-b" text-anchor="middle">sin visitar?</text>
+<path d="M190 192V222" class="ln" marker-end="url(#f05d3-a)"/>
+<text x="200" y="212" class="t t-s t-b" style="fill:var(--good)">sí</text>
+<rect x="90" y="226" width="200" height="40" rx="8" class="caja"/>
+<text x="190" y="251" class="t t-s" text-anchor="middle">venta = la siguiente</text>
+<path d="M190 266V286" class="ln" marker-end="url(#f05d3-a)"/>
+<rect x="90" y="290" width="200" height="40" rx="8" class="c-apl"/>
+<text x="190" y="315" class="t t-mono t-s" text-anchor="middle">total = total + venta</text>
+<path d="M90 310H40V146H76" class="ln" style="stroke-width:1.6" marker-end="url(#f05d3-a)"/>
+<path d="M300 146H350V340" class="ln" marker-end="url(#f05d3-a)"/>
+<text x="312" y="138" class="t t-s t-b k-warm">no</text>
+<text x="350" y="360" class="t t-s t-m" text-anchor="middle">sigue el programa</text>
+<text x="40" y="392" class="t t-s t-m">Sin condición ni contador escritos a mano:</text>
+<text x="40" y="410" class="t t-s t-m">for sabe solo cuándo se acaban las ventas.</text>
+
+<text x="440" y="26" class="t t-xs t-m">VUELTA 3: VENTA TOMA LA TERCERA</text>
+<g class="t t-mono t-s">
+<rect x="440" y="40" width="70" height="36" rx="6" class="c-apl"/><text x="475" y="63" text-anchor="middle">12.50</text>
+<rect x="514" y="40" width="70" height="36" rx="6" class="c-apl"/><text x="549" y="63" text-anchor="middle">3.75</text>
+<rect x="588" y="40" width="70" height="36" rx="6" class="c-tra" style="stroke-width:2.5"/><text x="623" y="63" text-anchor="middle" class="t-b">8.20</text>
+<rect x="662" y="40" width="70" height="36" rx="6" class="caja"/><text x="697" y="63" text-anchor="middle">1.10</text>
+<rect x="736" y="40" width="70" height="36" rx="6" class="caja"/><text x="771" y="63" text-anchor="middle">25.00</text>
+<rect x="810" y="40" width="70" height="36" rx="6" class="caja"/><text x="845" y="63" text-anchor="middle">4.60</text>
+</g>
+<path d="M623 106V82" class="ln" marker-end="url(#f05d3-a)"/>
+<text x="623" y="122" class="t t-mono t-s k-tra" text-anchor="middle">venta</text>
+<text x="440" y="106" class="t t-s t-m">ya visitadas</text>
+<text x="880" y="106" class="t t-s t-m" text-anchor="end">faltan</text>
+
+<text x="440" y="168" class="t t-xs t-m">RANGE(1, 7): DE 1 HASTA ANTES DE 7</text>
+<g class="t t-mono">
+<rect x="440" y="180" width="48" height="36" rx="6" class="c-apl"/><text x="464" y="203" text-anchor="middle">1</text>
+<rect x="494" y="180" width="48" height="36" rx="6" class="c-apl"/><text x="518" y="203" text-anchor="middle">2</text>
+<rect x="548" y="180" width="48" height="36" rx="6" class="c-apl"/><text x="572" y="203" text-anchor="middle">3</text>
+<rect x="602" y="180" width="48" height="36" rx="6" class="c-apl"/><text x="626" y="203" text-anchor="middle">4</text>
+<rect x="656" y="180" width="48" height="36" rx="6" class="c-apl"/><text x="680" y="203" text-anchor="middle">5</text>
+<rect x="710" y="180" width="48" height="36" rx="6" class="c-apl"/><text x="734" y="203" text-anchor="middle">6</text>
+<rect x="764" y="180" width="48" height="36" rx="6" class="caja" style="stroke-dasharray:4 3"/><text x="788" y="203" text-anchor="middle" class="t-m">7</text>
+</g>
+<path d="M770 210L806 186" class="ln s-warm" style="stroke-width:2"/>
+<text x="826" y="196" class="t t-s k-warm">el tope</text>
+<text x="826" y="211" class="t t-s k-warm">no entra</text>
+<text x="440" y="236" class="t t-s t-m">seis números: 7 − 1 = 6 vueltas</text>
+
+<text x="440" y="282" class="t t-xs t-m">RANGE(6): SI NO DICES DÓNDE EMPIEZA, EMPIEZA EN 0</text>
+<g class="t t-mono">
+<rect x="440" y="294" width="48" height="36" rx="6" class="c-enl"/><text x="464" y="317" text-anchor="middle">0</text>
+<rect x="494" y="294" width="48" height="36" rx="6" class="c-enl"/><text x="518" y="317" text-anchor="middle">1</text>
+<rect x="548" y="294" width="48" height="36" rx="6" class="c-enl"/><text x="572" y="317" text-anchor="middle">2</text>
+<rect x="602" y="294" width="48" height="36" rx="6" class="c-enl"/><text x="626" y="317" text-anchor="middle">3</text>
+<rect x="656" y="294" width="48" height="36" rx="6" class="c-enl"/><text x="680" y="317" text-anchor="middle">4</text>
+<rect x="710" y="294" width="48" height="36" rx="6" class="c-enl"/><text x="734" y="317" text-anchor="middle">5</text>
+<rect x="764" y="294" width="48" height="36" rx="6" class="caja" style="stroke-dasharray:4 3"/><text x="788" y="317" text-anchor="middle" class="t-m">6</text>
+</g>
+<path d="M770 324L806 300" class="ln s-warm" style="stroke-width:2"/>
+<text x="440" y="350" class="t t-s t-m">también seis números, pero del 0 al 5</text>
+<rect x="440" y="372" width="440" height="40" rx="8" class="caja"/>
+<text x="660" y="397" class="t t-s t-b" text-anchor="middle">Regla de range: empieza en el primero y para antes del tope.</text>
+</svg></div><figcaption><b>El flujo de <code>for</code> y los números de <code>range</code>.</b> A la izquierda, el diagrama de flujo de <code>for venta in [...]</code>: el rombo pregunta si quedan ventas sin visitar; por el «sí», <code>venta</code> toma la siguiente y se ejecuta el cuerpo; por el «no», sigue el programa. A la derecha, arriba, la fila de las seis ventas con una flecha en la tercera, 8.20, la que toma <code>venta</code> en la vuelta 3. Debajo, <code>range(1, 7)</code> como seis cajas del 1 al 6 y una séptima, el 7, punteada y tachada: el tope no entra. Más abajo, <code>range(6)</code>, del 0 al 5.</figcaption></figure><div class="prose"><p>¿Cuándo <code>while</code> y cuándo <code>for</code>? Usa <code>for</code> cuando sabes qué vas a recorrer: una lista, los números del 1 al 6, las letras de un texto. Usa <code>while</code> cuando no sabes cuántas vueltas habrá y solo sabes cuándo parar: «mientras la clienta siga comprando», «mientras no escriba fin». Todo lo que hace un <code>for</code> se puede escribir con un <code>while</code> y un contador, pero el <code>for</code> es más corto y no deja olvidar el avance.</p><p>El laboratorio muestra los dos en cámara lenta, con el contador y el acumulador a la vista.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Bucle en cámara lenta: avanza una vuelta a la vez y mira cómo cambian el contador y el acumulador</h3></div><p class="hint">Elige un bucle (el <code>while</code> de los tres panes, o un <code>for</code> sobre las ventas del día que suma, cuenta o busca la mayor) y avánzalo paso a paso. La tabla de vueltas agrega una fila cada vez que el bucle termina una vuelta, y la lectura dice qué variable cambió y de qué valor a qué valor. Cuenta cuántas veces se ejecuta la cabecera del bucle y cuántas el cuerpo.</p><style>
+[id="05-lab-1"] .fp-ed-ent{display:block}
+[id="05-lab-1"] .fp-ed-ent textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px}
+[id="05-lab-1"] .fp-tr>*,[id="05-lab-1"] .fp-ed>*{min-width:0}
+[id="05-lab-1"] .m05a-pat{margin-bottom:4px}
+[id="05-lab-1"] .m05a-vueltas table{font:400 .84rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="05-lab-1"] .m05a-vueltas th,[id="05-lab-1"] .m05a-vueltas td{padding:3px 10px;text-align:right}
+[id="05-lab-1"] .m05a-vueltas tr.m05a-ahora td{background:var(--accent-soft)}
+[id="05-lab-1"] .m05a-vueltas caption{caption-side:top;text-align:left;font:600 .84rem var(--f-display);padding-bottom:4px;color:var(--muted)}
+</style>
+<p class="hint">La flecha marca la línea que se va a ejecutar; debajo, cada variable con su valor, y lo que acaba de cambiar se resalta.</p>
+<div class="btns m05a-pat" role="group" aria-label="Qué bucle ver">
+  <button type="button" data-k="while" aria-pressed="true">while: tres panes</button>
+  <button type="button" data-k="suma" aria-pressed="false">for: total del día</button>
+  <button type="button" data-k="conteo" aria-pressed="false">for: con descuento</button>
+  <button type="button" data-k="mayor" aria-pressed="false">for: la mayor</button>
+</div>
+<div class="m05a-tr"></div>
+<div class="tbl m05a-vueltas"></div>
+<div class="readout texto" aria-live="polite"><span class="m05a-lectura">Todavía no ejecutaste nada.</span></div></div><div class="prose"><h3>En otros lenguajes</h3><p>La misma idea, con otra ortografía. En JavaScript, el lenguaje de las páginas web, <code>for…of</code> recorre una lista y <code>while</code> funciona igual que en Python; las llaves <code>{ }</code> marcan el cuerpo en lugar de la sangría:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">let total = 0;</span>
+<span class="ln">for (const venta of [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]) {</span>
+<span class="ln">  total = total + venta;</span>
+<span class="ln">}</span>
+<span class="ln">console.log("Total del día:", total.toFixed(2));   // Total del día: 55.15</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>En Go hay una sola palabra para repetir, <code>for</code>. Con <code>range</code> recorre una lista; con solo una condición, hace de <code>while</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">total := 0.0</span>
+<span class="ln">for _, venta := range []float64{12.50, 3.75, 8.20, 1.10, 25.00, 4.60} {</span>
+<span class="ln">	total = total + venta</span>
+<span class="ln">}</span>
+<span class="ln">vuelta := 1</span>
+<span class="ln">for vuelta &lt;= 3 {        // el «while» de Go</span>
+<span class="ln">	vuelta = vuelta + 1</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Tres lenguajes, tres ortografías, el mismo razonamiento: una cabecera que dice qué se recorre o hasta cuándo, y un cuerpo que se repite.</p></div></section>
+<section><h2>El bucle infinito y la condición que garantiza que termina</h2><div class="prose"><p>Un algoritmo, decía el capítulo 1, es una receta con pasos que terminan. Un bucle mal armado puede no terminar nunca.</p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina una instrucción en la puerta de la bodega: «Mientras la caja esté llena, saca un paquete». Si alguien se olvida de sacar el paquete y solo mira la caja, la caja sigue llena, la instrucción sigue vigente y esa persona se queda mirando para siempre. No es que esté lento: es que nada cambió para que la instrucción deje de valer.</p></div><div class="prose"><p>Un <b>bucle infinito</b> (<i>infinite loop</i>) es un bucle cuya condición nunca se vuelve falsa. El caso típico es olvidar la línea que avanza:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">vuelta = 1</span>
+<span class="ln">while vuelta &lt;= 3:</span>
+<span class="ln">    print("Vuelta", vuelta)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>vuelta</code> vale 1 y nada la cambia. La pregunta «¿1 ≤ 3?» da «sí» en cada vuelta, y el programa escribe «Vuelta 1» sin parar. La computadora no se da cuenta de que es un error: hace exactamente lo que dice el código.</p><p>Para no caer en esto, revisa las <b>tres piezas</b> de todo bucle con contador:</p><ol class="steps"><li><span><b>Empezar</b>: el contador tiene un valor antes del bucle (<code>vuelta = 1</code>).</span></li><li><span><b>Preguntar</b>: la condición usa ese contador (<code>vuelta &lt;= 3</code>).</span></li><li><span><b>Avanzar</b>: el cuerpo cambia el contador en la dirección que acerca la condición a falso (<code>vuelta = vuelta + 1</code>).</span></li></ol><p>Una forma de comprobar la tercera pieza es preguntarse: ¿qué es lo que falta para salir, y baja en cada vuelta? En el ejemplo, lo que falta es 3 − <code>vuelta</code> + 1: vale 3, después 2, después 1, después 0. Si eso baja siempre y no puede bajar para siempre, el bucle termina. Si en alguna vuelta no baja, puede quedarse dando vueltas. En un <code>for</code> sobre una lista, lo que falta es la cantidad de elementos sin visitar, y siempre baja: por eso un <code>for</code> sobre una lista siempre termina.</p></div><figure class="fig fig-comparacion" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 400" style="min-width:740px" role="img" aria-label="El bucle que termina y el bucle infinito. Arriba, las tres piezas de un bucle con contador: empezar, vuelta igual a 1; preguntar, vuelta menor o igual que 3; avanzar, vuelta igual a vuelta más 1. A la izquierda, el bucle que termina: vuelta vale 1, 2, 3 y 4, y lo que falta para salir baja de 3 a 2, a 1 y a 0; con 4 la pregunta da no y el bucle sale. A la derecha, el bucle infinito, al que le falta la pieza avanzar: vuelta vale 1, 1, 1, 1 para siempre, lo que falta sigue en 3 y la pregunta siempre da sí. Abajo, cómo se corta: en los editores de esta página, el componente detiene el programa al pasar de un número de pasos; en la terminal, se detiene con Control más C.">
+<defs><marker id="f05d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+<marker id="f05d4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-m">LAS TRES PIEZAS DE UN BUCLE CON CONTADOR</text>
+<rect x="20" y="38" width="270" height="50" rx="8" class="c-apl"/>
+<text x="34" y="58" class="t t-s t-b k-apl">1. empezar</text><text x="34" y="77" class="t t-mono t-s">vuelta = 1</text>
+<rect x="315" y="38" width="270" height="50" rx="8" class="c-tra"/>
+<text x="329" y="58" class="t t-s t-b k-tra">2. preguntar</text><text x="329" y="77" class="t t-mono t-s">while vuelta &lt;= 3:</text>
+<rect x="610" y="38" width="270" height="50" rx="8" class="c-enl"/>
+<text x="624" y="58" class="t t-s t-b k-enl">3. avanzar</text><text x="624" y="77" class="t t-mono t-s">vuelta = vuelta + 1</text>
+
+<text x="220" y="124" class="t t-b" style="fill:var(--good)" text-anchor="middle">con las tres piezas: termina</text>
+<rect x="20" y="136" width="400" height="168" rx="10" class="caja"/>
+<text x="40" y="160" class="t t-s t-b">vuelta</text><text x="130" y="160" class="t t-s t-b">falta para salir</text><text x="300" y="160" class="t t-s t-b">¿vuelta &lt;= 3?</text>
+<g class="t t-mono">
+<text x="56" y="186">1</text><rect x="130" y="175" width="120" height="14" rx="3" class="c-tra"/><text x="300" y="186" style="fill:var(--good)">sí</text>
+<text x="56" y="212">2</text><rect x="130" y="201" width="80" height="14" rx="3" class="c-tra"/><text x="300" y="212" style="fill:var(--good)">sí</text>
+<text x="56" y="238">3</text><rect x="130" y="227" width="40" height="14" rx="3" class="c-tra"/><text x="300" y="238" style="fill:var(--good)">sí</text>
+<text x="56" y="264">4</text><text x="130" y="264" class="t-m">0</text><text x="300" y="264" class="k-warm">no → sale</text>
+</g>
+<text x="40" y="292" class="t t-s t-m">En cada vuelta, lo que falta baja. Tarde o temprano llega a 0.</text>
+
+<text x="670" y="124" class="t t-b k-warm" text-anchor="middle">sin la pieza 3: no termina nunca</text>
+<rect x="460" y="136" width="420" height="168" rx="10" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="480" y="160" class="t t-s t-b">vuelta</text><text x="570" y="160" class="t t-s t-b">falta para salir</text><text x="740" y="160" class="t t-s t-b">¿vuelta &lt;= 3?</text>
+<g class="t t-mono">
+<text x="496" y="186">1</text><rect x="570" y="175" width="120" height="14" rx="3" class="c-tra"/><text x="740" y="186" style="fill:var(--good)">sí</text>
+<text x="496" y="212">1</text><rect x="570" y="201" width="120" height="14" rx="3" class="c-tra"/><text x="740" y="212" style="fill:var(--good)">sí</text>
+<text x="496" y="238">1</text><rect x="570" y="227" width="120" height="14" rx="3" class="c-tra"/><text x="740" y="238" style="fill:var(--good)">sí</text>
+<text x="496" y="264">1</text><text x="570" y="264" class="t-m">…para siempre</text><text x="740" y="264" style="fill:var(--good)">sí</text>
+</g>
+<path d="M850 260C878 240 878 196 852 180" class="ln s-warm" style="stroke-width:1.6" marker-end="url(#f05d4-w)"/>
+<text x="480" y="292" class="t t-s k-warm">Nada cambia lo que falta: la pregunta siempre da sí.</text>
+
+<text x="20" y="338" class="t t-xs t-m">CÓMO SE CORTA UN BUCLE INFINITO</text>
+<rect x="20" y="348" width="420" height="40" rx="8" class="caja"/>
+<text x="34" y="373" class="t t-s">En esta página: el componente lo detiene tras muchos pasos.</text>
+<rect x="460" y="348" width="420" height="40" rx="8" class="caja"/>
+<text x="474" y="373" class="t t-s">En la terminal: <tspan class="t-b">Ctrl+C</tspan> y Python avisa <tspan class="t-mono">KeyboardInterrupt</tspan>.</text>
+</svg></div><figcaption><b>El bucle que termina y el bucle infinito.</b> Arriba, las tres piezas de un bucle con contador: empezar (<code>vuelta = 1</code>), preguntar (<code>while vuelta &lt;= 3:</code>) y avanzar (<code>vuelta = vuelta + 1</code>). A la izquierda, con las tres piezas: <code>vuelta</code> vale 1, 2, 3 y 4, y una barra de «lo que falta para salir» se acorta en cada fila hasta llegar a 0, cuando la pregunta da no. A la derecha, en naranja, sin la pieza de avanzar: <code>vuelta</code> vale 1 en todas las filas, la barra no se acorta y la pregunta siempre da sí. Abajo, cómo se corta un bucle infinito: en esta página, el componente lo detiene; en la terminal, Ctrl+C.</figcaption></figure><div class="prose"><p>¿Qué pasa si igual se te escapa uno? En los editores de esta página, el componente cuenta las líneas que ejecuta el programa y lo detiene cuando pasa de un límite (100 000 líneas en los editores, 400 pasos en los visualizadores paso a paso), con el aviso «¿un bucle que no termina?». En tu computadora no hay ese límite: el programa sigue hasta que lo detienes con <b>Ctrl+C</b>, que en Python produce un <code>KeyboardInterrupt</code> (interrupción desde el teclado). Las dos prácticas lo muestran.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Rompe a propósito el bucle de los tres panes</h3></div><p>Vas a quitar la pieza que avanza el contador y ver cómo el visualizador detiene el bucle infinito.</p><ol class="steps"><li><span>En el laboratorio «Bucle en cámara lenta», elige «while: tres panes» y ejecútalo paso a paso una vez, para ver el bucle sano: tres vueltas y <code>Total: 0.75</code>.</span></li><li><span>Pulsa «Editar el código» y borra la línea <code>vuelta = vuelta + 1</code>.</span></li><li><span>Pulsa «Ejecutar paso a paso» y después ⏭ (último paso).</span></li><li><span>Vuelve al principio con ⏮, avanza unos pasos y mira la columna <code>vuelta</code> de la tabla de vueltas (muestra las últimas ocho).</span></li></ol><p><b>Qué observar:</b> el programa se detiene con «El programa pasó de 400 pasos y se detuvo: ¿un bucle que no termina?». En la tabla, <code>vuelta</code> vale 1 en todas las filas y <code>total</code> crece sin parar (0.25, 0.5, 0.75, 1.0…): el acumulador sigue trabajando, pero el contador no avanza y la pregunta siempre da sí. No llega a mostrar ningún total, porque el <code>print</code> está después del bucle.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Detén un bucle infinito con Ctrl+C</h3></div><p>Vas a correr en tu computadora un programa que no termina, a propósito, y detenerlo. Necesitas Python y la carpeta del proyecto: descarga <a href="caja-tienda.zip">caja-tienda.zip</a>, descomprímelo y abre una terminal en la carpeta <code>caja-tienda</code> (la terminal a fondo está en <a href="https://aaramirez.github.io/linea-de-comandos/temario.html" target="_blank" rel="noopener">Línea de comandos y PowerShell</a>).</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py cap05_bucles/05_bucle_infinito.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cap05_bucles/05_bucle_infinito.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira la terminal unos segundos: aparece «Vuelta 1 - ¿cuándo termino?» cada medio segundo.</span></li><li><span>Pulsa Ctrl+C (en macOS también es Control+C, no Cmd).</span></li><li><span>Abre el archivo en un editor de texto y lee el comentario de la línea 8.</span></li></ol><p><b>Qué observar:</b> la línea se repite siempre con «Vuelta 1», porque a ese bucle le falta la línea <code>vuelta = vuelta + 1</code>. Al pulsar Ctrl+C, Python se detiene y muestra un mensaje que termina en <code>KeyboardInterrupt</code>, con la línea en la que estaba, casi siempre la de <code>time.sleep</code>: la pausa de medio segundo que lleva el programa para no llenar la pantalla. El último <code>print</code> del archivo nunca se ejecuta. Si agregas <code>vuelta = vuelta + 1</code> al final del cuerpo, con la misma sangría, el programa da tres vueltas y termina solo.</p></div><div class="prose"><p>A veces el bucle infinito es a propósito. Un servidor web, el programa que entrega páginas, repite para siempre «espera un pedido, atiéndelo»; el lector de códigos de barras de un supermercado repite «espera un producto, súmalo». En esos casos, el bucle se escribe <code>while True:</code> («mientras verdadero», una condición que nunca es falsa) y la salida está adentro, con <code>break</code>, que es la sección siguiente.</p></div></section>
+<section><h2>Salir antes o saltar una vuelta: <code>break</code> y <code>continue</code></h2><div class="prose"><p>La cabecera de un bucle decide cuándo termina, pero a veces la decisión aparece en medio del cuerpo. Para eso están dos instrucciones que existen, con el mismo nombre, en casi todos los lenguajes.</p></div><div class="analogia"><b>Imagínalo así</b><p>Amparo suma el cuaderno renglón por renglón. Si llega a un renglón tachado, una venta que se anuló, no lo suma y pasa al siguiente: salta esa vuelta. Si llega al renglón donde escribió «fin del día», deja de sumar, aunque queden páginas en blanco: sale del bucle. Saltar un renglón es <code>continue</code>; dejar de leer es <code>break</code>.</p></div><div class="prose"><p><b><code>continue</code></b> («continuar») abandona la vuelta actual y salta a la siguiente: no ejecuta lo que queda del cuerpo. La caja rechaza las ventas de 0 o menos; con <code>continue</code>, una venta mal escrita no entra al total:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">total = 0</span>
+<span class="ln">for venta in [12.50, 3.75, -2.00, 8.20]:</span>
+<span class="ln">    if venta &lt;= 0:</span>
+<span class="ln">        print("Rechazada:", venta)</span>
+<span class="ln">        continue</span>
+<span class="ln">    total = total + venta</span>
+<span class="ln">print(f"Total: {total:.2f} USD")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Rechazada: -2.0</span>
+<span class="ln">Total: 24.45 USD</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>En la tercera vuelta, <code>venta</code> vale −2.0: la condición se cumple, se muestra el aviso y <code>continue</code> salta a la cuarta vuelta sin pasar por la suma. El total es 12,50 + 3,75 + 8,20 = 24,45 USD.</p><p><b><code>break</code></b> («romper») sale del bucle de inmediato, aunque la condición de la cabecera siga siendo verdadera. Es la pieza que faltaba para pedir ventas sin saber cuántas habrá:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">total = 0</span>
+<span class="ln">while True:</span>
+<span class="ln">    texto = input("Venta (o fin): ")</span>
+<span class="ln">    if texto == "fin":</span>
+<span class="ln">        break</span>
+<span class="ln">    total = total + float(texto)</span>
+<span class="ln">print(f"Total: {total:.2f} USD")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Con las entradas 12.50, 3.75 y fin, muestra <code>Total: 16.25 USD</code>. El bucle pide un texto; si es «fin», <code>break</code> lo corta y el programa sigue en el <code>print</code>. Si no, lo convierte en número y lo suma. Fíjate en el orden: primero se compara el texto con «fin», después se convierte. Al revés, <code>float("fin")</code> daría un <code>ValueError</code>, como viste en el capítulo 3.</p><p>La palabra «fin» es un <b>valor centinela</b> (<i>sentinel value</i>): un valor especial que no es un dato, sino una señal de que los datos se acabaron. Es como el renglón «fin del día» del cuaderno. Un buen centinela no se puede confundir con un dato válido: «fin» nunca es una venta.</p></div><figure class="fig fig-esquema" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:740px" role="img" aria-label="break y continue en un diagrama de flujo. A la izquierda, continue: el bucle for recorre las ventas 12.50, 3.75, menos 2.00 y 8.20. Dentro del cuerpo, un rombo pregunta si la venta es menor o igual que 0. Si sí, se muestra Rechazada y continue salta, con una flecha naranja punteada, de vuelta a la cabecera del bucle sin pasar por la suma: esa vuelta se abandona y empieza la siguiente. Si no, la venta se suma a total. A la derecha, break: un bucle while True pide un texto. Un rombo pregunta si el texto es fin. Si sí, break sale del bucle por una flecha naranja hacia mostrar el total, aunque la condición del while siga siendo verdadera. Si no, el texto se convierte en número y se suma. continue corta una vuelta; break corta el bucle entero.">
+<defs><marker id="f05d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+<marker id="f05d5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<text x="215" y="26" class="t t-b" text-anchor="middle">continue: salta esta vuelta</text>
+<rect x="90" y="40" width="250" height="36" rx="8" class="caja"/>
+<text x="215" y="63" class="t t-mono t-s" text-anchor="middle">for venta in [12.50, 3.75, -2.00, 8.20]:</text>
+<path d="M215 76V100" class="ln" marker-end="url(#f05d5-a)"/>
+<polygon points="215,104 305,146 215,188 125,146" class="c-tra"/>
+<text x="215" y="150" class="t t-mono t-s t-b" text-anchor="middle">venta &lt;= 0</text>
+<path d="M305 146H350" class="ln" marker-end="url(#f05d5-a)"/>
+<text x="314" y="138" class="t t-s t-b" style="fill:var(--good)">sí</text>
+<rect x="354" y="122" width="90" height="48" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="399" y="143" class="t t-s" text-anchor="middle">Rechazada</text>
+<text x="399" y="160" class="t t-mono t-s t-b k-warm" text-anchor="middle">continue</text>
+<path d="M399 122V58H346" class="ln s-warm ln-d" style="stroke-width:1.8" marker-end="url(#f05d5-w)"/>
+<text x="404" y="92" class="t t-s k-warm">a la</text>
+<text x="404" y="106" class="t t-s k-warm">siguiente</text>
+<path d="M215 188V222" class="ln" marker-end="url(#f05d5-a)"/>
+<text x="225" y="212" class="t t-s t-b k-warm">no</text>
+<rect x="105" y="226" width="220" height="40" rx="8" class="c-apl"/>
+<text x="215" y="251" class="t t-mono t-s" text-anchor="middle">total = total + venta</text>
+<path d="M105 246H60V58H86" class="ln" style="stroke-width:1.6" marker-end="url(#f05d5-a)"/>
+<text x="20" y="306" class="t t-s t-m">Con −2.00, la suma no se ejecuta: el total</text>
+<text x="20" y="324" class="t t-s t-m">queda en 24.45 y el bucle sigue con 8.20.</text>
+
+<path d="M460 30V410" class="ln" style="stroke-width:1;stroke-dasharray:2 6"/>
+
+<text x="680" y="26" class="t t-b" text-anchor="middle">break: sale del bucle</text>
+<rect x="590" y="40" width="180" height="36" rx="8" class="caja"/>
+<text x="680" y="63" class="t t-mono t-s" text-anchor="middle">while True:</text>
+<path d="M680 76V96" class="ln" marker-end="url(#f05d5-a)"/>
+<rect x="560" y="100" width="240" height="36" rx="8" class="caja"/>
+<text x="680" y="123" class="t t-mono t-s" text-anchor="middle">texto = input("Venta (o fin): ")</text>
+<path d="M680 136V156" class="ln" marker-end="url(#f05d5-a)"/>
+<polygon points="680,160 780,200 680,240 580,200" class="c-tra"/>
+<text x="680" y="204" class="t t-mono t-s t-b" text-anchor="middle">texto == "fin"</text>
+<path d="M780 200H850V330" class="ln s-warm" style="stroke-width:1.8" marker-end="url(#f05d5-w)"/>
+<text x="790" y="192" class="t t-s t-b" style="fill:var(--good)">sí</text>
+<text x="858" y="260" class="t t-mono t-s t-b k-warm">break</text>
+<path d="M680 240V270" class="ln" marker-end="url(#f05d5-a)"/>
+<text x="690" y="260" class="t t-s t-b k-warm">no</text>
+<rect x="560" y="274" width="240" height="40" rx="8" class="c-apl"/>
+<text x="680" y="299" class="t t-mono t-s" text-anchor="middle">total = total + float(texto)</text>
+<path d="M560 294H520V58H586" class="ln" style="stroke-width:1.6" marker-end="url(#f05d5-a)"/>
+<rect x="770" y="334" width="120" height="40" rx="8" class="caja"/>
+<text x="830" y="359" class="t t-mono t-s" text-anchor="middle">print(total)</text>
+<text x="500" y="350" class="t t-s t-m">True nunca es falso: la única</text>
+<text x="500" y="368" class="t t-s t-m">salida es el break.</text>
+<text x="20" y="400" class="t t-s t-b">continue corta una vuelta; break corta el bucle entero.</text>
+</svg></div><figcaption><b><code>break</code> y <code>continue</code> en un diagrama de flujo.</b> A la izquierda, <code>continue</code>: dentro del <code>for</code>, el rombo <code>venta &lt;= 0</code>; por el «sí», el aviso «Rechazada» y una flecha naranja punteada que vuelve a la cabecera sin pasar por la suma. Por el «no», <code>total = total + venta</code> y la vuelta normal. A la derecha, <code>break</code>: <code>while True</code>, el <code>input</code> y el rombo <code>texto == "fin"</code>; por el «sí», una flecha naranja sale del bucle hacia <code>print(total)</code>; por el «no», la suma y la vuelta al principio. Abajo: <code>continue</code> corta una vuelta; <code>break</code> corta el bucle entero.</figcaption></figure><div class="prose"><p>Úsalos con cuidado. Un bucle con muchos <code>break</code> y <code>continue</code> repartidos se vuelve difícil de seguir, porque ya no basta con leer la cabecera para saber cuándo termina. Un <code>break</code> para un centinela y un <code>continue</code> para descartar datos inválidos al principio del cuerpo son los usos más claros.</p></div></section>
+<section><h2>Acumuladores y contadores: sumatoria, productoria, conteo, máximo y mínimo</h2><div class="prose"><p>Casi todos los bucles de este capítulo hacen lo mismo con una variable: le dan un valor antes, la cambian en cada vuelta y la usan después. Ese patrón tiene nombre.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una alcancía. Antes de empezar, la vacías. Cada día echas lo que te sobró. A fin de mes, la rompes y cuentas lo que hay. La alcancía no sabe cuántos días van ni qué echaste el martes: solo guarda lo acumulado. Si te olvidas de vaciarla al principio, la cuenta del mes sale con lo del mes anterior.</p></div><div class="prose"><p>Un <b>acumulador</b> (<i>accumulator</i>) es una variable que junta un resultado vuelta a vuelta. Tiene siempre tres momentos: un <b>valor inicial</b> antes del bucle, una <b>actualización</b> en cada vuelta y un <b>resultado</b> después. <code>total</code> es un acumulador: empieza en 0, suma cada venta y al final tiene el total del día. Un contador es un acumulador que suma de a 1.</p><p>Este programa calcula cuatro resultados en un solo recorrido de las ventas del día:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">total = 0       # sumatoria: empieza en 0</span>
+<span class="ln">cantidad = 0    # contador: empieza en 0</span>
+<span class="ln">grandes = 0     # conteo con condición: ventas de 20 USD o más</span>
+<span class="ln">for venta in [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]:</span>
+<span class="ln">    total = total + venta</span>
+<span class="ln">    cantidad = cantidad + 1</span>
+<span class="ln">    if venta &gt;= 20:</span>
+<span class="ln">        grandes = grandes + 1</span>
+<span class="ln">    if cantidad == 1:   # la primera venta es, por ahora, la mayor y la menor</span>
+<span class="ln">        mayor = venta</span>
+<span class="ln">        menor = venta</span>
+<span class="ln">    if venta &gt; mayor:</span>
+<span class="ln">        mayor = venta</span>
+<span class="ln">    if venta &lt; menor:</span>
+<span class="ln">        menor = venta</span>
+<span class="ln">print(f"Total: {total:.2f} USD")</span>
+<span class="ln">print(f"Ventas: {cantidad} - con descuento: {grandes}")</span>
+<span class="ln">print(f"Mayor: {mayor:.2f} USD - menor: {menor:.2f} USD")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Total: 55.15 USD</span>
+<span class="ln">Ventas: 6 - con descuento: 1</span>
+<span class="ln">Mayor: 25.00 USD - menor: 1.10 USD</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Cada patrón tiene su valor inicial, y elegirlo mal es el error más común:</p><ul><li><b>Sumatoria</b> (<i>sum</i>): empieza en 0, porque sumar 0 no cambia nada.</li><li><b>Conteo</b> (<i>count</i>): empieza en 0 y suma 1. Con una condición adelante, cuenta solo los que la cumplen: <code>grandes</code> cuenta las ventas que llevan el descuento de 5 % (solo la de 25,00 USD).</li><li><b>Productoria</b> (<i>product</i>): multiplica en cada vuelta, así que empieza en 1, porque multiplicar por 1 no cambia nada. Si empezara en 0, todo daría 0.</li><li><b>Máximo</b> y <b>mínimo</b> (<i>maximum</i>, <i>minimum</i>): empiezan con el primer dato. La primera venta es, por ahora, la mayor y la menor; después, cada venta que supera a <code>mayor</code> toma su lugar. Si <code>menor</code> empezara en 0, ninguna venta sería menor que 0 y el resultado sería 0, una venta que no existe.</li></ul><p>La productoria aparece menos en la caja, pero tiene un uso clásico: contar de cuántas formas se puede ordenar algo. Cuatro productos en un estante se pueden ordenar de 1 × 2 × 3 × 4 formas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">formas = 1      # productoria: empieza en 1, no en 0</span>
+<span class="ln">for numero in range(1, 5):</span>
+<span class="ln">    formas = formas * numero</span>
+<span class="ln">    print("Hasta el producto", numero, "-&gt;", formas, "formas")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La última línea que muestra es <code>Hasta el producto 4 -&gt; 24 formas</code>.</p><p>El <b>promedio</b> (<i>average</i>) no es un acumulador: se calcula al final, con dos acumuladores, dividiendo el total entre la cantidad: 55,15 / 6 = 9,19 USD (el valor exacto es 9,1916…, redondeado a dos decimales). Hay una trampa: un día sin ventas tiene cantidad 0, y dividir entre 0 detiene el programa con un <code>ZeroDivisionError</code>. Por eso el promedio se calcula solo <code>if cantidad &gt; 0</code>.</p></div><figure class="fig fig-comparacion" id="05-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:760px" role="img" aria-label="El patrón del acumulador. Arriba, tres pasos unidos por flechas: un valor inicial antes del bucle, el bucle que lo actualiza en cada vuelta y el resultado después del bucle. Debajo, una tabla con seis acumuladores y lo que dan con las ventas del día. Sumatoria: total empieza en 0, en cada vuelta suma la venta, da 55.15. Conteo: cantidad empieza en 0, suma 1, da 6. Conteo con condición: grandes empieza en 0, suma 1 solo si la venta es de 20 o más, da 1. Productoria: formas empieza en 1, multiplica por el número, con los números del 1 al 4 da 24. Máximo: mayor empieza con la primera venta, cambia si llega una venta más grande, da 25.00. Mínimo: menor empieza con la primera venta, cambia si llega una más chica, da 1.10. Abajo, el promedio no es un acumulador: se calcula al final, total entre cantidad, 55.15 entre 6, 9.19, y solo si cantidad es mayor que 0.">
+<defs><marker id="f05d6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="20" y="20" width="240" height="56" rx="10" class="c-apl"/>
+<text x="140" y="43" class="t t-b k-apl" text-anchor="middle">1. valor inicial</text>
+<text x="140" y="63" class="t t-s" text-anchor="middle">antes del bucle</text>
+<path d="M260 48H316" class="ln" marker-end="url(#f05d6-a)"/>
+<rect x="320" y="20" width="260" height="56" rx="10" class="c-tra"/>
+<text x="450" y="43" class="t t-b k-tra" text-anchor="middle">2. actualizar</text>
+<text x="450" y="63" class="t t-s" text-anchor="middle">en cada vuelta, con la venta</text>
+<path d="M580 48H636" class="ln" marker-end="url(#f05d6-a)"/>
+<rect x="640" y="20" width="240" height="56" rx="10" class="c-enl"/>
+<text x="760" y="43" class="t t-b k-enl" text-anchor="middle">3. resultado</text>
+<text x="760" y="63" class="t t-s" text-anchor="middle">después del bucle</text>
+
+<rect x="20" y="96" width="860" height="250" rx="10" class="caja"/>
+<g class="t t-s t-b">
+<text x="36" y="120">patrón</text><text x="230" y="120">empieza en</text><text x="430" y="120">en cada vuelta</text><text x="740" y="120">ventas del día</text>
+</g>
+<path d="M30 130H870" class="ln" style="stroke-width:1"/>
+<g class="t">
+<text x="36" y="156" class="t-b">sumatoria</text><text x="230" y="156" class="t-mono">total = 0</text><text x="430" y="156" class="t-mono">total = total + venta</text><text x="740" y="156" class="t-mono t-b">55.15</text>
+<text x="36" y="190" class="t-b">conteo</text><text x="230" y="190" class="t-mono">cantidad = 0</text><text x="430" y="190" class="t-mono">cantidad = cantidad + 1</text><text x="740" y="190" class="t-mono t-b">6</text>
+<text x="36" y="224" class="t-b">conteo con condición</text><text x="230" y="224" class="t-mono">grandes = 0</text><text x="430" y="224" class="t-mono">+ 1 si venta &gt;= 20</text><text x="740" y="224" class="t-mono t-b">1</text>
+<text x="36" y="258" class="t-b">productoria</text><text x="230" y="258" class="t-mono k-warm">formas = 1</text><text x="430" y="258" class="t-mono">formas = formas * numero</text><text x="740" y="258" class="t-mono t-b">24 <tspan class="t-s t-m" style="font-weight:400">(1 a 4)</tspan></text>
+<text x="36" y="292" class="t-b">máximo</text><text x="230" y="292">la primera venta</text><text x="430" y="292" class="t-mono">si venta &gt; mayor: cambia</text><text x="740" y="292" class="t-mono t-b">25.00</text>
+<text x="36" y="326" class="t-b">mínimo</text><text x="230" y="326">la primera venta</text><text x="430" y="326" class="t-mono">si venta &lt; menor: cambia</text><text x="740" y="326" class="t-mono t-b">1.10</text>
+</g>
+<text x="230" y="272" class="t t-s k-warm">en 0, todo daría 0</text>
+<rect x="20" y="362" width="860" height="52" rx="10" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="36" y="384" class="t t-s"><tspan class="t-b">El promedio no se acumula: se calcula al final.</tspan> total / cantidad = 55.15 / 6 = <tspan class="t-mono t-b">9.19</tspan></text>
+<text x="36" y="402" class="t t-s">Y solo si cantidad &gt; 0: dividir entre 0 detiene el programa con ZeroDivisionError.</text>
+</svg></div><figcaption><b>El patrón del acumulador.</b> Arriba, sus tres momentos unidos por flechas: valor inicial antes del bucle, actualización en cada vuelta y resultado después. Debajo, una tabla de seis acumuladores con su valor inicial, su actualización y lo que dan con las ventas del día: sumatoria (<code>total = 0</code>, 55.15), conteo (<code>cantidad = 0</code>, 6), conteo con condición (<code>grandes = 0</code>, 1), productoria (<code>formas = 1</code>, 24 con los números del 1 al 4; en naranja, «en 0, todo daría 0»), máximo (la primera venta, 25.00) y mínimo (la primera venta, 1.10). Abajo, en naranja: el promedio se calcula al final, 55.15 / 6 = 9.19, y solo si <code>cantidad &gt; 0</code>.</figcaption></figure><div class="prose"><p>Con todo esto junto, la caja de Tienda Amparo ya puede hacer su primer cierre del día: un <code>while True</code> que pide ventas hasta el centinela «fin», un <code>continue</code> que rechaza las de 0 o menos, tres acumuladores y el promedio protegido.</p></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El cierre de caja: un bucle que pide ventas hasta que escribes «fin» y muestra el total, la mayor y el promedio</h3></div><p class="hint">El programa completo del cierre, con las seis ventas del día en la caja «Entradas». Ejecútalo y compara con los resultados de esta sección. Después prueba los otros días de ejemplo: con una venta de 0, sin ventas o sin «fin» al final. La lectura cuenta las vueltas, las ventas sumadas y las rechazadas, y explica qué pasó cuando algo sale mal. Por último, cambia el programa: agrega la venta menor o el conteo de las que llevan descuento.</p><style>
+[id="05-lab-2"] .fp-ed-ent{display:block}
+[id="05-lab-2"] .fp-ed-ent textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px}
+[id="05-lab-2"] .fp-tr>*,[id="05-lab-2"] .fp-ed>*{min-width:0}
+[id="05-lab-2"] .m05b-cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5em),1fr));gap:6px;margin:4px 0}
+[id="05-lab-2"] .m05b-cifras div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}
+[id="05-lab-2"] .m05b-cifras small{display:block;font:600 .72rem var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+[id="05-lab-2"] .m05b-cifras b{font:600 1.05rem var(--f-mono)}
+</style>
+<p class="hint">Cada línea de «Entradas» es lo que Amparo escribiría en la caja.</p>
+<div class="btns m05b-dias" role="group" aria-label="Día de ejemplo">
+  <button type="button" data-d="dia" aria-pressed="true">Las seis ventas del día</button>
+  <button type="button" data-d="rechazo" aria-pressed="false">Con una venta de 0</button>
+  <button type="button" data-d="vacio" aria-pressed="false">Un día sin ventas</button>
+  <button type="button" data-d="sinfin" aria-pressed="false">Sin «fin» al final</button>
+</div>
+<div class="m05b-ed"></div>
+<div class="m05b-cifras" aria-hidden="true"></div>
+<div class="readout texto" aria-live="polite"><span class="m05b-lectura">Todavía no ejecutaste nada.</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Agrega la venta menor y las ventas con descuento al cierre de caja</h3></div><p>Vas a sumar dos acumuladores al programa del laboratorio «El cierre de caja». Estas son las cuatro líneas del mínimo:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">    if cantidad == 1:</span>
+<span class="ln">        menor = venta</span>
+<span class="ln">    if venta &lt; menor:</span>
+<span class="ln">        menor = venta</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>En el editor del laboratorio, pega esas cuatro líneas debajo de las cuatro de <code>mayor</code>, con la misma sangría.</span></li><li><span>Al final del programa, dentro del <code>if cantidad &gt; 0:</code>, agrega la línea <code>print(f"Menor: {menor:.2f} USD")</code> con la misma sangría que los otros <code>print</code> de ese bloque.</span></li><li><span>Ejecuta con las seis ventas del día.</span></li><li><span>Ahora agrega un contador <code>grandes = 0</code> antes del bucle, súmale 1 dentro del cuerpo cuando <code>venta &gt;= 20</code> y muéstralo al final. Ejecuta otra vez.</span></li><li><span>Por último, mueve <code>grandes = 0</code> adentro del bucle, como primera línea del cuerpo, y ejecuta.</span></li></ol><p><b>Qué observar:</b> la salida suma <code>Menor: 1.10 USD</code> y aparece una casilla «Menor» en la lectura. El contador de ventas con descuento da 1: solo la venta de 25,00 USD llega a 20. Con <code>grandes = 0</code> dentro del bucle, el resultado es 0: el contador vuelve a 0 al empezar cada vuelta, también en la última, la del «fin», que lo borra justo antes del <code>break</code>. Es la alcancía que se vacía todos los días. El capítulo 6 enseña a encontrar ese error con una traza.</p></div></section>
+<section><h2>Bucles anidados: una tabla de filas y columnas</h2><div class="prose"><p>El cuerpo de un bucle puede tener cualquier instrucción, también otro bucle. Así se recorre una tabla.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un reloj. Por cada vuelta de la aguja de las horas, la de los minutos da una vuelta completa, de 0 a 59. La de las horas no avanza hasta que la de los minutos termina su vuelta. Dos bucles, uno dentro del otro: el de afuera es lento; el de adentro, rápido.</p></div><div class="prose"><p>Unos <b>bucles anidados</b> (<i>nested loops</i>) son un bucle dentro del cuerpo de otro. Por cada vuelta del de afuera, el de adentro da todas las suyas. Amparo quiere una tabla para cobrar rápido: el precio de 1, 2 y 3 unidades de pan, leche y huevos.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">print("Cant.   Pan Leche Huevos")</span>
+<span class="ln">for cantidad in range(1, 4):</span>
+<span class="ln">    fila = str(cantidad) + "    "</span>
+<span class="ln">    for precio in [0.25, 1.10, 2.40]:</span>
+<span class="ln">        fila = fila + f"  {cantidad * precio:.2f}"</span>
+<span class="ln">    print(fila)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Cant.   Pan Leche Huevos</span>
+<span class="ln">1      0.25  1.10  2.40</span>
+<span class="ln">2      0.50  2.20  4.80</span>
+<span class="ln">3      0.75  3.30  7.20</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El bucle de afuera recorre las filas: <code>cantidad</code> vale 1, después 2, después 3. En cada fila, el de adentro recorre las columnas: <code>precio</code> vale 0.25, 1.10 y 2.40, y cada vuelta agrega un número a <code>fila</code>. Cuando el de adentro termina, el <code>print</code>, que tiene la sangría del bucle de afuera, muestra la fila completa. La variable <code>fila</code> vuelve a empezar en cada vuelta de afuera, a propósito: cada fila es nueva.</p></div><figure class="fig fig-esquema" id="05-diagrama-7"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:740px" role="img" aria-label="Bucles anidados: una tabla de filas y columnas. A la izquierda, el código: el bucle de afuera, for cantidad in range de 1 a 4, recorre las filas; el bucle de adentro, for precio in la lista 0.25, 1.10 y 2.40, recorre las columnas. A la derecha, la tabla de precios por cantidad, con tres filas, cantidades 1, 2 y 3, y tres columnas, Pan, Leche y Huevos. Cada celda trae su valor y el número de orden en que se visita: fila 1, celdas 1, 2 y 3, con 0.25, 1.10 y 2.40; fila 2, celdas 4, 5 y 6, con 0.50, 2.20 y 4.80; fila 3, celdas 7, 8 y 9, con 0.75, 3.30 y 7.20. Una flecha horizontal muestra que el bucle de adentro recorre una fila completa antes de que el de afuera baje a la siguiente. Abajo: 3 filas por 3 columnas, 9 vueltas del bucle de adentro y 3 del de afuera.">
+<defs><marker id="f05d7-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<rect x="20" y="40" width="340" height="150" rx="10" class="caja"/>
+<rect x="30" y="52" width="320" height="128" rx="8" class="c-tra" style="fill-opacity:.35"/>
+<text x="42" y="74" class="t t-mono t-s"><tspan class="t-b k-tra">for</tspan> cantidad <tspan class="t-b k-tra">in</tspan> range(1, 4):</text>
+<text x="58" y="96" class="t t-mono t-s">fila = …</text>
+<rect x="52" y="106" width="288" height="50" rx="6" class="c-apl"/>
+<text x="62" y="126" class="t t-mono t-s"><tspan class="t-b k-apl">for</tspan> precio <tspan class="t-b k-apl">in</tspan> [0.25, 1.10, 2.40]:</text>
+<text x="78" y="146" class="t t-mono t-s">fila = fila + …</text>
+<text x="58" y="172" class="t t-mono t-s">print(fila)</text>
+<text x="20" y="214" class="t t-s k-tra t-b">bucle de afuera: una vuelta por fila</text>
+<text x="20" y="232" class="t t-s k-apl t-b">bucle de adentro: una vuelta por columna</text>
+<text x="20" y="262" class="t t-s t-m">Por cada vuelta de afuera, el de adentro</text>
+<text x="20" y="280" class="t t-s t-m">da todas las suyas, de principio a fin.</text>
+
+<g class="t t-s t-b">
+<text x="560" y="44" text-anchor="middle">Pan</text><text x="670" y="44" text-anchor="middle">Leche</text><text x="780" y="44" text-anchor="middle">Huevos</text>
+<text x="470" y="44" text-anchor="middle" class="t-m">cant.</text>
+</g>
+<path d="M510 26H830" class="ln s-apl" style="stroke-width:1.6" marker-end="url(#f05d7-a)"/>
+<path d="M432 60V290" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#f05d7-a)"/>
+<g class="t t-mono">
+<text x="470" y="96" text-anchor="middle" class="t-b">1</text>
+<text x="470" y="176" text-anchor="middle" class="t-b">2</text>
+<text x="470" y="256" text-anchor="middle" class="t-b">3</text>
+</g>
+<g>
+<rect x="508" y="60" width="104" height="64" rx="8" class="c-apl"/><rect x="618" y="60" width="104" height="64" rx="8" class="c-apl"/><rect x="728" y="60" width="104" height="64" rx="8" class="c-apl"/>
+<rect x="508" y="140" width="104" height="64" rx="8" class="caja"/><rect x="618" y="140" width="104" height="64" rx="8" class="caja"/><rect x="728" y="140" width="104" height="64" rx="8" class="caja"/>
+<rect x="508" y="220" width="104" height="64" rx="8" class="caja"/><rect x="618" y="220" width="104" height="64" rx="8" class="caja"/><rect x="728" y="220" width="104" height="64" rx="8" class="caja"/>
+</g>
+<g class="t t-xs t-m">
+<text x="518" y="78">①</text><text x="628" y="78">②</text><text x="738" y="78">③</text>
+<text x="518" y="158">④</text><text x="628" y="158">⑤</text><text x="738" y="158">⑥</text>
+<text x="518" y="238">⑦</text><text x="628" y="238">⑧</text><text x="738" y="238">⑨</text>
+</g>
+<g class="t t-mono t-b" style="font-size:15px">
+<text x="560" y="104" text-anchor="middle">0.25</text><text x="670" y="104" text-anchor="middle">1.10</text><text x="780" y="104" text-anchor="middle">2.40</text>
+<text x="560" y="184" text-anchor="middle">0.50</text><text x="670" y="184" text-anchor="middle">2.20</text><text x="780" y="184" text-anchor="middle">4.80</text>
+<text x="560" y="264" text-anchor="middle">0.75</text><text x="670" y="264" text-anchor="middle">3.30</text><text x="780" y="264" text-anchor="middle">7.20</text>
+</g>
+<text x="840" y="96" class="t t-s t-m">← fila 1</text>
+<rect x="430" y="310" width="450" height="52" rx="10" class="caja"/>
+<text x="446" y="332" class="t t-s"><tspan class="t-b">3 filas × 3 columnas = 9 vueltas</tspan> del bucle de adentro</text>
+<text x="446" y="350" class="t t-s t-m">y 3 del de afuera. Con 100 por 100 serían 10 000.</text>
+</svg></div><figcaption><b>Bucles anidados: una tabla de filas y columnas.</b> A la izquierda, el código, con el bucle de afuera (<code>for cantidad in range(1, 4)</code>) en un recuadro y, dentro, el de adentro (<code>for precio in [0.25, 1.10, 2.40]</code>) en otro. A la derecha, la tabla de 3 por 3 con los precios: la flecha de arriba es el bucle de adentro, que recorre una fila; la de la izquierda, el de afuera, que baja de fila en fila. Cada celda trae su número de visita, del ① al ⑨: primero toda la fila 1, después la 2, después la 3. Abajo: 3 × 3 = 9 vueltas del bucle de adentro; con 100 por 100 serían 10 000.</figcaption></figure><div class="prose"><p>Cuenta las vueltas: 3 de afuera y, por cada una, 3 de adentro, en total 3 × 3 = 9. Los bucles anidados multiplican el trabajo. Con 8 productos y cantidades del 1 al 10 son 80 vueltas, nada para una computadora; con 10 000 clientes comparados contra otros 10 000, son 100 millones. Por qué eso importa, y cómo se evita, es tema de <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">Algoritmos y estructuras de datos</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>Los bucles que no ves.</b> Casi todo el software que usas está hecho de bucles. La caja registradora de un supermercado repite «lee un código, busca el precio, súmalo» hasta que la cajera pulsa la tecla de total, que hace de centinela. La app del banco recorre tus movimientos del mes para sumar los gastos: un acumulador. El cierre de facturación de una empresa de servicios recorre, de noche, todas las cuentas de clientes, y dentro de cada cuenta, todos sus consumos: dos bucles anidados. Un servidor web es un <code>while True</code> que espera pedidos. Cuando alguien de sistemas dice que «el proceso se colgó», muchas veces se trata de un bucle que no termina; y cuando dice que «el reporte tarda horas», muchas veces son bucles anidados sobre muchos datos. Saber qué es un bucle te ayuda a entender esas conversaciones aunque nunca escribas uno en el trabajo.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>El acumulador: un valor inicial, un bucle que lo actualiza y un resultado al final.</b> Un bucle escribe una vez un paso que se repite: una cabecera dice cuántas veces o hasta cuándo, y el cuerpo, marcado con sangría, se ejecuta en cada vuelta. <code>while</code> repite mientras una condición sea cierta y la pregunta antes de cada vuelta, así que puede dar cero vueltas; <code>for</code> recorre una lista o los números de <code>range</code>, que empieza en el primero y para antes del tope. Un bucle con contador necesita tres piezas, empezar, preguntar y avanzar; sin la última, es un bucle infinito, que en esta página corta el componente y en la terminal se detiene con Ctrl+C. <code>break</code> sale del bucle, por ejemplo al llegar al centinela «fin», y <code>continue</code> salta una vuelta, por ejemplo una venta rechazada. Los patrones del acumulador, sumatoria y conteo desde 0, productoria desde 1, máximo y mínimo desde el primer dato, resuelven casi todo lo que la caja necesita, y el promedio se calcula al final, solo si hubo ventas. Un bucle dentro de otro recorre una tabla y multiplica las vueltas. En el capítulo siguiente aprendes a seguir estos bucles a mano, con una tabla de traza, para entender qué hacen y encontrar dónde se equivocan.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuántas veces se ejecuta el cuerpo de <code>while vuelta &lt;= 3:</code> si <code>vuelta</code> empieza en 5?</summary><p>Ninguna. La condición se pregunta antes de cada vuelta, y 5 ≤ 3 es falso desde el principio.</p></details><details><summary>¿Qué números da <code>range(2, 5)</code>?</summary><p>2, 3 y 4. Empieza en el primero y se detiene antes del tope, que no se incluye.</p></details><details><summary>Un <code>while</code> no termina nunca. ¿Qué es lo primero que revisas?</summary><p>Que el cuerpo tenga la pieza que avanza: una línea que cambie la variable de la condición en la dirección que la vuelve falsa, como <code>vuelta = vuelta + 1</code>.</p></details><details><summary>¿Qué diferencia hay entre <code>break</code> y <code>continue</code>?</summary><p><code>break</code> sale del bucle entero y el programa sigue después de él; <code>continue</code> abandona solo la vuelta actual y salta a la siguiente.</p></details><details><summary>¿Por qué una productoria empieza en 1 y no en 0?</summary><p>Porque multiplicar por 1 no cambia el resultado, y multiplicar por 0 lo dejaría en 0 para siempre.</p></details><details><summary>¿Por qué el cierre de caja calcula el promedio solo si <code>cantidad &gt; 0</code>?</summary><p>Porque el promedio es total entre cantidad, y en un día sin ventas eso sería dividir entre 0, que detiene el programa con un <code>ZeroDivisionError</code>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el bucle <code>do … while</code> de lenguajes como C, Java o JavaScript, y en qué se diferencia de un <code>while</code>?<small>Pista: busca «do while» en la guía de bucles de MDN.</small></li><li>¿Qué hace la palabra <code>else</code> después de un <code>for</code> o un <code>while</code> en Python, y cuándo se ejecuta?<small>Pista: busca «cláusula else en bucles» en el tutorial de Python.</small></li><li>¿Por qué <code>range(1000000)</code> no ocupa la memoria de un millón de números?<small>Pista: busca «range objeto perezoso» o «lazy sequence».</small></li><li>¿Qué es el «problema de la parada» (<i>halting problem</i>) y qué dice sobre la posibilidad de detectar todos los bucles infinitos?<small>Pista: busca Alan Turing, 1936.</small></li><li>¿Qué es el «bucle de eventos» (<i>event loop</i>) de un navegador o de un servidor?<small>Pista: busca «event loop JavaScript».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/es/3/tutorial/controlflow.html" target="_blank" rel="noopener">Más herramientas para control de flujo <small>el tutorial oficial de Python: <code>while</code>, <code>for</code>, <code>range</code>, <code>break</code> y <code>continue</code>, en español</small></a><a class="vid" href="https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Loops_and_iteration" target="_blank" rel="noopener">Bucles e iteración <small>la guía de MDN sobre los bucles de JavaScript, con <code>do…while</code>, en español</small></a><a class="vid" href="https://go.dev/tour/flowcontrol/1" target="_blank" rel="noopener">A Tour of Go: For <small>el recorrido oficial de Go, que muestra cómo su único <code>for</code> hace también de <code>while</code>, en inglés</small></a><a class="vid" href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor <small>pega cualquier bucle de este capítulo y míralo dar vueltas paso a paso, gratis y sin registro</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="05-lab-1"]');
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const V='[12.50, 3.75, 8.20, 1.10, 25.00, 4.60]';
+  const PATRONES={
+    while:{codigo:'total = 0\nvuelta = 1\nwhile vuelta <= 3:\n    total = total + 0.25\n    vuelta = vuelta + 1\nprint("Total:", total)\n',
+      vars:['vuelta','total'],texto:'Amparo cobra tres panes de 0,25 USD, uno por uno. <b>vuelta</b> es el contador y <b>total</b>, el acumulador.'},
+    suma:{codigo:'total = 0\nfor venta in '+V+':\n    total = total + venta\nprint(f"Total del día: {total:.2f} USD")\n',
+      vars:['venta','total'],texto:'Una vuelta por cada venta del día. <b>total</b> es el acumulador: empieza en 0 y en cada vuelta suma la venta.'},
+    conteo:{codigo:'cantidad = 0\ngrandes = 0\nfor venta in '+V+':\n    cantidad = cantidad + 1\n    if venta >= 20:\n        grandes = grandes + 1\nprint(f"Ventas: {cantidad} - con descuento: {grandes}")\n',
+      vars:['venta','cantidad','grandes'],texto:'Dos contadores: <b>cantidad</b> suma 1 en cada vuelta; <b>grandes</b> suma 1 solo cuando la venta es de 20 USD o más.'},
+    mayor:{codigo:'cantidad = 0\nfor venta in '+V+':\n    cantidad = cantidad + 1\n    if cantidad == 1:\n        mayor = venta\n    if venta > mayor:\n        mayor = venta\nprint(f"Mayor: {mayor:.2f} USD")\n',
+      vars:['venta','cantidad','mayor'],texto:'<b>mayor</b> empieza con la primera venta y solo cambia cuando llega una venta más grande.'}
+  };
+  let actual='while';
+  const lectura=raiz.querySelector('.m05a-lectura'),tabla=raiz.querySelector('.m05a-vueltas');
+  function cabecera(codigo){const ls=codigo.split('\n');for(let k=0;k<ls.length;k++)if(/^(for|while)\b/.test(ls[k]))return k+1;return 0;}
+  function vueltas(r,hasta,lineaCab){
+    const filas=[];let vistas=0;
+    for(let k=0;k<=hasta&&k<r.pasos.length;k++){
+      const p=r.pasos[k];
+      if(p.linea===lineaCab){vistas++;if(vistas>1)filas.push(p.pila[0].variables);}
+    }
+    return filas;}
+  function pintarTabla(filas,vars){
+    if(!filas.length){tabla.innerHTML='';return;}
+    const MAX=8,ocultas=Math.max(0,filas.length-MAX),vis=filas.slice(ocultas);
+    tabla.innerHTML='<table><caption>Al terminar cada vuelta</caption><thead><tr><th>vuelta</th>'+vars.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+
+      (ocultas?'<tr><td colspan="'+(vars.length+1)+'" class="hint">… '+ocultas+' vueltas antes</td></tr>':'')+vis.map((f,k)=>'<tr'+(k===vis.length-1?' class="m05a-ahora"':'')+'><td>'+(ocultas+k+1)+'</td>'+vars.map(v=>'<td>'+FP.esc(f[v]===undefined?'—':f[v])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';}
+  const traza=FP.traza(raiz.querySelector('.m05a-tr'),{codigo:PATRONES.while.codigo,filas:9,
+    alPaso(p,i,r){
+      const pat=PATRONES[actual];
+      // El código que se trazó (el lector puede haberlo editado): la lista que arma el componente
+      const codigo=[...raiz.querySelectorAll('.m05a-tr .fp-tr-lista li')].map(li=>li.textContent).join('\n');
+      const cab=cabecera(codigo);
+      const filas=cab?vueltas(r,i,cab):[];
+      pintarTabla(filas,pat.vars);
+      const ahora=p.pila[0].variables,antes=i>0?r.pasos[i-1].pila[0].variables:{};
+      const cambios=Object.keys(ahora).filter(k=>antes[k]!==ahora[k]&&i>0).map(k=>'<b>'+FP.esc(k)+'</b> '+(antes[k]===undefined?'nace con '+FP.esc(ahora[k]):'pasa de '+FP.esc(antes[k])+' a '+FP.esc(ahora[k])));
+      if(p.evento==='fin'){
+        if(r.error){lectura.innerHTML='<span class="warn">'+FP.esc(r.error.mensaje)+'</span> '+(r.error.tipo==='Detenido'?'La condición del bucle nunca se volvió falsa. ¿Falta la línea que hace avanzar al contador?':'Lee el mensaje de error debajo del código.');}
+        else lectura.innerHTML='<span class="ok">El bucle dio '+filas.length+' vueltas y terminó.</span> '+pat.texto;
+      }else{
+        lectura.innerHTML='Vueltas completas: <b>'+filas.length+'</b>. '+(cambios.length?'En el último paso, '+cambios.join('; ')+'.':(p.linea===cab?'La línea '+cab+' es la cabecera del bucle: decide si hay otra vuelta.':'Nada cambió en el último paso.'));
+      }
+    }});
+  const area=raiz.querySelector('.m05a-tr textarea.fp-ed-area');
+  raiz.querySelectorAll('.m05a-pat button').forEach(b=>b.addEventListener('click',()=>{
+    actual=b.dataset.k;
+    raiz.querySelectorAll('.m05a-pat button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    const ed=raiz.querySelector('.m05a-tr .fp-tr-ed');if(ed&&!ed.hidden)ed.click();
+    traza.poner(PATRONES[actual].codigo);area.rows=Math.max(5,PATRONES[actual].codigo.split('\n').length);
+    tabla.innerHTML='';lectura.innerHTML=PATRONES[actual].texto+' Pulsa «Ejecutar paso a paso».';
+  }));
+  lectura.innerHTML=PATRONES.while.texto+' Pulsa «Ejecutar paso a paso».';
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="05-lab-2"]');
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const DIAS={
+    dia:['12.50','3.75','8.20','1.10','25.00','4.60','fin'],
+    rechazo:['12.50','0','3.75','fin'],
+    vacio:['fin'],
+    sinfin:['12.50','3.75']
+  };
+  const CODIGO='total = 0\ncantidad = 0\nwhile True:\n    texto = input("Venta (o fin): ")\n    if texto == "fin":\n        break\n    venta = float(texto)\n    if venta <= 0:\n        print("  Rechazada: una venta debe ser mayor que 0")\n        continue\n    cantidad = cantidad + 1\n    total = total + venta\n    if cantidad == 1:\n        mayor = venta\n    if venta > mayor:\n        mayor = venta\nprint("Ventas:", cantidad)\nif cantidad > 0:\n    print(f"Total: {total:.2f} USD")\n    print(f"Mayor: {mayor:.2f} USD")\n    print(f"Promedio: {total / cantidad:.2f} USD")\n';
+  const lectura=raiz.querySelector('.m05b-lectura'),cifras=raiz.querySelector('.m05b-cifras');
+  const inicial='Todavía no ejecutaste nada.';
+  const ed=FP.editor(raiz.querySelector('.m05b-ed'),{codigo:CODIGO,entradas:DIAS.dia,
+    alCorrer(r){
+      const ent=raiz.querySelector('.fp-ed-ent textarea');
+      const dadas=FP.lineas(ent.value);
+      const pedidas=(r.salida.match(/\(o fin\): /g)||[]).length;
+      const rech=(r.salida.match(/Rechazada/g)||[]).length;
+      const dato=k=>{const m=r.salida.match(new RegExp('^'+k+': (.*)$','m'));return m?m[1]:null;};
+      const cs=[['Ventas',dato('Ventas')],['Total',dato('Total')],['Mayor',dato('Mayor')],['Menor',dato('Menor')],['Promedio',dato('Promedio')]].filter(c=>c[1]!==null);
+      cifras.innerHTML=cs.map(c=>'<div><small>'+c[0]+'</small><b>'+FP.esc(c[1])+'</b></div>').join('');
+      if(r.error){
+        lectura.innerHTML=r.error.tipo==='EOFError'
+          ?'<span class="warn">Se acabaron las entradas antes de «fin».</span> El bucle pidió '+pedidas+' veces y la caja «Entradas» tenía '+dadas.length+' líneas. Como <code>while True</code> solo termina con <code>break</code>, y el <code>break</code> solo llega con «fin», <code>input()</code> se quedó sin nada que leer.'
+          :r.error.tipo==='Detenido'
+          ?'<span class="warn">El programa no terminaba y se detuvo.</span> ¿Quitaste el <code>break</code> o la línea que lee la siguiente entrada?'
+          :'<span class="warn">'+FP.esc(r.error.tipo)+(r.error.linea?' en la línea '+r.error.linea:'')+'.</span> Lee la última línea del mensaje: dice qué pasó.';
+        return;}
+      const n=dato('Ventas');
+      let t='<span class="ok">Cierre listo.</span> El bucle dio '+pedidas+(pedidas===1?' vuelta: ':' vueltas: ')+(pedidas-1-rech)+' ventas sumadas'+(rech?', '+rech+' rechazada'+(rech>1?'s':'')+' (saltada con <code>continue</code>)':'')+' y una última vuelta para el «fin», que la cortó con <code>break</code>.';
+      if(n==='0')t+=' Sin ventas no hay promedio: el <code>if cantidad &gt; 0</code> evita dividir entre 0.';
+      else if(dato('Promedio'))t+=' El promedio es el total dividido entre la cantidad.';
+      if(dadas.length>pedidas)t+=' Quedaron '+(dadas.length-pedidas)+' entradas sin leer después del «fin».';
+      lectura.innerHTML=t;
+    },
+    alRestaurar(){lectura.textContent=inicial;cifras.innerHTML='';marcar('dia');}
+  });
+  function marcar(d){raiz.querySelectorAll('.m05b-dias button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===d?'true':'false'));}
+  raiz.querySelectorAll('.m05b-dias button').forEach(b=>b.addEventListener('click',()=>{
+    marcar(b.dataset.d);
+    raiz.querySelector('.fp-ed-ent textarea').value=DIAS[b.dataset.d].join('\n');
+    lectura.textContent='Entradas cambiadas: pulsa «Ejecutar».';cifras.innerHTML='';
+  }));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recursión · Fundamentos de programación · Fundamentos de programación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lo que vale en cualquier lenguaje: qué es un algoritmo, valores y variables, condiciones, bucles, funciones, colecciones, recursión, errores y una primera prueba, con ejemplos en Python que corren en la misma página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="recursion">
+<header class="topbar"><a class="brand" href="index.html">Fundamentos de <b>programación</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 14</span><h1>Recursión: una función que se llama a sí misma</h1><p class="lede">Hay problemas que se resuelven mejor si se miran como una versión más pequeña de sí mismos: para ordenar cinco productos en el estante, eliges el primero y ordenas los cuatro que quedan. Una función recursiva hace eso: se llama a sí misma con un problema más chico, hasta llegar a uno tan pequeño que la respuesta es obvia. En este capítulo escribes tus primeras funciones recursivas con los datos de la caja de Amparo, miras cómo se apilan sus llamadas en la memoria, rompes una a propósito para ver cómo se desborda la pila y comparas la recursión con el bucle que ya conoces.</p></header>
+<section><h2>La idea: muñecas rusas y escaleras</h2><div class="prose"><p>En el capítulo 7 viste que una función puede llamar a otra: <code>cobrar</code> llamaba a <code>con_impuesto</code>, y la pila de llamadas guardaba dónde volver. Este capítulo da un paso que al principio parece un truco: una función que se llama <b>a sí misma</b>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en unas muñecas rusas, las que se abren y tienen otra igual adentro, un poco más chica. Para llegar a la más pequeña no necesitas un método nuevo para cada muñeca: haces siempre lo mismo, abrir la que tienes en la mano. Paras cuando encuentras una que no se abre. O piensa en una escalera: para subir diez escalones, subes uno y después subes los nueve que quedan, que es el mismo problema, con un escalón menos. Cuando quedan cero escalones, ya llegaste.</p></div><div class="prose"><p>Eso es la <b>recursión</b> (<i>recursion</i>): resolver un problema usando la solución de un problema más pequeño del mismo tipo. Una <b>función recursiva</b> (<i>recursive function</i>) es una función que, dentro de su propio cuerpo, se llama a sí misma con un dato más chico.</p><p>Amparo tiene un ejemplo a la mano. Quiere acomodar cinco productos en el estante de la entrada (pan, leche, huevos, arroz y café) y se pregunta de cuántas formas distintas puede ordenarlos. Para el primer lugar tiene 5 opciones. Una vez elegido ese, le quedan 4 productos para los otros cuatro lugares, y eso es el mismo problema, con un producto menos. Con 4 productos, elige uno y quedan 3. Así hasta que no queda ninguno: con cero productos hay una sola forma de ordenarlos, que es no hacer nada.</p><p>La respuesta es 5 × 4 × 3 × 2 × 1 = 120 formas. Esa multiplicación tiene nombre: el <b>factorial</b> (<i>factorial</i>) de 5, que se escribe <code>5!</code>. Y la forma de pensarla, «5 opciones, por las formas de ordenar los 4 que quedan», es recursiva.</p></div><figure class="fig fig-esquema" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:720px" role="img" aria-label="Dos imágenes de la recursión. A la izquierda, seis muñecas rusas de mayor a menor, cada una con el problema que representa: ordenar 5 productos, 4, 3, 2, 1 y 0. Una flecha va de cada muñeca a la siguiente: el mismo problema, con un producto menos. La última, la más chica, no se abre: es el caso base, porque 0 productos se ordenan de una sola forma. A la derecha, una escalera de cinco escalones: subir 5 escalones es subir uno y después subir 4; con 0 escalones, ya llegaste. Abajo, la frase que une las dos imágenes: resolver un paso y confiar el resto a la misma receta.">
+<defs>
+<marker id="f11d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+</defs>
+<text x="30" y="26" class="t t-xs t-m">ORDENAR 5 PRODUCTOS EN EL ESTANTE</text>
+<rect x="30" y="50" width="74" height="150" rx="33" class="c-tra"/><circle cx="67" cy="84" r="16" class="caja"/><text x="67" y="160" class="t t-b k-tra" text-anchor="middle" style="font-size:22px">5</text>
+<rect x="126" y="70" width="66" height="130" rx="29" class="c-tra"/><circle cx="159" cy="100" r="14" class="caja"/><text x="159" y="166" class="t t-b k-tra" text-anchor="middle" style="font-size:20px">4</text>
+<rect x="214" y="90" width="58" height="110" rx="26" class="c-tra"/><circle cx="243" cy="116" r="12" class="caja"/><text x="243" y="172" class="t t-b k-tra" text-anchor="middle" style="font-size:18px">3</text>
+<rect x="294" y="110" width="50" height="90" rx="22" class="c-tra"/><circle cx="319" cy="132" r="10" class="caja"/><text x="319" y="178" class="t t-b k-tra" text-anchor="middle" style="font-size:16px">2</text>
+<rect x="366" y="130" width="42" height="70" rx="18" class="c-tra"/><circle cx="387" cy="148" r="8" class="caja"/><text x="387" y="186" class="t t-b k-tra" text-anchor="middle" style="font-size:15px">1</text>
+<rect x="430" y="150" width="34" height="50" rx="15" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/><text x="447" y="183" class="t t-b" text-anchor="middle" style="font-size:15px;fill:var(--good)">0</text>
+<path d="M106 182H122" class="ln" marker-end="url(#f11d1-a)"/>
+<path d="M194 186H210" class="ln" marker-end="url(#f11d1-a)"/>
+<path d="M274 188H290" class="ln" marker-end="url(#f11d1-a)"/>
+<path d="M346 190H362" class="ln" marker-end="url(#f11d1-a)"/>
+<path d="M410 192H426" class="ln" marker-end="url(#f11d1-a)"/>
+<text x="447" y="124" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">caso base</text>
+<text x="447" y="140" class="t t-xs" text-anchor="middle" style="fill:var(--good)">no se abre</text>
+<text x="67" y="220" class="t t-s t-mono" text-anchor="middle">n = 5</text>
+<text x="159" y="220" class="t t-s t-mono" text-anchor="middle">n = 4</text>
+<text x="243" y="220" class="t t-s t-mono" text-anchor="middle">n = 3</text>
+<text x="319" y="220" class="t t-s t-mono" text-anchor="middle">n = 2</text>
+<text x="387" y="220" class="t t-s t-mono" text-anchor="middle">n = 1</text>
+<text x="447" y="220" class="t t-s t-mono" text-anchor="middle">n = 0</text>
+<text x="30" y="252" class="t t-s">Cada muñeca es el mismo problema, con un producto menos.</text>
+<text x="30" y="270" class="t t-s">La última no se abre: 0 productos se ordenan de una sola forma.</text>
+<line x1="500" y1="40" x2="500" y2="280" class="ln ln-d"/>
+<text x="530" y="26" class="t t-xs t-m">SUBIR 5 ESCALONES</text>
+<text x="530" y="46" class="t t-xs t-m">(EL NÚMERO: ESCALONES QUE QUEDAN)</text>
+<path d="M530 230H590V200H650V170H710V140H770V110H830V80H880" class="ln" style="stroke:var(--accent);stroke-width:3"/>
+<text x="560" y="222" class="t t-b" text-anchor="middle">5</text>
+<text x="620" y="192" class="t t-b" text-anchor="middle">4</text>
+<text x="680" y="162" class="t t-b" text-anchor="middle">3</text>
+<text x="740" y="132" class="t t-b" text-anchor="middle">2</text>
+<text x="800" y="102" class="t t-b" text-anchor="middle">1</text>
+<text x="855" y="72" class="t t-b" text-anchor="middle" style="fill:var(--good)">0</text>
+<text x="530" y="252" class="t t-s">Subir 5 = subir 1 y después subir 4.</text>
+<text x="530" y="270" class="t t-s">Con 0 escalones, ya llegaste: caso base.</text>
+<rect x="150" y="290" width="600" height="30" rx="8" class="caja"/>
+<text x="450" y="310" class="t t-b" text-anchor="middle">Resolver un paso y confiar el resto a la misma receta.</text>
+</svg></div><figcaption><b>Dos imágenes de la recursión.</b> A la izquierda, seis muñecas rusas de mayor a menor, cada una con el problema que representa: ordenar 5 productos, 4, 3, 2, 1 y 0. Una flecha va de cada una a la siguiente, el mismo problema con un producto menos, y la última, la que no se abre, es el caso base: 0 productos se ordenan de una sola forma. A la derecha, una escalera de cinco escalones: subir 5 escalones es subir uno y después subir 4. Abajo, la frase que une las dos: resolver un paso y confiar el resto a la misma receta.</figcaption></figure><div class="prose"><p>La recursión no es una función especial de Python. Es una forma de pensar que existe en casi todos los lenguajes: JavaScript, Go, Java o C la permiten igual, y algunos lenguajes, como Haskell, la usan en lugar de los bucles.</p></div></section>
+<section><h2>El caso base y el caso recursivo</h2><div class="prose"><p>Toda función recursiva que funciona tiene dos partes, y se reconocen siempre igual.</p></div><div class="analogia"><b>Imagínalo así</b><p>Vuelve a la escalera. Las instrucciones tienen dos frases. La primera: «si no quedan escalones, ya llegaste». La segunda: «si quedan, sube uno y aplica estas mismas instrucciones a los que faltan». Sin la primera, seguirías levantando el pie para siempre. Sin la segunda, nunca subirías.</p></div><div class="prose"><ul><li>El <b>caso base</b> (<i>base case</i>) es el problema tan pequeño que se responde sin llamar a nadie. En el estante, cero productos se ordenan de una sola forma. En la escalera, cero escalones significa que ya llegaste.</li><li>El <b>caso recursivo</b> (<i>recursive case</i>) es el resto: hace una parte del trabajo y le pasa lo que falta a una llamada a la misma función, con un dato más chico. Cinco productos son 5 opciones por las formas de ordenar 4.</li></ul><p>En pseudocódigo, antes de escribir una sola línea de Python:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">función factorial(n):</span>
+<span class="ln">    si n es 0:</span>
+<span class="ln">        devolver 1                       ← caso base</span>
+<span class="ln">    si no:</span>
+<span class="ln">        devolver n × factorial(n − 1)    ← caso recursivo</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La regla de oro tiene tres partes, y conviene revisarlas cada vez que escribes una función recursiva:</p><ol class="steps"><li><span><b>Hay al menos un caso base</b>, y se pregunta primero.</span></li><li><span><b>Cada llamada recursiva recibe un dato más chico</b>, que se acerca al caso base: <code>n − 1</code> se acerca a 0.</span></li><li><span><b>El caso base se alcanza siempre</b> para los datos que la función acepta. Si alguien pide <code>factorial(-1)</code>, restar 1 nunca llega a 0, y ese es el error de la sección «La recursión sin caso base».</span></li></ol></div><figure class="fig fig-flujo" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:720px" role="img" aria-label="El diagrama de flujo de una función recursiva. Arriba, la entrada factorial de n. Un rombo pregunta si n es 0. Por el sí, el caso base: devolver 1, en verde. Por el no, el caso recursivo: calcular r igual a factorial de n menos 1, y después devolver n por r. Una flecha punteada lleva del caso recursivo de vuelta a la entrada, con el rótulo: la misma función, con n menos 1. Al costado, las tres preguntas para revisar una función recursiva: si hay caso base y se pregunta primero, si el dato se achica (n menos 1 se acerca a 0) y si siempre se llega (factorial de menos 1 no llega).">
+<defs>
+<marker id="f11d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+<marker id="f11d2-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+</defs>
+<rect x="200" y="20" width="200" height="40" rx="20" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="300" y="45" class="t t-b t-mono" text-anchor="middle">factorial(n)</text>
+<path d="M300 60V78" class="ln" marker-end="url(#f11d2-a)"/>
+<path d="M300 80L380 120L300 160L220 120Z" class="caja"/>
+<text x="300" y="125" class="t t-b" text-anchor="middle">¿n es 0?</text>
+<path d="M380 120H426" class="ln" marker-end="url(#f11d2-a)"/>
+<text x="402" y="112" class="t t-s t-m" text-anchor="middle">sí</text>
+<rect x="430" y="95" width="190" height="50" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="525" y="116" class="t t-b t-mono" text-anchor="middle">devolver 1</text>
+<text x="525" y="134" class="t t-s" text-anchor="middle" style="fill:var(--good)">caso base</text>
+<path d="M300 160V196" class="ln" marker-end="url(#f11d2-a)"/>
+<text x="310" y="184" class="t t-s t-m">no</text>
+<rect x="180" y="200" width="240" height="56" rx="8" class="c-tra"/>
+<text x="300" y="221" class="t t-s k-tra" text-anchor="middle">caso recursivo</text>
+<text x="300" y="242" class="t t-b t-mono" text-anchor="middle">r = factorial(n − 1)</text>
+<path d="M300 256V286" class="ln" marker-end="url(#f11d2-a)"/>
+<rect x="180" y="290" width="240" height="44" rx="8" class="c-tra"/>
+<text x="300" y="317" class="t t-b t-mono" text-anchor="middle">devolver n × r</text>
+<path d="M180 228H120V40H196" class="ln ln-d" style="stroke:var(--accent)" marker-end="url(#f11d2-c)"/>
+<text x="108" y="134" class="t t-s" text-anchor="middle" transform="rotate(-90 108 134)" style="fill:var(--accent)">la misma función, con n − 1</text>
+<rect x="650" y="150" width="230" height="190" rx="8" class="caja"/>
+<text x="666" y="174" class="t t-xs t-m">TRES PREGUNTAS</text>
+<text x="666" y="200" class="t t-b">1. ¿Hay caso base?</text>
+<text x="682" y="218" class="t t-s t-m">y se pregunta primero</text>
+<text x="666" y="248" class="t t-b">2. ¿El dato se achica?</text>
+<text x="682" y="266" class="t t-s t-m t-mono">n − 1 se acerca a 0</text>
+<text x="666" y="296" class="t t-b">3. ¿Siempre se llega?</text>
+<text x="682" y="314" class="t t-s t-m t-mono">factorial(−1) no llega</text>
+</svg></div><figcaption><b>El diagrama de flujo de una función recursiva.</b> Arriba, la entrada <code>factorial(n)</code>. Un rombo pregunta «¿n es 0?». Por el sí, el caso base: devolver 1, en verde. Por el no, el caso recursivo: calcular <code>r = factorial(n − 1)</code> y después devolver <code>n × r</code>. Una flecha punteada lleva de la caja del caso recursivo de vuelta a la entrada con el rótulo «la misma función, con n − 1». Al costado, las tres preguntas: ¿hay caso base?, ¿el dato se achica?, ¿siempre se llega?</figcaption></figure><div class="prose"><p>Hay una idea más, que es la que hace que la recursión se pueda escribir sin marearse. Cuando escribes el caso recursivo, <b>no sigas mentalmente todas las llamadas</b>. Supón que <code>factorial(n - 1)</code> ya funciona y devuelve la respuesta correcta para <code>n - 1</code>, y pregúntate solo esto: con esa respuesta en la mano, ¿cómo saco la de <code>n</code>? Si <code>factorial(4)</code> vale 24, entonces <code>factorial(5)</code> es 5 × 24. Los programadores le dicen a esto el <b>salto de fe recursivo</b> (<i>recursive leap of faith</i>), y es el patrón del capítulo: confiar en que la llamada más pequeña funciona y ocuparse solo del paso actual. No es fe ciega: se apoya en que el caso base es correcto y en que cada paso, a partir de uno correcto, da otro correcto.</p></div></section>
+<section><h2>Factorial, potencia y suma de una lista</h2><div class="prose"><p>Los tres ejemplos clásicos para aprender recursión caben en la caja de Amparo. Los tres están en la carpeta <code>cap11_recursion/</code> del proyecto.</p><p><b>El factorial.</b> El pseudocódigo pasa a Python casi palabra por palabra:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def factorial(n):</span>
+<span class="ln">    if n == 0:                       # caso base: se responde sin llamar a nadie</span>
+<span class="ln">        return 1</span>
+<span class="ln">    return n * factorial(n - 1)      # caso recursivo: el mismo problema, más pequeño</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("Formas de ordenar 5 productos:", factorial(5))</span>
+<span class="ln">print("Formas de ordenar los 8 productos:", factorial(8))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Formas de ordenar 5 productos: 120</span>
+<span class="ln">Formas de ordenar los 8 productos: 40320</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Fíjate en que no hace falta un <code>else</code>: si <code>n</code> es 0, el <code>return 1</code> termina la función y la última línea nunca se ejecuta. Con los ocho productos de la tienda, Amparo tendría 40 320 formas de llenar el estante. El factorial crece muy rápido, y por eso aparece cada vez que hay que contar ordenamientos.</p><p><b>La potencia.</b> Elevar un número a una potencia es multiplicarlo por sí mismo varias veces: 2⁸ es 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2. Mirada con ojos recursivos, 2⁸ es 2 × 2⁷, y cualquier número elevado a 0 vale 1. ¿Para qué le sirve a Amparo? Si una clienta puede llevar o no llevar cada uno de los 8 productos, cada producto tiene 2 opciones, y las canastas distintas posibles son 2⁸:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def potencia(base, exponente):</span>
+<span class="ln">    if exponente == 0:</span>
+<span class="ln">        return 1</span>
+<span class="ln">    return base * potencia(base, exponente - 1)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("Canastas posibles con 8 productos:", potencia(2, 8))</span>
+<span class="ln">print("2 elevado a 10:", potencia(2, 10))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Canastas posibles con 8 productos: 256</span>
+<span class="ln">2 elevado a 10: 1024</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El dato que se achica es el exponente: 8, 7, 6… hasta 0. La base no cambia. Una función recursiva puede recibir varios datos; lo importante es que al menos uno se acerque al caso base.</p><p><b>La suma de una lista.</b> Las ventas del día de ejemplo son <code>[12.50, 3.75, 8.20, 1.10, 25.00, 4.60]</code>. En el capítulo 9 las sumaste con un bucle. La versión recursiva piensa así: el total de la lista es la primera venta más el total del resto. Y una lista vacía suma 0.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def suma(ventas):</span>
+<span class="ln">    if len(ventas) == 0:             # una lista vacía suma 0</span>
+<span class="ln">        return 0</span>
+<span class="ln">    return ventas[0] + suma(ventas[1:])</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">ventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]</span>
+<span class="ln">print("Total del día:", round(suma(ventas), 2))</span>
+<span class="ln">print("Sin redondear:", suma(ventas))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Total del día: 55.15</span>
+<span class="ln">Sin redondear: 55.150000000000006</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>ventas[1:]</code> es una notación nueva: la <b>rebanada</b> (<i>slice</i>) de la lista desde la posición 1 hasta el final, es decir, la lista sin su primer elemento. Es una lista nueva, una copia, y la original no cambia. Cada llamada recibe una lista con un elemento menos: seis, cinco, cuatro… hasta la lista vacía.</p><p>¿Y ese <code>55.150000000000006</code>? No es un error de la recursión. Como viste en el capítulo 3, los números reales se guardan en binario y algunos, como 8.20, no caben exactos. La versión recursiva suma de atrás hacia adelante (primero 4.60 + 0, después 25.00 + 4.60, y así), y en otro orden los pequeños redondeos se acumulan distinto. Por eso el total se muestra con <code>round(…, 2)</code>, como en los capítulos anteriores.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira los marcos de la suma recursiva en Python Tutor</h3></div><p>Vas a pegar la suma recursiva en Python Tutor (pythontutor.com), un visualizador público y gratuito que no pide cuenta, y avanzar paso a paso para ver cada llamada con su propia lista.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def suma(ventas):</span>
+<span class="ln">    if len(ventas) == 0:</span>
+<span class="ln">        return 0</span>
+<span class="ln">    return ventas[0] + suma(ventas[1:])</span>
+<span class="ln"></span>
+<span class="ln">total = suma([12.50, 3.75, 8.20])</span>
+<span class="ln">print(total)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Entra en pythontutor.com/python-compiler.html. Si el sitio te pregunta el lenguaje, elige Python.</span></li><li><span>Borra lo que haya en el editor, pega el programa y pulsa <b>Visualize Execution</b>.</span></li><li><span>Avanza con <b>Next</b> hasta que aparezcan cuatro recuadros de <code>suma</code> uno debajo de otro, a la derecha (en la columna <i>Frames</i>).</span></li><li><span>Sigue avanzando y mira qué pasa con los recuadros cuando aparece <i>Return value</i>.</span></li></ol><p><b>Qué observar:</b> cada llamada tiene su propio recuadro con su propia variable <code>ventas</code>, y la lista se achica de una a otra: tres ventas, dos, una y ninguna. El cuarto recuadro, el de la lista vacía, es el caso base: devuelve 0 sin llamar a nadie. Desde ahí los recuadros desaparecen en orden inverso, cada uno con su valor de retorno: 8.2, 11.95 y 24.45. La última línea imprime 24.45. Es la pila de llamadas de la sección siguiente, dibujada por otra herramienta.</p></div><div class="prose"><h3>En otros lenguajes</h3><p>El factorial en JavaScript y en Go. Cambian las llaves, los tipos y la palabra para definir la función; las dos partes, caso base y caso recursivo, son las mismas.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">function factorial(n) {</span>
+<span class="ln">  if (n === 0) return 1;</span>
+<span class="ln">  return n * factorial(n - 1);</span>
+<span class="ln">}</span>
+<span class="ln">console.log(factorial(5));   // 120</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">func factorial(n int) int {</span>
+<span class="ln">	if n == 0 {</span>
+<span class="ln">		return 1</span>
+<span class="ln">	}</span>
+<span class="ln">	return n * factorial(n-1)</span>
+<span class="ln">}</span>
+<span class="ln">// fmt.Println(factorial(5)) muestra 120</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La pila de llamadas en una función recursiva</h2><div class="prose"><p>¿Cómo puede una función llamarse a sí misma sin pisar sus propias variables? Si <code>factorial(5)</code> tiene su <code>n</code> en 5 y llama a <code>factorial(4)</code>, que pone <code>n</code> en 4, ¿no se pierde el 5? No se pierde, y la razón es la pila de llamadas del capítulo 7.</p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina que Amparo le pide a su sobrino que cuente los billetes de un fajo. El sobrino separa uno, anota «1 más lo que dé el resto» en un papelito, lo deja sobre la mesa y le pide a otro el resto del fajo. Ese otro hace lo mismo y deja su papelito encima. Cuando por fin alguien recibe un fajo vacío, responde «cero». Entonces se resuelven los papelitos de arriba hacia abajo: cada uno suma su 1 al número que le llegó y lo pasa al de abajo.</p></div><div class="prose"><p>Cada vez que se llama a una función, aunque sea la misma, Python crea un <b>marco</b> (<i>stack frame</i>): un espacio nuevo con sus propias variables locales y la línea a la que debe volver. Los marcos se guardan en la <b>pila de llamadas</b> (<i>call stack</i>), una pila como la de platos: el último que entra es el primero que sale. Así, <code>factorial(5)</code> tiene su marco con <code>n = 5</code>, y <code>factorial(4)</code> tiene otro marco, con otra <code>n</code> que vale 4. Son variables distintas que se llaman igual.</p><p>La ejecución de <code>factorial(5)</code> tiene dos fases:</p><ul><li><b>Bajada, o apilar.</b> <code>factorial(5)</code> no puede terminar todavía: necesita el valor de <code>factorial(4)</code>, así que lo llama y queda esperando, con su multiplicación a medias. <code>factorial(4)</code> llama a <code>factorial(3)</code>, y así hasta <code>factorial(0)</code>. En ese momento hay seis marcos de <code>factorial</code> apilados, más el del programa.</li><li><b>Subida, o desapilar.</b> <code>factorial(0)</code> es el caso base: devuelve 1 y su marco sale de la pila. <code>factorial(1)</code> recibe ese 1, termina su cuenta (1 × 1 = 1) y devuelve. <code>factorial(2)</code> recibe 1 y devuelve 2; <code>factorial(3)</code> devuelve 6; <code>factorial(4)</code>, 24, y <code>factorial(5)</code>, 120.</li></ul><p>Las multiplicaciones no se hacen al bajar, sino al subir: cada marco espera la respuesta del de arriba para terminar la suya.</p></div><figure class="fig fig-esquema" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 380" style="min-width:740px" role="img" aria-label="La pila de factorial de 5, al bajar y al subir. A la izquierda, la bajada: seis marcos apilados de abajo arriba sobre el marco del programa, desde factorial de 5 con n igual a 5 hasta factorial de 0 con n igual a 0. Cada uno tiene su multiplicación pendiente, como 5 por signo de pregunta; el de factorial de 0 es el caso base y responde 1 sin esperar a nadie. A la derecha, la subida: los mismos marcos con la cuenta terminada y, entre ellos, flechas hacia abajo con el valor que devuelve cada uno: 1, 1, 2, 6, 24 y 120, que llega al programa.">
+<defs>
+<marker id="f11d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+<marker id="f11d3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker>
+</defs>
+<text x="40" y="26" class="t t-xs t-m">BAJADA: CADA LLAMADA ESPERA A LA DE ARRIBA</text>
+<text x="500" y="26" class="t t-xs t-m">SUBIDA: CADA UNA DEVUELVE SU RESULTADO</text>
+<text x="40" y="52" class="t t-s">El caso base es el único marco que responde sin esperar a nadie.</text>
+<rect x="40" y="320" width="230" height="34" rx="6" class="caja"/><text x="54" y="342" class="t t-s t-b">programa</text><text x="256" y="342" class="t t-s t-mono t-m" text-anchor="end">factorial(5)?</text>
+<rect x="40" y="280" width="230" height="34" rx="6" class="c-tra"/><text x="54" y="302" class="t t-s t-mono">factorial(5) · n = 5</text><text x="256" y="302" class="t t-s t-mono t-b" text-anchor="end">5 × ?</text>
+<rect x="40" y="240" width="230" height="34" rx="6" class="c-tra"/><text x="54" y="262" class="t t-s t-mono">factorial(4) · n = 4</text><text x="256" y="262" class="t t-s t-mono t-b" text-anchor="end">4 × ?</text>
+<rect x="40" y="200" width="230" height="34" rx="6" class="c-tra"/><text x="54" y="222" class="t t-s t-mono">factorial(3) · n = 3</text><text x="256" y="222" class="t t-s t-mono t-b" text-anchor="end">3 × ?</text>
+<rect x="40" y="160" width="230" height="34" rx="6" class="c-tra"/><text x="54" y="182" class="t t-s t-mono">factorial(2) · n = 2</text><text x="256" y="182" class="t t-s t-mono t-b" text-anchor="end">2 × ?</text>
+<rect x="40" y="120" width="230" height="34" rx="6" class="c-tra"/><text x="54" y="142" class="t t-s t-mono">factorial(1) · n = 1</text><text x="256" y="142" class="t t-s t-mono t-b" text-anchor="end">1 × ?</text>
+<rect x="40" y="80" width="230" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/><text x="54" y="102" class="t t-s t-mono">factorial(0) · n = 0</text><text x="256" y="102" class="t t-s t-mono t-b" text-anchor="end" style="fill:var(--good)">1</text>
+<path d="M300 350V88" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#f11d3-a)"/>
+<text x="318" y="220" class="t t-s t-b" text-anchor="middle" transform="rotate(-90 318 220)" style="fill:var(--accent)">se apilan</text>
+<line x1="380" y1="70" x2="380" y2="360" class="ln ln-d"/>
+<rect x="470" y="320" width="250" height="34" rx="6" class="caja"/><text x="484" y="342" class="t t-s t-b">programa</text><text x="706" y="342" class="t t-s t-mono t-b" text-anchor="end">recibe 120</text>
+<rect x="470" y="280" width="250" height="34" rx="6" class="c-tra"/><text x="484" y="302" class="t t-s t-mono">factorial(5) = 5 × 24 = 120</text>
+<rect x="470" y="240" width="250" height="34" rx="6" class="c-tra"/><text x="484" y="262" class="t t-s t-mono">factorial(4) = 4 × 6 = 24</text>
+<rect x="470" y="200" width="250" height="34" rx="6" class="c-tra"/><text x="484" y="222" class="t t-s t-mono">factorial(3) = 3 × 2 = 6</text>
+<rect x="470" y="160" width="250" height="34" rx="6" class="c-tra"/><text x="484" y="182" class="t t-s t-mono">factorial(2) = 2 × 1 = 2</text>
+<rect x="470" y="120" width="250" height="34" rx="6" class="c-tra"/><text x="484" y="142" class="t t-s t-mono">factorial(1) = 1 × 1 = 1</text>
+<rect x="470" y="80" width="250" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/><text x="484" y="102" class="t t-s t-mono">factorial(0) = 1</text>
+<path d="M740 100C760 104 760 128 742 134" class="ln" style="stroke:var(--good)" marker-end="url(#f11d3-g)"/><text x="768" y="122" class="t t-s t-mono t-b" style="fill:var(--good)">1</text>
+<path d="M740 140C760 144 760 168 742 174" class="ln" style="stroke:var(--good)" marker-end="url(#f11d3-g)"/><text x="768" y="162" class="t t-s t-mono t-b" style="fill:var(--good)">1</text>
+<path d="M740 180C760 184 760 208 742 214" class="ln" style="stroke:var(--good)" marker-end="url(#f11d3-g)"/><text x="768" y="202" class="t t-s t-mono t-b" style="fill:var(--good)">2</text>
+<path d="M740 220C760 224 760 248 742 254" class="ln" style="stroke:var(--good)" marker-end="url(#f11d3-g)"/><text x="768" y="242" class="t t-s t-mono t-b" style="fill:var(--good)">6</text>
+<path d="M740 260C760 264 760 288 742 294" class="ln" style="stroke:var(--good)" marker-end="url(#f11d3-g)"/><text x="768" y="282" class="t t-s t-mono t-b" style="fill:var(--good)">24</text>
+<path d="M740 300C760 304 760 328 742 334" class="ln" style="stroke:var(--good)" marker-end="url(#f11d3-g)"/><text x="768" y="322" class="t t-s t-mono t-b" style="fill:var(--good)">120</text>
+<path d="M850 88V350" style="stroke:var(--good);stroke-width:2.5" marker-end="url(#f11d3-g)"/>
+<text x="868" y="220" class="t t-s t-b" text-anchor="middle" transform="rotate(-90 868 220)" style="fill:var(--good)">se desapilan</text>
+</svg></div><figcaption><b>La pila de <code>factorial(5)</code>, al bajar y al subir.</b> A la izquierda, la bajada: seis marcos apilados de abajo arriba, desde <code>factorial(5)</code> con <code>n = 5</code> hasta <code>factorial(0)</code> con <code>n = 0</code>, sobre el marco del programa. Cada uno tiene su multiplicación pendiente, como <code>5 × ?</code>. A la derecha, la subida: los mismos marcos y, entre ellos, flechas hacia abajo con el valor que devuelve cada uno: 1, 1, 2, 6, 24 y 120. Arriba, una nota: el caso base es el único marco que responde sin esperar a nadie.</figcaption></figure><div class="prose"><p>Puedes ver las dos fases con <code>print</code>. El programa <code>02_factorial_con_traza.py</code> agrega un parámetro <code>nivel</code> que solo sirve para sangrar los mensajes: cada llamada escribe cuando entra y cuando sale.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def factorial(n, nivel):</span>
+<span class="ln">    sangria = "    " * nivel</span>
+<span class="ln">    print(sangria + "entra factorial(" + str(n) + ")")</span>
+<span class="ln">    if n == 0:</span>
+<span class="ln">        resultado = 1</span>
+<span class="ln">    else:</span>
+<span class="ln">        resultado = n * factorial(n - 1, nivel + 1)</span>
+<span class="ln">    print(sangria + "sale factorial(" + str(n) + ") y devuelve " + str(resultado))</span>
+<span class="ln">    return resultado</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">factorial(5, 0)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">entra factorial(5)</span>
+<span class="ln">    entra factorial(4)</span>
+<span class="ln">        entra factorial(3)</span>
+<span class="ln">            entra factorial(2)</span>
+<span class="ln">                entra factorial(1)</span>
+<span class="ln">                    entra factorial(0)</span>
+<span class="ln">                    sale factorial(0) y devuelve 1</span>
+<span class="ln">                sale factorial(1) y devuelve 1</span>
+<span class="ln">            sale factorial(2) y devuelve 2</span>
+<span class="ln">        sale factorial(3) y devuelve 6</span>
+<span class="ln">    sale factorial(4) y devuelve 24</span>
+<span class="ln">sale factorial(5) y devuelve 120</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La salida tiene forma de punta de flecha: entra de arriba hacia la derecha y sale de vuelta hacia la izquierda. La llamada que entró primero es la última que sale.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Pila de llamadas recursiva: sigue el factorial de 5 y mira cómo se apilan y desapilan las llamadas</h3></div><p class="hint">Pulsa «Ejecutar paso a paso» y avanza con «Siguiente». La torre de la derecha (debajo, en el teléfono) muestra las llamadas abiertas, con la más nueva arriba: cada una tiene su propia <code>n</code> y espera la respuesta de la de arriba. Al llegar a <code>factorial(0)</code>, mira cómo empiezan a salir con su valor de retorno. Puedes cambiar el 5 por otro número con «Editar el código» y volver a ejecutar.</p><style>
+[id="11-lab-1"] *{font-variant-ligatures:none}
+[id="11-lab-1"] .m11a-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="11-lab-1"] .m11a-cols>*{min-width:0}
+[id="11-lab-1"] .m11a-t{font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+[id="11-lab-1"] .m11a-torre{display:flex;flex-direction:column;gap:4px;min-height:3em}
+[id="11-lab-1"] .m11a-piso{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:400 .82rem/1.4 var(--f-mono);background:var(--card);color:var(--ink)}
+[id="11-lab-1"] .m11a-piso small{font:400 .76rem var(--f-body);color:var(--muted)}
+[id="11-lab-1"] .m11a-arriba{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+[id="11-lab-1"] .m11a-dev{background:var(--good-soft);border-color:var(--good)}
+[id="11-lab-1"] .m11a-dev small{color:var(--ink)}
+[id="11-lab-1"] .m11a-prog{background:var(--paper)}
+[id="11-lab-1"] .m11a-vacia{color:var(--muted);font:400 .84rem var(--f-body);margin:0}
+</style>
+<div class="m11a-cols">
+  <div class="m11a-tr"></div>
+  <div>
+    <p class="m11a-t">Llamadas abiertas (la más nueva arriba)</p>
+    <div class="m11a-torre" aria-live="polite"><p class="m11a-vacia">Todavía no hay llamadas: ejecuta el programa paso a paso.</p></div>
+  </div>
+</div>
+<div class="readout" aria-live="polite"><span class="m11a-lectura">Todavía no ejecutaste nada.</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Corre el factorial con traza en tu computadora</h3></div><p>Necesitas Python 3.11 o más nuevo y el proyecto <code>caja-tienda</code> descomprimido (descárgalo de <a href="caja-tienda.zip">caja-tienda.zip</a>). Abre una terminal en la carpeta <code>caja-tienda</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py cap11_recursion/01_factorial.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py cap11_recursion/02_factorial_con_traza.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cap11_recursion/01_factorial.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 cap11_recursion/02_factorial_con_traza.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre el primero y comprueba los dos resultados: 120 y 40320.</span></li><li><span>Corre el segundo y cuenta las líneas que empiezan con «entra» y las que empiezan con «sale».</span></li><li><span>Abre <code>02_factorial_con_traza.py</code> en tu editor, cambia la última línea por <code>factorial(3, 0)</code>, guarda y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> hay tantas líneas «entra» como «sale», seis de cada una para <code>factorial(5)</code> y cuatro para <code>factorial(3)</code>: cada llamada que se abre se cierra. La sangría más profunda es la del caso base, <code>factorial(0)</code>, que es el único que sale justo después de entrar, sin llamar a nadie. Los valores de retorno aparecen en el orden inverso al de las entradas.</p></div></section>
+<section><h2>La recursión sin caso base y el desbordamiento de la pila</h2><div class="prose"><p>¿Qué pasa si se olvida el caso base? Quita las dos primeras líneas del cuerpo del factorial y queda esto:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def factorial(n):</span>
+<span class="ln">    return n * factorial(n - 1)      # falta el caso base: nunca deja de llamarse</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print(factorial(5))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>factorial(5)</code> llama a <code>factorial(4)</code>, que llama a <code>factorial(3)</code>… y al llegar a <code>factorial(0)</code> no hay nada que lo detenga: llama a <code>factorial(-1)</code>, a <code>factorial(-2)</code>, y así para siempre. Ninguna llamada termina, porque todas esperan a la siguiente. Cada una deja su marco en la pila, y la pila crece.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como apilar platos sucios sin lavar ninguno. Cada plato nuevo va encima del anterior, y ninguno sale porque todos esperan que alguien lave el de arriba. Tarde o temprano la pila toca el techo y alguien tiene que decir «basta».</p></div><div class="prose"><p>La memoria de una computadora es grande, pero no infinita, y la parte reservada para la pila de llamadas es bastante más chica que el resto. Cuando un programa intenta apilar más marcos de los que caben, ocurre un <b>desbordamiento de pila</b> (<i>stack overflow</i>), el error que le da nombre al conocido sitio de preguntas y respuestas para programadores. Para no llegar a romper la memoria, Python cuenta los marcos y se detiene antes, al llegar a un <b>límite de recursión</b> (<i>recursion limit</i>). En una instalación normal ese límite es 1000: lo puedes consultar con <code>sys.getrecursionlimit()</code>, y el programa <code>05_sin_caso_base.py</code> lo imprime antes de fallar. Al llegar al límite, Python detiene el programa con un <code>RecursionError</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Límite de la pila de Python: 1000</span>
+<span class="ln">Traceback (most recent call last):</span>
+<span class="ln">  File "…\cap11_recursion\05_sin_caso_base.py", line 12, in &lt;module&gt;</span>
+<span class="ln">    print(factorial(5))</span>
+<span class="ln">          ~~~~~~~~~^^^</span>
+<span class="ln">  File "…\cap11_recursion\05_sin_caso_base.py", line 9, in factorial</span>
+<span class="ln">    return n * factorial(n - 1)      # falta el caso base: nunca deja de llamarse</span>
+<span class="ln">               ~~~~~~~~~^^^^^^^</span>
+<span class="ln">  File "…\cap11_recursion\05_sin_caso_base.py", line 9, in factorial</span>
+<span class="ln">    return n * factorial(n - 1)      # falta el caso base: nunca deja de llamarse</span>
+<span class="ln">               ~~~~~~~~~^^^^^^^</span>
+<span class="ln">  File "…\cap11_recursion\05_sin_caso_base.py", line 9, in factorial</span>
+<span class="ln">    return n * factorial(n - 1)      # falta el caso base: nunca deja de llamarse</span>
+<span class="ln">               ~~~~~~~~~^^^^^^^</span>
+<span class="ln">  [Previous line repeated 996 more times]</span>
+<span class="ln">RecursionError: maximum recursion depth exceeded</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>(La ruta del archivo está acortada con <code>…</code>; en tu terminal aparece completa.) Cómo se lee un mensaje así, línea por línea, es el tema del capítulo 12. Por ahora basta la última línea, <i>maximum recursion depth exceeded</i>, «se superó la profundidad máxima de recursión», y la penúltima: Python no repite la misma línea mil veces, sino que avisa que se repitió 996 veces más. Las tres que muestra, más esas 996, son las 999 llamadas a <code>factorial</code> que cupieron; con el marco del programa, suman los 1000 del límite.</p><p>El caso base que falta no es la única forma de llegar aquí. También pasa cuando el caso base existe, pero el dato no lo alcanza nunca. El factorial correcto, el que pregunta <code>if n == 0</code>, se desborda igual si alguien le pide <code>factorial(-1)</code>: restar 1 a un número negativo nunca da 0. Y <code>factorial(2.5)</code> pasa por 1.5, 0.5 y -0.5 sin tocar el 0. Es la tercera parte de la regla de oro: el caso base se tiene que alcanzar siempre para los datos que la función acepta. En el capítulo 12 vas a ver cómo rechazar un dato así antes de empezar.</p><p>El límite se puede subir con <code>sys.setrecursionlimit()</code>, pero la documentación de Python advierte que se haga con cuidado: el máximo posible depende de la plataforma, y un límite demasiado alto puede hacer que Python mismo se cierre de golpe. Casi siempre, la solución no es un límite más alto, sino un caso base que funcione o un bucle.</p></div><figure class="fig fig-esquema" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 430" style="min-width:740px" role="img" aria-label="La pila que crece hasta el límite. Una línea roja horizontal arriba marca el límite de Python: 1000 marcos. A la izquierda, la pila de un factorial con caso base: sube desde el programa hasta factorial de 0 y vuelve a bajar, muy lejos de la línea. A la derecha, la misma función sin caso base: los marcos pasan de largo por factorial de 0, siguen con factorial de menos 1, de menos 2 y así, hasta factorial de menos 993, que toca la línea; ahí aparece el recuadro RecursionError: maximum recursion depth exceeded. Abajo, cómo lo dice cada lenguaje: Python, RecursionError; JavaScript, RangeError: Maximum call stack size exceeded; Go, fatal error: stack overflow.">
+<defs>
+<marker id="f11d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+</defs>
+<line x1="20" y1="46" x2="880" y2="46" style="stroke:var(--warm);stroke-width:2.5;stroke-dasharray:8 5"/>
+<text x="20" y="36" class="t t-s t-b k-warm">límite de Python: 1000 marcos</text>
+<text x="60" y="118" class="t t-xs t-m">CON CASO BASE</text>
+<text x="60" y="136" class="t t-s">sube hasta factorial(0) y baja</text>
+<rect x="60" y="164" width="220" height="22" rx="4" style="fill:var(--good-soft);stroke:var(--good)"/><text x="72" y="179" class="t t-s t-mono">factorial(0)</text>
+<rect x="60" y="190" width="220" height="22" rx="4" class="c-tra"/><text x="72" y="205" class="t t-s t-mono">factorial(1)</text>
+<rect x="60" y="216" width="220" height="22" rx="4" class="c-tra"/><text x="72" y="231" class="t t-s t-mono">factorial(2)</text>
+<rect x="60" y="242" width="220" height="22" rx="4" class="c-tra"/><text x="72" y="257" class="t t-s t-mono">factorial(3)</text>
+<rect x="60" y="268" width="220" height="22" rx="4" class="c-tra"/><text x="72" y="283" class="t t-s t-mono">factorial(4)</text>
+<rect x="60" y="294" width="220" height="22" rx="4" class="c-tra"/><text x="72" y="309" class="t t-s t-mono">factorial(5)</text>
+<rect x="60" y="320" width="220" height="22" rx="4" class="caja"/><text x="72" y="335" class="t t-s t-b">programa</text>
+<path d="M300 334V172" class="ln" marker-end="url(#f11d4-a)"/>
+<path d="M316 172V334" class="ln" marker-end="url(#f11d4-a)"/>
+<text x="330" y="258" class="t t-s t-m">7 marcos</text>
+<line x1="420" y1="70" x2="420" y2="350" class="ln ln-d"/>
+<rect x="490" y="50" width="220" height="22" rx="4" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="502" y="65" class="t t-s t-mono">factorial(−993)</text>
+<text x="600" y="90" class="t t-b" text-anchor="middle">⋮</text>
+<rect x="490" y="112" width="220" height="22" rx="4" class="c-tra"/><text x="502" y="127" class="t t-s t-mono">factorial(−2)</text>
+<rect x="490" y="138" width="220" height="22" rx="4" class="c-tra"/><text x="502" y="153" class="t t-s t-mono">factorial(−1)</text>
+<rect x="490" y="164" width="220" height="22" rx="4" class="c-tra"/><text x="502" y="179" class="t t-s t-mono">factorial(0)</text><text x="698" y="179" class="t t-xs t-m" text-anchor="end">sigue de largo</text>
+<rect x="490" y="190" width="220" height="22" rx="4" class="c-tra"/><text x="502" y="205" class="t t-s t-mono">factorial(1)</text>
+<rect x="490" y="216" width="220" height="22" rx="4" class="c-tra"/><text x="502" y="231" class="t t-s t-mono">factorial(2)</text>
+<rect x="490" y="242" width="220" height="22" rx="4" class="c-tra"/><text x="502" y="257" class="t t-s t-mono">factorial(3)</text>
+<rect x="490" y="268" width="220" height="22" rx="4" class="c-tra"/><text x="502" y="283" class="t t-s t-mono">factorial(4)</text>
+<rect x="490" y="294" width="220" height="22" rx="4" class="c-tra"/><text x="502" y="309" class="t t-s t-mono">factorial(5)</text>
+<rect x="490" y="320" width="220" height="22" rx="4" class="caja"/><text x="502" y="335" class="t t-s t-b">programa</text>
+<text x="456" y="200" class="t t-xs t-m" text-anchor="middle" transform="rotate(-90 456 200)">SIN CASO BASE</text>
+<path d="M730 334V58" class="ln" marker-end="url(#f11d4-a)"/>
+<rect x="746" y="60" width="140" height="66" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="756" y="80" class="t t-s t-mono t-b k-warm">RecursionError:</text>
+<text x="756" y="98" class="t t-s t-mono">maximum recursion</text>
+<text x="756" y="114" class="t t-s t-mono">depth exceeded</text>
+<text x="746" y="150" class="t t-s">999 llamadas a</text>
+<text x="746" y="166" class="t t-s">factorial más el</text>
+<text x="746" y="182" class="t t-s">programa: 1000</text>
+<rect x="20" y="362" width="860" height="60" rx="8" class="caja"/>
+<text x="36" y="384" class="t t-s t-b">Python</text><text x="130" y="384" class="t t-s t-mono">RecursionError: maximum recursion depth exceeded</text>
+<text x="36" y="400" class="t t-s t-b">JavaScript</text><text x="130" y="400" class="t t-s t-mono">RangeError: Maximum call stack size exceeded</text>
+<text x="36" y="416" class="t t-s t-b">Go</text><text x="130" y="416" class="t t-s t-mono">fatal error: stack overflow</text>
+</svg></div><figcaption><b>La pila que crece hasta el límite.</b> A la izquierda, una pila de marcos con un caso base: sube hasta <code>factorial(0)</code> y vuelve a bajar, sin acercarse a una línea roja horizontal marcada «límite: 1000 marcos». A la derecha, la misma función sin caso base: los marcos siguen de largo por <code>factorial(0)</code>, <code>factorial(-1)</code>, <code>factorial(-2)</code>… hasta tocar la línea roja, donde aparece el recuadro <code>RecursionError: maximum recursion depth exceeded</code>. Abajo, cómo lo dice cada lenguaje: Python, <code>RecursionError</code>; JavaScript, <code>RangeError: Maximum call stack size exceeded</code>; Go, <code>fatal error: stack overflow</code>.</figcaption></figure><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Quita el caso base: mira crecer la pila hasta que el programa falla</h3></div><p class="hint">Elige la versión con caso base o sin él y un tamaño de pila, y pulsa «Ejecutar». Después mueve el deslizador de pasos o usa los botones para recorrer la ejecución: la torre muestra las llamadas abiertas y la barra, cuánto de la pila está ocupado. Para que la torre quepa en la pantalla, el laboratorio baja el límite de Python de 1000 a 30, 60 o 100. Con caso base, la pila sube y baja; sin él, sube hasta el límite y el programa se detiene con el mismo <code>RecursionError</code>.</p><style>
+[id="11-lab-2"] *{font-variant-ligatures:none}
+[id="11-lab-2"] .m11b-cod{margin:8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:400 .84rem/1.5 var(--f-mono);white-space:pre;overflow-x:auto}
+[id="11-lab-2"] .m11b-cols{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;align-items:stretch;margin-top:8px}
+[id="11-lab-2"] .m11b-t{font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+[id="11-lab-2"] .m11b-torre{display:flex;flex-direction:column;gap:3px;min-height:4em}
+[id="11-lab-2"] .m11b-piso{border:1px solid var(--line);border-radius:5px;padding:2px 8px;font:400 .8rem/1.4 var(--f-mono);background:var(--c-tra-s);color:var(--ink);overflow-wrap:anywhere}
+[id="11-lab-2"] .m11b-piso.m11b-arriba{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+[id="11-lab-2"] .m11b-piso.m11b-base{background:var(--good-soft);border-color:var(--good)}
+[id="11-lab-2"] .m11b-piso.m11b-mal{background:var(--warm-soft);border-color:var(--warm);box-shadow:0 0 0 1px var(--warm)}
+[id="11-lab-2"] .m11b-piso.m11b-prog{background:var(--paper)}
+[id="11-lab-2"] .m11b-salto{font:400 .78rem var(--f-body);color:var(--muted);text-align:center;padding:2px 0}
+[id="11-lab-2"] .m11b-medidor{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+[id="11-lab-2"] .m11b-tubo{position:relative;flex:1;min-height:160px;width:46px;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper)}
+[id="11-lab-2"] .m11b-lleno{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--accent);transition:height .15s}
+[id="11-lab-2"] .m11b-lleno.m11b-full{background:var(--warm)}
+[id="11-lab-2"] .m11b-num{font:700 .9rem var(--f-mono);text-align:center}
+[id="11-lab-2"] .m11b-ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px;font:500 .84rem var(--f-display)}
+[id="11-lab-2"] .m11b-ctl input{width:100%}
+</style>
+<div class="opciones">
+  <label>Versión <select class="m11b-ver"><option value="sin" selected>Sin caso base</option><option value="con">Con caso base</option></select></label>
+  <label>Tamaño de la pila <select class="m11b-lim"><option value="30">30 llamadas</option><option value="60" selected>60 llamadas</option><option value="100">100 llamadas</option></select></label>
+</div>
+<pre class="m11b-cod" aria-label="El programa que se va a ejecutar"></pre>
+<div class="btns">
+  <button type="button" class="primary m11b-ir">Ejecutar</button>
+  <button type="button" class="m11b-ini" disabled aria-label="Primer paso">⏮</button>
+  <button type="button" class="m11b-ant" disabled aria-label="Paso anterior">◀</button>
+  <button type="button" class="m11b-sig" disabled aria-label="Paso siguiente">▶</button>
+  <button type="button" class="m11b-fin" disabled aria-label="Último paso">⏭</button>
+  <span class="m11b-estado hint" aria-live="polite"></span>
+</div>
+<label class="m11b-ctl"><span>Paso</span><input type="range" class="m11b-paso" min="0" max="0" value="0" disabled><output class="m11b-pasoout">–</output></label>
+<div class="m11b-cols">
+  <div><p class="m11b-t">Llamadas abiertas (la más nueva arriba)</p><div class="m11b-torre"></div></div>
+  <div class="m11b-medidor"><p class="m11b-t">Pila</p><div class="m11b-tubo" role="img" aria-label="Cuánto de la pila está ocupado"><div class="m11b-lleno"></div></div><div class="m11b-num">0</div></div>
+</div>
+<pre class="fp-ed-salida m11b-sal" hidden></pre>
+<div class="readout" aria-live="polite"><span class="m11b-lectura">Elige una versión y pulsa «Ejecutar».</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Desborda la pila a propósito y mira el límite</h3></div><p>Con el proyecto <code>caja-tienda</code>, corre el factorial sin caso base. Falla a propósito: no rompe nada, Python lo detiene solo.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py cap11_recursion/05_sin_caso_base.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cap11_recursion/05_sin_caso_base.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Lee la primera línea que imprime, antes del error.</span></li><li><span>Baja hasta el final del mensaje y lee las dos últimas líneas.</span></li><li><span>Abre el archivo en tu editor y, antes del <code>return</code>, agrega las dos líneas del caso base: <code>if n == 0:</code> y, debajo y con cuatro espacios más de sangría, <code>return 1</code>. Guarda y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> la primera línea dice que el límite es 1000. El error termina con <code>[Previous line repeated 996 more times]</code> y <code>RecursionError: maximum recursion depth exceeded</code>: Python no muestra mil veces la misma línea, sino que las resume. Con el caso base de vuelta, el programa imprime 120 después del límite. La única diferencia entre un programa que se desborda y uno que funciona son esas dos líneas.</p></div><div class="prose"><h3>En otros lenguajes</h3><p>Todos los lenguajes tienen una pila de tamaño limitado, y todos se quejan cuando se llena, cada uno a su manera. Corrimos el mismo factorial sin caso base en los tres:</p><ul><li><b>JavaScript</b>, en Node, lanza un error que el programa puede atrapar: <code>RangeError: Maximum call stack size exceeded</code>.</li><li><b>Go</b> deja crecer la pila mucho más (en esta máquina, hasta un límite de 1000 millones de bytes, un gigabyte), y al final detiene el programa entero con <code>fatal error: stack overflow</code>.</li><li><b>Python</b>, como viste, cuenta llamadas en lugar de bytes y se detiene a las 1000, con <code>RecursionError</code>.</li></ul></div></section>
+<section><h2>Recursión frente a bucle: el mismo problema de las dos formas</h2><div class="prose"><p>La suma de las ventas ya la sabías hacer con un bucle. Pon las dos versiones una al lado de la otra:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def suma_con_bucle(ventas):</span>
+<span class="ln">    total = 0</span>
+<span class="ln">    for venta in ventas:</span>
+<span class="ln">        total = total + venta</span>
+<span class="ln">    return total</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def suma_recursiva(ventas):</span>
+<span class="ln">    if len(ventas) == 0:</span>
+<span class="ln">        return 0</span>
+<span class="ln">    return ventas[0] + suma_recursiva(ventas[1:])</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Las dos dan 55,15 USD con las ventas del día. Y las piezas se corresponden: el valor inicial del acumulador (<code>total = 0</code>) es el caso base (la lista vacía devuelve 0); la vuelta del bucle (<code>total + venta</code>) es el caso recursivo (<code>ventas[0] + …</code>); y la condición que hace terminar al bucle, que se acaben las ventas, es la misma que hace llegar al caso base.</p></div><div class="analogia"><b>Imagínalo así</b><p>Son dos formas de contar las monedas de un frasco. Con el bucle, Amparo saca una moneda a la vez y suma en voz alta: 12,50, 16,25, 24,45… Con la recursión, se lo pasa a otra persona: «cuéntame el frasco sin esta moneda, y después le sumo la mía». Las dos llegan al mismo número. La primera solo necesita a Amparo; la segunda necesita tantas personas como monedas.</p></div><div class="prose"><p>Esa última frase de la analogía es la diferencia práctica. El bucle usa siempre un solo marco, tenga la lista seis ventas o seis mil. La recursión usa un marco por elemento. Por eso, en Python, un problema que necesita muchos niveles conviene escribirlo con un bucle. El programa <code>06_recursion_frente_a_bucle.py</code> lo mide con un mes muy movido, 3000 ventas de 1 USD:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Con bucle: 55.15</span>
+<span class="ln">Con recursión: 55.15</span>
+<span class="ln">3000 ventas con bucle: 3000.0</span>
+<span class="ln">Traceback (most recent call last):</span>
+<span class="ln">  …</span>
+<span class="ln">RecursionError: maximum recursion depth exceeded</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El bucle suma las 3000 sin problema; la recursión necesita 3001 marcos (uno por venta y otro para la lista vacía) y choca con el límite de 1000. Además, cada <code>ventas[1:]</code> copia la lista, así que la versión recursiva también trabaja de más. Algunos lenguajes, sobre todo los funcionales, saben convertir cierto tipo de recursión en un bucle por dentro; Python, a propósito, no lo hace.</p></div><figure class="fig fig-comparacion" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 450" style="min-width:740px" role="img" aria-label="El mismo problema de las dos formas. A la izquierda, el bucle: un solo marco, suma con bucle, con las variables venta y total, y una flecha circular que vuelve seis veces mientras total crece: 0, 12,50, 16,25, 24,45, 25,55, 50,55 y 55,15. A la derecha, la recursión: siete marcos apilados, desde suma de las 6 ventas abajo hasta suma de la lista vacía arriba, en verde, que devuelve 0; al desapilar, cada marco devuelve su suma: 4,60, 29,60, 30,70, 38,90, 42,65 y 55,15. Abajo, una tabla que las compara: el valor inicial es total igual a 0 en el bucle y el caso base de la lista vacía en la recursión; lo que se repite es una vuelta en el bucle y una llamada en la recursión; el bucle usa 1 marco y la recursión uno por venta más uno, 7.">
+<defs>
+<marker id="f11d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+</defs>
+<text x="30" y="26" class="t t-xs t-m">CON BUCLE: UN SOLO MARCO</text>
+<rect x="40" y="56" width="220" height="96" rx="8" class="c-tra"/>
+<text x="54" y="78" class="t t-s t-b t-mono k-tra">suma_con_bucle()</text>
+<text x="54" y="104" class="t t-s t-m">venta</text><text x="130" y="104" class="t t-s t-mono">4.6</text>
+<text x="54" y="128" class="t t-s t-m">total</text><text x="130" y="128" class="t t-s t-mono t-b">55.15</text>
+<path d="M270 80C330 70 330 140 272 132" style="fill:none;stroke:var(--accent);stroke-width:2.5" marker-end="url(#f11d5-a)"/>
+<text x="330" y="110" class="t t-s t-b" style="fill:var(--accent)">6 vueltas</text>
+<text x="40" y="184" class="t t-s t-m">total, vuelta a vuelta:</text>
+<text x="40" y="204" class="t t-s t-mono">0 → 12.50 → 16.25 → 24.45</text>
+<text x="40" y="222" class="t t-s t-mono">→ 25.55 → 50.55 → 55.15</text>
+<line x1="440" y1="40" x2="440" y2="270" class="ln ln-d"/>
+<text x="470" y="26" class="t t-xs t-m">CON RECURSIÓN: UN MARCO POR VENTA, MÁS UNO</text>
+<rect x="470" y="46" width="230" height="26" rx="5" style="fill:var(--good-soft);stroke:var(--good)"/><text x="482" y="64" class="t t-s t-mono">suma([])</text><text x="712" y="64" class="t t-s t-mono t-b" style="fill:var(--good)">→ 0</text>
+<rect x="470" y="78" width="230" height="26" rx="5" class="c-tra"/><text x="482" y="96" class="t t-s t-mono">suma(1 venta)</text><text x="712" y="96" class="t t-s t-mono">→ 4.60</text>
+<rect x="470" y="110" width="230" height="26" rx="5" class="c-tra"/><text x="482" y="128" class="t t-s t-mono">suma(2 ventas)</text><text x="712" y="128" class="t t-s t-mono">→ 29.60</text>
+<rect x="470" y="142" width="230" height="26" rx="5" class="c-tra"/><text x="482" y="160" class="t t-s t-mono">suma(3 ventas)</text><text x="712" y="160" class="t t-s t-mono">→ 30.70</text>
+<rect x="470" y="174" width="230" height="26" rx="5" class="c-tra"/><text x="482" y="192" class="t t-s t-mono">suma(4 ventas)</text><text x="712" y="192" class="t t-s t-mono">→ 38.90</text>
+<rect x="470" y="206" width="230" height="26" rx="5" class="c-tra"/><text x="482" y="224" class="t t-s t-mono">suma(5 ventas)</text><text x="712" y="224" class="t t-s t-mono">→ 42.65</text>
+<rect x="470" y="238" width="230" height="26" rx="5" class="c-tra"/><text x="482" y="256" class="t t-s t-mono">suma(6 ventas)</text><text x="712" y="256" class="t t-s t-mono t-b">→ 55.15</text>
+<text x="790" y="96" class="t t-s t-m">al desapilar,</text>
+<text x="790" y="112" class="t t-s t-m">cada marco</text>
+<text x="790" y="128" class="t t-s t-m">suma su venta</text>
+<rect x="20" y="290" width="860" height="150" rx="8" class="caja"/>
+<text x="230" y="314" class="t t-xs t-m">BUCLE</text><text x="520" y="314" class="t t-xs t-m">RECURSIÓN</text>
+<line x1="20" y1="324" x2="880" y2="324" class="ln" style="stroke:var(--line)"/>
+<text x="36" y="348" class="t t-s t-b">Valor inicial</text><text x="230" y="348" class="t t-s t-mono">total = 0</text><text x="520" y="348" class="t t-s t-mono">caso base: suma([]) → 0</text>
+<text x="36" y="380" class="t t-s t-b">Lo que se repite</text><text x="230" y="380" class="t t-s t-mono">una vuelta: total + venta</text><text x="520" y="380" class="t t-s t-mono">una llamada: ventas[0] + suma(resto)</text>
+<text x="36" y="412" class="t t-s t-b">Marcos que usa</text><text x="230" y="412" class="t t-s t-mono">1</text><text x="520" y="412" class="t t-s t-mono">uno por venta, más uno: 7</text>
+</svg></div><figcaption><b>El mismo problema de las dos formas.</b> Dos columnas. A la izquierda, el bucle: un solo marco con <code>total</code> y <code>venta</code>, y una flecha circular que vuelve seis veces, mientras <code>total</code> crece de 12,50 a 55,15. A la derecha, la recursión: siete marcos apilados, desde <code>suma([12.50, …])</code> con seis ventas hasta <code>suma([])</code>, y las sumas que suben al desapilar. Abajo, una tabla con tres filas que las comparan: dónde queda el valor inicial (<code>total = 0</code> frente al caso base), dónde se repite (la vuelta frente a la llamada) y cuántos marcos usa (1 frente a uno por venta, más uno).</figcaption></figure><div class="prose"><p>¿Entonces para qué sirve la recursión? Para los problemas que tienen forma de muñecas rusas: cosas que contienen cosas del mismo tipo. Una carpeta tiene archivos y otras carpetas, que a su vez tienen archivos y carpetas. Un menú tiene opciones y submenús. Una página web es un árbol de elementos dentro de elementos, como se ve en <a href="https://aaramirez.github.io/paginas-web/03-html-semantico.html" target="_blank" rel="noopener">«Páginas web»</a>. Para recorrer esas estructuras, la función recursiva es corta y se lee como la descripción del problema («cuenta los archivos de esta carpeta y súmale los de cada subcarpeta»). Hacer lo mismo con un bucle obliga a llevar a mano una lista de lo que falta visitar, que es justamente una pila. Todo lo que se hace con recursión se puede hacer con un bucle y una pila propia; la pregunta es cuál de las dos versiones se entiende mejor.</p><p>Una guía práctica para empezar:</p><ul><li>Si el problema es «repite esto para cada elemento» o «hasta que pase algo», usa un bucle.</li><li>Si el problema es «esto está hecho de versiones más chicas de sí mismo», piensa primero en recursión, y escribe el caso base antes que nada.</li><li>Si la recursión podría bajar miles de niveles, pásala a bucle.</li></ul></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El mismo problema de las dos formas, y el mes muy movido</h3></div><p>Con el proyecto <code>caja-tienda</code>, corre la comparación. La última línea falla a propósito.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py cap11_recursion/06_recursion_frente_a_bucle.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cap11_recursion/06_recursion_frente_a_bucle.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Compara las dos primeras líneas: la suma con bucle y la recursiva.</span></li><li><span>Mira qué línea se imprime antes del error y cuál no llega a imprimirse.</span></li><li><span>Abre el archivo y cambia <code>3000</code> por <code>900</code> en la línea de <code>muchas</code>. Guarda y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> con las ventas del día, las dos versiones dan 55.15. Con 3000 ventas, el bucle imprime <code>3000.0</code> y la recursión termina en <code>RecursionError</code>, porque necesita más marcos que el límite de 1000. Con 900 ventas caben en la pila, y las dos versiones imprimen <code>900.0</code>. El límite no depende de cuánto valen las ventas, sino de cuántas son: es la cantidad de llamadas abiertas al mismo tiempo.</p></div></section>
+<section><h2>Divide y vencerás y recursión avanzada están en Algoritmos y estructuras de datos</h2><div class="prose"><p>Los ejemplos de este capítulo achican el problema de a un paso: <code>n</code> pasa a <code>n - 1</code>, la lista pierde un elemento. La recursión se vuelve poderosa de verdad cuando el problema se parte <b>por la mitad</b>: buscar un producto en una lista ordenada mirando primero el del medio, u ordenar las ventas partiéndolas en dos mitades, ordenando cada una y juntándolas. Esa estrategia se llama <b>divide y vencerás</b> (<i>divide and conquer</i>), y de ella salen los ordenamientos rápidos que reemplazan a la selección del capítulo 10. También quedan para después las funciones que se llaman varias veces a sí mismas, como la sucesión de Fibonacci, la memoización para que no repitan trabajo y la búsqueda con vuelta atrás. Todo eso, con su análisis de cuánto cuesta, está en <a href="https://aaramirez.github.io/algoritmos/temario.html" target="_blank" rel="noopener">«Algoritmos y estructuras de datos»</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde vive la recursión hoy.</b> Aunque en el trabajo diario se escriben más bucles que funciones recursivas, la recursión está debajo de muchas herramientas que se usan todos los días. Las estructuras que tienen cosas dentro de cosas del mismo tipo, como las carpetas de un disco, los comentarios con respuestas a respuestas en un foro o los datos en formato JSON (objetos que contienen otros objetos), se recorren naturalmente con una función recursiva. Los compiladores e intérpretes, como el de Python, leen expresiones anidadas como <code>(2 + 3) * (4 - 1)</code> con funciones que se llaman a sí mismas para cada paréntesis. Y cuando un programa en producción falla con un desbordamiento de pila, casi siempre la causa es la de este capítulo: un caso base que un dato inesperado nunca alcanza.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Confiar en que la llamada más pequeña funciona y ocuparse solo del paso actual.</b> Una función recursiva se llama a sí misma con un problema más chico del mismo tipo, como las muñecas rusas o la escalera. Tiene siempre dos partes: el caso base, que se responde sin llamar a nadie, y el caso recursivo, que hace un paso y le pasa el resto a la misma función. La regla de oro: hay caso base, cada llamada se acerca a él y siempre se alcanza. El factorial, la potencia y la suma de una lista son los tres ejemplos clásicos, y los tres caben en la caja de Amparo: 120 formas de ordenar cinco productos, 256 canastas posibles y 55,15 USD de ventas. Cada llamada tiene su propio marco en la pila de llamadas, con sus propias variables: los marcos se apilan al bajar y se desapilan al subir, devolviendo cada uno su resultado. Sin caso base, o con uno que el dato nunca alcanza, la pila crece hasta el límite (1000 en Python) y el programa termina con <code>RecursionError</code>. Todo lo recursivo se puede escribir con un bucle; el bucle usa un solo marco, y la recursión se lee mejor cuando el problema tiene cosas dentro de cosas. En el capítulo siguiente aprendes a leer completo un mensaje de error como el del desbordamiento, de abajo hacia arriba.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las dos partes de toda función recursiva y qué hace cada una?</summary><p>El caso base, que es el problema tan pequeño que se responde sin llamar a nadie, y el caso recursivo, que hace una parte del trabajo y le pasa el resto a la misma función con un dato más chico.</p></details><details><summary>¿Por qué <code>factorial(5)</code> vale 120 y qué tiene que ver con el estante de Amparo?</summary><p>Porque 5! = 5 × 4 × 3 × 2 × 1 = 120. Son las formas de ordenar cinco productos: 5 opciones para el primer lugar, por las formas de ordenar los 4 que quedan.</p></details><details><summary>Cuando se ejecuta <code>factorial(5)</code>, ¿cuántos marcos de <code>factorial</code> llega a haber en la pila al mismo tiempo, y cuál devuelve primero?</summary><p>Seis, de <code>factorial(5)</code> a <code>factorial(0)</code>. Devuelve primero <code>factorial(0)</code>, el caso base, y el último en devolver es <code>factorial(5)</code>, el primero que entró.</p></details><details><summary>El factorial correcto, con <code>if n == 0</code>, ¿qué hace con <code>factorial(-1)</code>?</summary><p>Se desborda: restar 1 a un número negativo nunca llega a 0, así que el caso base no se alcanza y la pila crece hasta el límite, con <code>RecursionError</code>.</p></details><details><summary>¿Por qué la suma recursiva de 3000 ventas falla y la del bucle no?</summary><p>Porque la recursión abre un marco por venta, y 3001 marcos superan el límite de 1000 de Python. El bucle usa un solo marco, sin importar cuántas ventas haya.</p></details><details><summary>En la suma con bucle y en la recursiva, ¿qué pieza de una corresponde al caso base de la otra?</summary><p>El valor inicial del acumulador, <code>total = 0</code>, corresponde al caso base, la lista vacía que devuelve 0.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la recursión de cola (<i>tail recursion</i>) y por qué Python decidió no optimizarla?<small>Pista: busca «tail recursion elimination Python Guido van Rossum».</small></li><li>¿Qué diferencia hay entre la memoria de pila (<i>stack</i>) y el montón (<i>heap</i>) de un programa?<small>Pista: busca «stack vs heap memoria programa».</small></li><li>¿Qué es el problema de las torres de Hanói y por qué se resuelve en tres líneas con recursión?<small>Pista: busca «torres de Hanói recursión».</small></li><li>¿Qué es un fractal, como el copo de Koch, y qué tiene que ver con una función que se llama a sí misma?<small>Pista: busca «copo de nieve de Koch recursión».</small></li><li>¿Qué es la memoización y por qué hace tanto más rápido el Fibonacci recursivo?<small>Pista: busca «memoización Fibonacci functools.cache».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://developer.mozilla.org/es/docs/Glossary/Recursion" target="_blank" rel="noopener">Recursión en el glosario de MDN <small>definición breve con ejemplos en JavaScript, en español</small></a><a class="vid" href="https://docs.python.org/3/library/sys.html#sys.setrecursionlimit" target="_blank" rel="noopener">sys.setrecursionlimit en la documentación de Python <small>qué es el límite de recursión y por qué subirlo con cuidado, en inglés</small></a><a class="vid" href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor <small>visualizador gratuito que dibuja los marcos de cada llamada paso a paso, sin cuenta</small></a><a class="vid" href="https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Errors/Too_much_recursion" target="_blank" rel="noopener">Demasiada recursión en MDN <small>el error de desbordamiento de pila en JavaScript y cómo se corrige, en español</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-1"]');
+  if(!raiz)return;
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const torre=raiz.querySelector('.m11a-torre'),lectura=raiz.querySelector('.m11a-lectura');
+  const esc=FP.esc;
+  function args(v){return Object.keys(v).map(k=>k+' = '+v[k]).join(', ');}
+  function pintar(p,i,r){
+    const marcos=p.pila.filter(m=>m.funcion!=='programa');
+    let prof=0,devueltos=[];
+    for(let k=0;k<=i;k++){const q=r.pasos[k];prof=Math.max(prof,q.pila.length-1);if(q.evento==='retorno')devueltos.push(q.pila[q.pila.length-1].funcion+' → '+q.valor);}
+    let h='';
+    for(let k=marcos.length-1;k>=0;k--){
+      const m=marcos[k],arriba=k===marcos.length-1;
+      let estado;
+      if(arriba&&p.evento==='retorno')estado='devuelve '+p.valor;
+      else if(arriba)estado='ejecutando la línea '+m.linea;
+      else estado='espera la respuesta de arriba (línea '+m.linea+')';
+      h+='<div class="m11a-piso'+(arriba?' m11a-arriba':'')+(arriba&&p.evento==='retorno'?' m11a-dev':'')+'"><span>'+esc(m.funcion)+'('+esc(args(m.variables))+')</span><small>'+esc(estado)+'</small></div>';
+    }
+    h+='<div class="m11a-piso m11a-prog"><span>programa</span><small>'+(marcos.length?'espera el resultado':'')+'</small></div>';
+    torre.innerHTML=h;
+    let t;
+    if(p.evento==='fin'){
+      t=r.error?'El programa se detuvo con '+r.error.tipo+'. ':'El programa terminó. ';
+      t+='Llegó a haber '+prof+(prof===1?' llamada abierta':' llamadas abiertas')+' a la vez.';
+      if(devueltos.length)t+=' Devolvieron, en orden: '+devueltos.map(d=>d.split(' → ')[1]).join(', ')+'.';
+    }else if(p.evento==='retorno'){
+      t=marcos[marcos.length-1].funcion+' devuelve '+p.valor+' y su marco sale de la pila. Quedan '+(marcos.length-1)+' llamadas abiertas.';
+    }else if(marcos.length){
+      const m=marcos[marcos.length-1],n=m.variables.n;
+      t='Hay '+marcos.length+(marcos.length===1?' llamada abierta':' llamadas abiertas')+'. La de arriba va a ejecutar la línea '+m.linea+'.';
+      if(n!==undefined&&p.linea===3)t+=' Como n vale 0, es el caso base: devuelve 1 sin llamar a nadie.';
+      else if(n!==undefined&&p.linea===4)t+=' Necesita factorial('+(Number(n)-1)+') para terminar su multiplicación, así que la llama y espera.';
+    }else{
+      t='Todavía no hay ninguna llamada a una función: el programa va a ejecutar la línea '+p.linea+'.';
+    }
+    lectura.textContent=t;
+  }
+  FP.traza(raiz.querySelector('.m11a-tr'),{
+    codigo:'def factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n\nresultado = factorial(5)\nprint("Formas de ordenar 5 productos:", resultado)\n',
+    alPaso:pintar
+  });
+  raiz.querySelector('.fp-tr-ed').addEventListener('click',()=>{torre.innerHTML='<p class="m11a-vacia">Cambia el código y vuelve a ejecutarlo paso a paso.</p>';lectura.textContent='Modo de edición: prueba, por ejemplo, factorial(3) o factorial(7).';});
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="11-lab-2"]');
+  if(!raiz)return;
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const $=s=>raiz.querySelector(s);
+  const COD={
+    sin:'def factorial(n):\n    return n * factorial(n - 1)\n\nprint(factorial(5))\n',
+    con:'def factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))\n'
+  };
+  const ver=$('.m11b-ver'),lim=$('.m11b-lim'),cod=$('.m11b-cod'),torre=$('.m11b-torre'),lleno=$('.m11b-lleno'),num=$('.m11b-num');
+  const paso=$('.m11b-paso'),pasoOut=$('.m11b-pasoout'),sal=$('.m11b-sal'),lectura=$('.m11b-lectura'),estado=$('.m11b-estado');
+  let r=null,i=0,maxProf=0;
+  const esc=FP.esc;
+  function marcosDe(k){return r.pasos[k].pila.filter(m=>m.funcion!=='programa');}
+  function limpiar(){
+    r=null;i=0;cod.textContent=COD[ver.value];torre.innerHTML='';lleno.style.height='0';lleno.classList.remove('m11b-full');num.textContent='0';
+    paso.disabled=true;paso.max=0;paso.value=0;pasoOut.textContent='–';sal.hidden=true;
+    ['ini','ant','sig','fin'].forEach(k=>$('.m11b-'+k).disabled=true);
+    lectura.textContent=ver.value==='sin'?'Esta versión no tiene caso base: factorial nunca deja de llamarse. Pulsa «Ejecutar» y mira hasta dónde crece la pila.':'Esta versión tiene caso base: cuando n llega a 0, devuelve 1. Pulsa «Ejecutar» y compara cuánto crece la pila.';
+  }
+  function pintar(){
+    const n=r.pasos.length,p=r.pasos[i],ultimo=i===n-1;
+    let k=i,fallo=false;
+    if(p.evento==='fin'&&r.error&&i>0){k=i-1;fallo=true;}
+    const marcos=marcosDe(k);
+    const lista=marcos.slice().reverse();
+    let h='';
+    const pintarPiso=(m,pos)=>{
+      const arriba=pos===0,v=m.variables.n;
+      let cls='m11b-piso';
+      if(arriba&&fallo)cls+=' m11b-mal';else if(arriba)cls+=' m11b-arriba';
+      if(v==='0'&&ver.value==='con')cls+=' m11b-base';
+      return '<div class="'+cls+'">'+esc(m.funcion)+'(n = '+esc(v===undefined?'?':v)+')'+(arriba&&fallo?' ← aquí se llenó':'')+'</div>';
+    };
+    if(lista.length<=12){lista.forEach((m,pos)=>{h+=pintarPiso(m,pos);});}
+    else{
+      lista.slice(0,8).forEach((m,pos)=>{h+=pintarPiso(m,pos);});
+      h+='<div class="m11b-salto">⋮ '+(lista.length-10)+' llamadas más ⋮</div>';
+      lista.slice(-2).forEach((m,pos)=>{h+=pintarPiso(m,lista.length-2+pos);});
+    }
+    h+='<div class="m11b-piso m11b-prog">programa</div>';
+    torre.innerHTML=h;
+    const L=Number(lim.value);
+    lleno.style.height=Math.min(100,100*marcos.length/L)+'%';
+    lleno.classList.toggle('m11b-full',fallo);
+    num.textContent=marcos.length+' / '+L;
+    paso.value=i;pasoOut.textContent=(i+1)+' de '+n;
+    $('.m11b-ini').disabled=$('.m11b-ant').disabled=i===0;
+    $('.m11b-sig').disabled=$('.m11b-fin').disabled=ultimo;
+    sal.hidden=!(ultimo&&(p.salida||r.error));
+    if(!sal.hidden)sal.innerHTML=esc(p.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+    let t;
+    if(ultimo&&r.error){
+      const top=marcos[marcos.length-1];
+      t='El programa se detuvo con '+r.error.tipo+': llegó a tener '+marcos.length+' llamadas abiertas a factorial, la última con n = '+(top?top.variables.n:'?')+'. Python cuenta también unas pocas llamadas propias del laboratorio, por eso se llenó un poco antes de '+L+'. En tu computadora el límite es 1000.';
+    }else if(ultimo){
+      t='El programa terminó y mostró '+p.salida.trim()+'. La pila llegó a tener '+maxProf+' llamadas a factorial, muy lejos del límite de '+L+', y se vació sola al desapilar.';
+    }else if(p.evento==='retorno'){
+      t='Paso '+(i+1)+': factorial(n = '+marcos[marcos.length-1].variables.n+') devuelve '+p.valor+' y sale de la pila.';
+    }else if(marcos.length){
+      t='Paso '+(i+1)+': hay '+marcos.length+' llamadas abiertas; la de arriba tiene n = '+marcos[marcos.length-1].variables.n+'.';
+      if(ver.value==='sin'&&Number(marcos[marcos.length-1].variables.n)<0)t+=' n ya es negativo y nada detiene la bajada: no hay caso base.';
+    }else t='Paso '+(i+1)+': todavía no se llamó a factorial.';
+    lectura.textContent=t;
+  }
+  async function ejecutar(){
+    const b=$('.m11b-ir');b.disabled=true;estado.textContent='Ejecutando…';
+    try{
+      r=await FP.trazar(COD[ver.value],{limiteRecursion:Number(lim.value),maxPasos:3000},t=>{estado.textContent=t;});
+      maxProf=0;r.pasos.forEach(p=>{maxProf=Math.max(maxProf,p.pila.length-1);});
+      paso.max=r.pasos.length-1;paso.disabled=false;i=0;pintar();
+      estado.textContent='Listo: '+r.pasos.length+' pasos. Avanza con ▶ o con el deslizador.';
+    }catch(e){estado.textContent=e.message;}
+    finally{b.disabled=false;}
+  }
+  $('.m11b-ir').addEventListener('click',ejecutar);
+  $('.m11b-ini').addEventListener('click',()=>{if(r){i=0;pintar();}});
+  $('.m11b-ant').addEventListener('click',()=>{if(r&&i>0){i--;pintar();}});
+  $('.m11b-sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});
+  $('.m11b-fin').addEventListener('click',()=>{if(r){i=r.pasos.length-1;pintar();}});
+  paso.addEventListener('input',()=>{if(r){i=Number(paso.value);pintar();}});
+  ver.addEventListener('change',limpiar);lim.addEventListener('change',limpiar);
+  limpiar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Funciones · Fundamentos de programación · Fundamentos de programación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lo que vale en cualquier lenguaje: qué es un algoritmo, valores y variables, condiciones, bucles, funciones, colecciones, recursión, errores y una primera prueba, con ejemplos en Python que corren en la misma página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="funciones">
+<header class="topbar"><a class="brand" href="index.html">Fundamentos de <b>programación</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 14</span><h1>Funciones: darle nombre a un paso</h1><p class="lede">Amparo cobra decenas de ventas al día y siempre hace lo mismo: mira si toca descuento, suma el impuesto y anota el total. En el programa, esos pasos estaban copiados una vez por venta. En este capítulo les das un nombre: una función es un bloque de código con nombre, que recibe datos, devuelve un resultado y se usa todas las veces que haga falta sin volver a escribirlo. Vas a ver cómo se define y se llama, cómo se comunican las partes de un programa, qué ve cada una y qué pasa en la memoria cuando una función llama a otra.</p></header>
+<section><h2>Definir y llamar una función</h2><div class="prose"><p>En el capítulo 5 la caja de Tienda Amparo aprendió a repetir con un bucle. Pero hay otra clase de repetición que un bucle no resuelve: los mismos pasos que aparecen en lugares distintos del programa. Cobrar una venta es uno de ellos. Amparo lo hace con cada clienta, y siempre igual: mira si la venta llega a 20 USD para darle el 5 % de descuento, le suma el 12 % de impuesto y anota el total.</p></div><div class="analogia"><b>Imagínalo así</b><p>En un recetario de cocina, la receta del arroz con pollo no explica otra vez cómo se hace el sofrito: dice «prepara el sofrito (página 12)». El sofrito tiene su propia receta, con su nombre, escrita una sola vez, y cualquier plato del libro la puede usar. Una función es eso: unos pasos con nombre que el resto del programa usa sin repetirlos.</p></div><div class="prose"><p>Una <b>función</b> (<i>function</i>) es un bloque de código con nombre. Tiene dos momentos. Primero se <b>define</b> (<i>define</i>): se escribe su nombre y sus pasos. Después se <b>llama</b> (<i>call</i>, también se dice <i>invocar</i>): se escribe su nombre con paréntesis, y en ese momento la computadora ejecuta sus pasos. Así se ve en Python:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def saludar():</span>
+<span class="ln">    print("Bienvenida a Tienda Amparo")</span>
+<span class="ln">    print("Hoy hay pan fresco")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("Abre la caja")</span>
+<span class="ln">saludar()</span>
+<span class="ln">saludar()</span>
+<span class="ln">print("Cierra la caja")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Abre la caja</span>
+<span class="ln">Bienvenida a Tienda Amparo</span>
+<span class="ln">Hoy hay pan fresco</span>
+<span class="ln">Bienvenida a Tienda Amparo</span>
+<span class="ln">Hoy hay pan fresco</span>
+<span class="ln">Cierra la caja</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La palabra <code>def</code> (de <i>define</i>) empieza la definición. Le siguen el nombre de la función, unos paréntesis y dos puntos. Las líneas de abajo, con cuatro espacios de <b>sangría</b> (<i>indentation</i>), son el <b>cuerpo</b> (<i>body</i>) de la función: sus pasos. Es la misma regla de los bloques del <code>if</code> y del <code>while</code> que viste en los capítulos 4 y 5: lo que está sangrado pertenece a lo de arriba.</p><p>Fíjate en el orden de la salida. Cuando Python lee el <code>def</code>, no imprime nada: solo aprende que existe una función llamada <code>saludar</code>. El programa empieza a hacer algo en <code>print("Abre la caja")</code>. Luego encuentra <code>saludar()</code>, salta al cuerpo de la función, ejecuta sus dos líneas y <b>vuelve</b> justo después de donde estaba. Lo hace dos veces, una por llamada, y sigue con «Cierra la caja». Definir es escribir la receta; llamar es cocinarla.</p><p>Las funciones más útiles no hacen siempre lo mismo: reciben un dato y devuelven un resultado. Esta calcula el total de una venta con su impuesto:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def con_impuesto(monto):</span>
+<span class="ln">    impuesto = monto * 0.12</span>
+<span class="ln">    return monto + impuesto</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">total = con_impuesto(20)</span>
+<span class="ln">print(total)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">22.4</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Entre los paréntesis de la definición va <code>monto</code>: el dato que la función necesita para trabajar. La última línea del cuerpo empieza con <code>return</code>, que devuelve el resultado a quien llamó. Y en la llamada, <code>con_impuesto(20)</code>, el <code>20</code> es el dato concreto de esta vez. Las dos secciones que siguen explican cada pieza.</p></div><figure class="fig fig-esquema" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 360" style="min-width:720px" role="img" aria-label="Las partes de una función. Arriba, la definición: def con_impuesto(monto): seguida de dos líneas sangradas, impuesto = monto * 0.12 y return monto + impuesto. Una llave marca el cuerpo, que corre solo cuando alguien llama a la función, y return devuelve el resultado. Debajo, la primera línea desarmada en piezas: def, la palabra que define; con_impuesto, el nombre; (monto), el parámetro; y los dos puntos, que abren el cuerpo. Abajo, la llamada: total = con_impuesto(20). Una flecha sube de la llamada a la definición con el argumento 20, que entra como monto; otra baja de return a la llamada con el resultado 22.4, que se guarda en total.">
+<defs>
+<marker id="f07d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+<marker id="f07d1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker>
+</defs>
+<text x="120" y="22" class="t t-xs t-m">LA DEFINICIÓN: SE ESCRIBE UNA VEZ</text>
+<rect x="120" y="32" width="380" height="96" rx="8" class="caja"/>
+<text x="136" y="60" class="t t-mono">def con_impuesto(monto):</text>
+<text x="168" y="86" class="t t-mono">impuesto = monto * 0.12</text>
+<text x="168" y="112" class="t t-mono">return monto + impuesto</text>
+<path d="M512 70h8v48h-8" class="ln"/>
+<text x="532" y="84" class="t t-s">el cuerpo: va sangrado y corre solo</text>
+<text x="532" y="99" class="t t-s">cuando alguien llama a la función</text>
+<text x="532" y="120" class="t t-s"><tspan class="t-b t-mono">return</tspan> devuelve el resultado a quien llamó</text>
+<rect x="120" y="146" width="50" height="28" rx="6" class="c-red"/><text x="145" y="165" class="t t-mono k-red" text-anchor="middle">def</text>
+<rect x="178" y="146" width="130" height="28" rx="6" class="c-enl"/><text x="243" y="165" class="t t-mono k-enl" text-anchor="middle">con_impuesto</text>
+<rect x="316" y="146" width="80" height="28" rx="6" class="c-tra"/><text x="356" y="165" class="t t-mono k-tra" text-anchor="middle">(monto)</text>
+<rect x="404" y="146" width="30" height="28" rx="6" class="c-fis"/><text x="419" y="165" class="t t-mono k-fis" text-anchor="middle">:</text>
+<text x="145" y="192" class="t t-s" text-anchor="middle">define</text>
+<text x="243" y="192" class="t t-s" text-anchor="middle">el nombre</text>
+<text x="356" y="192" class="t t-s" text-anchor="middle">el parámetro</text>
+<text x="408" y="192" class="t t-s">abre el cuerpo</text>
+<text x="120" y="238" class="t t-xs t-m">LA LLAMADA: SE USA LAS VECES QUE HAGA FALTA</text>
+<rect x="120" y="248" width="380" height="44" rx="8" class="caja"/>
+<text x="136" y="276" class="t t-mono">total = con_impuesto(20)</text>
+<path d="M116 262C30 262 30 52 116 52" style="stroke:var(--accent);stroke-width:2;fill:none" marker-end="url(#f07d1-a)"/>
+<text x="26" y="160" class="t t-s t-b" style="fill:var(--accent)" text-anchor="middle" transform="rotate(-90 26 160)">va con 20</text>
+<path d="M116 108C70 108 70 280 116 280" style="stroke:var(--good);stroke-width:2;fill:none" marker-end="url(#f07d1-g)"/>
+<text x="102" y="196" class="t t-s t-b" style="fill:var(--good)" text-anchor="middle" transform="rotate(-90 102 196)">vuelve con 22.4</text>
+<text x="532" y="258" class="t t-s"><tspan class="t-b" style="fill:var(--accent)">1.</tspan> El programa salta a la función y monto vale 20.</text>
+<text x="532" y="278" class="t t-s"><tspan class="t-b">2.</tspan> El cuerpo calcula 2.4 de impuesto.</text>
+<text x="532" y="298" class="t t-s"><tspan class="t-b" style="fill:var(--good)">3.</tspan> return trae 22.4 de vuelta y total vale 22.4.</text>
+<text x="120" y="340" class="t t-s t-m">La definición sola no hace nada: es la receta. La llamada es cocinarla con los ingredientes de ese momento.</text>
+</svg></div><figcaption><b>Las partes de una función.</b> Arriba, la definición de <code>con_impuesto</code>, con su cuerpo sangrado marcado por una llave. En medio, su primera línea desarmada en piezas de colores: <code>def</code> (define), el nombre, el parámetro entre paréntesis y los dos puntos que abren el cuerpo. Abajo, la llamada <code>total = con_impuesto(20)</code>. Sigue las dos flechas de la izquierda: la azul sube con el 20, que entra como <code>monto</code>; la verde baja desde <code>return</code> con 22.4, que se guarda en <code>total</code>.</figcaption></figure><div class="prose"><p>Un consejo que viene del capítulo 3: el nombre es la primera documentación. Una función hace algo, así que su nombre suele ser un verbo o decir qué entrega: <code>saludar</code>, <code>cobrar</code>, <code>con_impuesto</code>. En Python se escriben en minúsculas con guiones bajos entre palabras.</p><h3>En otros lenguajes</h3><p>La misma función en JavaScript y en Go. Cambia la palabra que la define (<code>function</code>, <code>func</code>) y Go pide decir el tipo de cada dato (<code>float64</code> es un número real), pero las piezas son las mismas: nombre, parámetro, cuerpo y <code>return</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">function conImpuesto(monto) {</span>
+<span class="ln">  return monto + monto * 0.12;</span>
+<span class="ln">}</span>
+<span class="ln">console.log(conImpuesto(20));   // 22.4</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">package main</span>
+<span class="ln"></span>
+<span class="ln">import "fmt"</span>
+<span class="ln"></span>
+<span class="ln">func conImpuesto(monto float64) float64 {</span>
+<span class="ln">	return monto + monto*0.12</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">func main() {</span>
+<span class="ln">	fmt.Println(conImpuesto(20)) // 22.4</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>Parámetros y argumentos: cómo se comunican las partes de un programa</h2><div class="prose"><p>Una función no adivina con qué datos trabajar. Alguien se los tiene que dar en cada llamada, y para eso tiene casillas.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el formulario de pedido que Amparo le manda a su proveedor. El formulario impreso tiene casillas fijas: producto, cantidad, fecha de entrega. Cada semana llena las mismas casillas con datos distintos. Las casillas son los parámetros; lo que escribe en ellas cada vez son los argumentos.</p></div><div class="prose"><p>Un <b>parámetro</b> (<i>parameter</i>) es un nombre que va entre los paréntesis de la definición: una casilla que la función usa como una variable. Un <b>argumento</b> (<i>argument</i>) es el valor concreto que se pone en esa casilla al llamarla. En <code>con_impuesto(20)</code>, <code>monto</code> es el parámetro y <code>20</code> es el argumento. Con más de un parámetro, se separan con comas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def mostrar_venta(numero, monto, moneda="USD"):</span>
+<span class="ln">    print("Venta", numero, "-&gt;", monto, moneda)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">mostrar_venta(1, 12.50)</span>
+<span class="ln">mostrar_venta(2, 3.75, "dólares")</span>
+<span class="ln">mostrar_venta(monto=8.20, numero=3)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Venta 1 -&gt; 12.5 USD</span>
+<span class="ln">Venta 2 -&gt; 3.75 dólares</span>
+<span class="ln">Venta 3 -&gt; 8.2 USD</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Hay tres formas de llenar las casillas, y las tres aparecen en ese programa:</p><ul><li><b>Por posición</b> (<i>positional arguments</i>): el primer argumento va al primer parámetro, el segundo al segundo. Es la forma más común, y la de las dos primeras llamadas.</li><li><b>Por nombre</b> (<i>keyword arguments</i>): se escribe el nombre del parámetro, un signo igual y el valor. Así el orden deja de importar, como en la tercera llamada, y la llamada se lee mejor cuando hay muchos datos.</li><li><b>Con un valor por omisión</b> (<i>default value</i>): <code>moneda="USD"</code> en la definición quiere decir «si no me dan la moneda, usa USD». Por eso la primera y la tercera llamada muestran USD aunque no lo escribieron, y la segunda muestra «dólares».</li></ul><p>Fíjate en que Python imprime <code>12.5</code> y no <code>12.50</code>. Para la computadora son el mismo número; los dos decimales son una cuestión de formato, y la última sección del capítulo los resuelve con una función.</p></div><figure class="fig fig-comparacion" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:720px" role="img" aria-label="Parámetros y argumentos como un formulario. Arriba, la definición def mostrar_venta(numero, monto, moneda=&quot;USD&quot;): con tres casillas, los parámetros numero, monto y moneda, que trae USD por omisión. Debajo, tres llamadas en filas y lo que recibe cada casilla. mostrar_venta(1, 12.50), por posición: numero 1, monto 12.5, moneda USD por omisión. mostrar_venta(2, 3.75, &quot;dólares&quot;), los tres por posición: numero 2, monto 3.75, moneda dólares. mostrar_venta(monto=8.20, numero=3), por nombre y en otro orden: numero 3, monto 8.2, moneda USD por omisión.">
+<rect x="20" y="20" width="860" height="40" rx="8" class="caja"/>
+<text x="36" y="45" class="t t-mono">def mostrar_venta(numero, monto, moneda="USD"):</text>
+<text x="20" y="88" class="t t-xs t-m">ARGUMENTOS: LO QUE ESCRIBE CADA LLAMADA</text>
+<text x="500" y="88" class="t t-xs t-m">PARÁMETROS: LAS CASILLAS QUE SE LLENAN</text>
+<rect x="500" y="98" width="110" height="30" rx="6" class="c-tra"/><text x="555" y="118" class="t t-mono k-tra" text-anchor="middle">numero</text>
+<rect x="620" y="98" width="110" height="30" rx="6" class="c-tra"/><text x="675" y="118" class="t t-mono k-tra" text-anchor="middle">monto</text>
+<rect x="740" y="98" width="140" height="30" rx="6" class="c-tra"/><text x="810" y="118" class="t t-mono k-tra" text-anchor="middle">moneda</text>
+<rect x="20" y="142" width="440" height="50" rx="8" class="caja"/>
+<text x="34" y="164" class="t t-mono">mostrar_venta(1, 12.50)</text>
+<text x="34" y="182" class="t t-s t-m">por posición: el primero va a la primera casilla</text>
+<rect x="20" y="202" width="440" height="50" rx="8" class="caja"/>
+<text x="34" y="224" class="t t-mono">mostrar_venta(2, 3.75, "dólares")</text>
+<text x="34" y="242" class="t t-s t-m">los tres por posición: moneda deja de valer "USD"</text>
+<rect x="20" y="262" width="440" height="50" rx="8" class="caja"/>
+<text x="34" y="284" class="t t-mono">mostrar_venta(monto=8.20, numero=3)</text>
+<text x="34" y="302" class="t t-s t-m">por nombre: el orden no importa</text>
+<rect x="500" y="146" width="110" height="42" rx="6" class="c-enl"/><text x="555" y="172" class="t t-mono k-enl" text-anchor="middle">1</text>
+<rect x="620" y="146" width="110" height="42" rx="6" class="c-enl"/><text x="675" y="172" class="t t-mono k-enl" text-anchor="middle">12.5</text>
+<rect x="740" y="146" width="140" height="42" rx="6" class="caja" style="stroke-dasharray:4 3"/><text x="810" y="165" class="t t-mono t-m" text-anchor="middle">"USD"</text><text x="810" y="181" class="t t-s t-m" text-anchor="middle">por omisión</text>
+<rect x="500" y="206" width="110" height="42" rx="6" class="c-enl"/><text x="555" y="232" class="t t-mono k-enl" text-anchor="middle">2</text>
+<rect x="620" y="206" width="110" height="42" rx="6" class="c-enl"/><text x="675" y="232" class="t t-mono k-enl" text-anchor="middle">3.75</text>
+<rect x="740" y="206" width="140" height="42" rx="6" class="c-enl"/><text x="810" y="232" class="t t-mono k-enl" text-anchor="middle">"dólares"</text>
+<rect x="500" y="266" width="110" height="42" rx="6" class="c-enl"/><text x="555" y="292" class="t t-mono k-enl" text-anchor="middle">3</text>
+<rect x="620" y="266" width="110" height="42" rx="6" class="c-enl"/><text x="675" y="292" class="t t-mono k-enl" text-anchor="middle">8.2</text>
+<rect x="740" y="266" width="140" height="42" rx="6" class="caja" style="stroke-dasharray:4 3"/><text x="810" y="285" class="t t-mono t-m" text-anchor="middle">"USD"</text><text x="810" y="301" class="t t-s t-m" text-anchor="middle">por omisión</text>
+<path d="M466 167H492M466 227H492M466 287H492" class="ln"/>
+</svg></div><figcaption><b>Parámetros y argumentos como un formulario.</b> Arriba, la definición de <code>mostrar_venta</code>. A la derecha, sus tres casillas en morado: <code>numero</code>, <code>monto</code> y <code>moneda</code>. Cada fila es una llamada: a la izquierda lo que escribe, a la derecha lo que recibe cada casilla, en verde. Las casillas punteadas son las que nadie llenó y toman su valor por omisión, <code>"USD"</code>. La tercera fila da los argumentos en otro orden, por nombre, y llegan igual a su casilla.</figcaption></figure><div class="prose"><p>¿Qué pasa si faltan argumentos? Python no inventa el que falta: se detiene con un error que dice cuál es. Si llamas <code>mostrar_venta(4)</code>, la última línea del mensaje es:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">TypeError: mostrar_venta() missing 1 required positional argument: 'monto'</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Se lee así: a <code>mostrar_venta</code> le falta un argumento obligatorio, el de la casilla <code>monto</code>. <code>moneda</code> no se queja porque tiene valor por omisión. Leer mensajes de error completos es el tema del capítulo 12; por ahora basta con saber que la última línea suele decir lo importante.</p><p>Los parámetros son la puerta de entrada de una función. Una función bien hecha trabaja solo con lo que entra por ahí: así, para entenderla, basta con leer su definición, sin buscar en el resto del programa de dónde salen sus datos.</p></div></section>
+<section><h2>Devolver un resultado frente a mostrarlo</h2><div class="prose"><p>Hay dos maneras de que una función entregue lo que calculó, y confundirlas es uno de los tropiezos más comunes de quien empieza.</p></div><div class="analogia"><b>Imagínalo así</b><p>Le pides a alguien que sume la cuenta. Puede decirla en voz alta, «son tres dólares», y tú la oyes, pero no te queda nada en la mano. O puede anotarla en un papelito y dártelo: con ese papel puedes seguir sumando, guardarlo o pasárselo a otro. Mostrar es decirlo en voz alta; devolver es entregar el papel.</p></div><div class="prose"><p><code>print</code> <b>muestra</b> un valor: lo escribe en la pantalla para que lo lea una persona. <code>return</code> <b>devuelve</b> un valor (<i>return value</i>, valor de retorno): se lo entrega a la parte del programa que llamó a la función, que lo puede guardar en una variable y seguir usándolo. Este programa los pone lado a lado:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def impuesto_mostrado(monto):</span>
+<span class="ln">    print(monto * 0.12)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def impuesto(monto):</span>
+<span class="ln">    return monto * 0.12</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">a = impuesto_mostrado(25.00)</span>
+<span class="ln">b = impuesto(25.00)</span>
+<span class="ln">print("a vale", a)</span>
+<span class="ln">print("b vale", b)</span>
+<span class="ln">print("b más 25 =", b + 25.00)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">3.0</span>
+<span class="ln">a vale None</span>
+<span class="ln">b vale 3.0</span>
+<span class="ln">b más 25 = 28.0</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La primera línea de la salida, <code>3.0</code>, la escribió <code>impuesto_mostrado</code> por dentro. Pero a la variable <code>a</code> no le llegó nada. Cuando una función termina sin <code>return</code>, Python devuelve igual un valor especial, <b><code>None</code></b> (<i>None</i>, «ninguno»), que significa «nada». Por eso <code>a vale None</code>. Si intentaras <code>a + 25.00</code>, el programa se detendría con un error, porque no se le puede sumar un número a la nada. En cambio, <code>b</code> tiene el 3.0 y se puede seguir calculando con él.</p></div><figure class="fig fig-comparacion" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:720px" role="img" aria-label="Mostrar frente a devolver. A la izquierda, impuesto_mostrado(25.00) usa print: el 3.0 va a la pantalla, donde lo lee una persona, y a la variable a no le llega nada, así que a vale None. A la derecha, impuesto(25.00) usa return: el 3.0 vuelve al programa y se guarda en b, que se puede seguir usando, por ejemplo en b más 25.00, que da 28.0. Abajo: print es para la persona; return es para el programa.">
+<defs>
+<marker id="f07d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+<marker id="f07d3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker>
+<marker id="f07d3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker>
+</defs>
+<text x="20" y="24" class="t t-xs t-m">MOSTRAR: PRINT</text>
+<rect x="20" y="36" width="250" height="60" rx="8" class="caja"/>
+<text x="34" y="60" class="t t-mono t-b">impuesto_mostrado(25.00)</text>
+<text x="34" y="82" class="t t-s t-mono">print(monto * 0.12)</text>
+<path d="M270 66H330" style="stroke:var(--accent);stroke-width:2" marker-end="url(#f07d3-a)"/>
+<rect x="336" y="36" width="104" height="60" rx="8" class="c-red"/>
+<text x="388" y="58" class="t t-s k-red" text-anchor="middle">pantalla</text>
+<text x="388" y="82" class="t t-mono t-b k-red" text-anchor="middle">3.0</text>
+<text x="388" y="114" class="t t-s t-m" text-anchor="middle">la lee una persona</text>
+<path d="M145 96V168" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:5 4" marker-end="url(#f07d3-w)"/>
+<text x="156" y="136" class="t t-s" style="fill:var(--warm)">no devuelve nada</text>
+<rect x="20" y="174" width="250" height="44" rx="8" class="caja"/>
+<text x="34" y="201" class="t t-mono">a = <tspan class="t-b" style="fill:var(--warm)">None</tspan></text>
+<text x="20" y="242" class="t t-s t-m">a no tiene el impuesto: tiene None,</text>
+<text x="20" y="258" class="t t-s t-m">el valor que significa «nada».</text>
+<line x1="460" y1="30" x2="460" y2="270" class="ln ln-d"/>
+<text x="480" y="24" class="t t-xs t-m">DEVOLVER: RETURN</text>
+<rect x="480" y="36" width="250" height="60" rx="8" class="caja"/>
+<text x="494" y="60" class="t t-mono t-b">impuesto(25.00)</text>
+<text x="494" y="82" class="t t-s t-mono">return monto * 0.12</text>
+<path d="M605 96V168" style="stroke:var(--good);stroke-width:2" marker-end="url(#f07d3-g)"/>
+<text x="616" y="136" class="t t-s" style="fill:var(--good)">vuelve con 3.0</text>
+<rect x="480" y="174" width="250" height="44" rx="8" class="c-enl"/>
+<text x="494" y="201" class="t t-mono k-enl">b = 3.0</text>
+<path d="M730 196H770" class="ln" marker-end="url(#f07d3-g)"/>
+<rect x="776" y="174" width="110" height="44" rx="8" class="caja"/>
+<text x="831" y="194" class="t t-s t-mono" text-anchor="middle">b + 25.00</text>
+<text x="831" y="210" class="t t-s t-mono t-b" text-anchor="middle">28.0</text>
+<text x="480" y="242" class="t t-s t-m">b guarda el resultado y el programa</text>
+<text x="480" y="258" class="t t-s t-m">puede seguir calculando con él.</text>
+<rect x="20" y="282" width="860" height="36" rx="8" class="caja"/>
+<text x="450" y="305" class="t t-s" text-anchor="middle"><tspan class="t-b t-mono">print</tspan> es para la persona que mira la pantalla; <tspan class="t-b t-mono">return</tspan> es para el programa, que sigue trabajando con el valor.</text>
+</svg></div><figcaption><b>Mostrar frente a devolver.</b> A la izquierda, <code>print</code>: el 3.0 sale hacia la pantalla y la flecha naranja punteada muestra que a la variable <code>a</code> no le llega nada, solo <code>None</code>. A la derecha, <code>return</code>: la flecha verde trae el 3.0 de vuelta hasta <code>b</code>, que sigue en el cálculo <code>b + 25.00</code>. Abajo, la regla: <code>print</code> es para la persona; <code>return</code>, para el programa.</figcaption></figure><div class="prose"><p>Dos detalles más de <code>return</code>. Primero, termina la función en el acto: si hay líneas debajo de un <code>return</code> que se ejecutó, nunca corren. Segundo, una función puede tener varios <code>return</code>, por ejemplo uno en cada rama de un <code>if</code>, y la que se ejecute primero decide el resultado.</p><p>¿Cuándo usar cada uno? La regla práctica: las funciones que <b>calculan</b> devuelven, y solo unas pocas funciones, en el borde del programa, <b>muestran</b>. Una función que devuelve sirve para todo: para mostrar el resultado, para guardarlo, para compararlo o para pasárselo a otra función. Una que solo muestra sirve para una sola cosa.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira volver el valor en Python Tutor</h3></div><p>Python Tutor (pythontutor.com) es un sitio gratuito y sin registro que dibuja la ejecución de un programa paso a paso. Vas a ver con tus ojos qué recibe cada variable.</p><ol class="steps"><li><span>Abre <a href="https://pythontutor.com/python-compiler.html" target="_blank" rel="noopener">pythontutor.com/python-compiler.html</a> y elige Python 3 en el menú del lenguaje, si no está elegido.</span></li><li><span>Borra el ejemplo y pega el programa de <code>impuesto_mostrado</code> y <code>impuesto</code> de esta sección.</span></li><li><span>Pulsa <b>Visualize Execution</b> y avanza con <b>Next</b>.</span></li><li><span>Cuando la flecha entre en <code>impuesto_mostrado</code>, mira el recuadro que aparece a la derecha, con el nombre de la función. Avanza hasta que diga <b>Return value</b>.</span></li><li><span>Haz lo mismo con <code>impuesto</code> y compara el valor de retorno de las dos.</span></li></ol><p><b>Qué observar:</b> cada llamada abre un recuadro propio, con su <code>monto</code>. El de <code>impuesto_mostrado</code> termina con <code>Return value: None</code>, aunque el 3.0 ya salió en la salida de abajo; el de <code>impuesto</code> termina con <code>Return value: 3.0</code>. Después, en el recuadro del programa (<i>Global frame</i>), <code>a</code> aparece con <code>None</code> y <code>b</code> con <code>3.0</code>. El sitio puede cambiar el aspecto de sus botones, pero siempre muestra los recuadros y el valor de retorno.</p></div></section>
+<section><h2>Variables locales y globales: qué ve cada parte</h2><div class="prose"><p>En Python Tutor viste que cada llamada abre su propio recuadro. Ese recuadro tiene sus propias variables, y lo que pasa adentro se queda adentro.</p></div><div class="analogia"><b>Imagínalo así</b><p>Amparo hace las cuentas difíciles en una hoja suelta: anota el descuento, el impuesto, tacha, corrige. Cuando tiene el resultado, lo pasa al cuaderno y tira la hoja. La hoja suelta es de esa cuenta y de nadie más. En cambio, el letrero de la pared con el horario de la tienda lo ve todo el mundo. Las variables locales son la hoja suelta; las globales, el letrero.</p></div><div class="prose"><p>Una <b>variable local</b> (<i>local variable</i>) es una que se crea dentro de una función: un parámetro, o una variable a la que se le asigna un valor en el cuerpo. Existe solo mientras la función está corriendo y solo se ve desde adentro. Una <b>variable global</b> (<i>global variable</i>) es una que se crea fuera de toda función, en el programa principal, y se puede leer desde cualquier parte. La zona del programa donde un nombre se puede usar se llama su <b>alcance</b> (<i>scope</i>).</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">IMPUESTO = 0.12</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def con_impuesto(monto):</span>
+<span class="ln">    impuesto = monto * IMPUESTO</span>
+<span class="ln">    return monto + impuesto</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print(con_impuesto(10.00))</span>
+<span class="ln">print(impuesto)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">11.2</span>
+<span class="ln">Traceback (most recent call last):</span>
+<span class="ln">  ...</span>
+<span class="ln">NameError: name 'impuesto' is not defined</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>IMPUESTO</code> es global: la función la lee sin problema. <code>monto</code> e <code>impuesto</code> son locales. Cuando <code>con_impuesto</code> termina, desaparecen, y por eso la última línea falla: afuera, el nombre <code>impuesto</code> no existe. Es una protección, no una molestia. Puedes llamar <code>total</code> a una variable dentro de diez funciones distintas y ninguna pisa a las otras.</p><p>Para lograrlo, cada llamada recibe un <b>marco</b> (<i>frame</i>): un espacio en la memoria con sus variables locales. Los marcos se apilan como platos en la <b>pila de llamadas</b> (<i>call stack</i>). Cuando el programa llama a una función, su marco se pone arriba; cuando la función termina, su marco se quita, y el de abajo sigue donde se había quedado. El marco de arriba es siempre el de la función que está trabajando.</p></div><figure class="fig fig-esquema" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:760px" role="img" aria-label="La pila de llamadas de cobrar(25.00), en siete momentos de izquierda a derecha. 1: solo el marco del programa. 2: el programa llama a cobrar, que se apila encima con venta = 25.0. 3: cobrar llama a con_descuento, que se apila con monto = 23.75 después del descuento. 4: con_descuento devuelve 23.75, su marco sale y cobrar guarda neto = 23.75. 5: cobrar llama a con_impuesto, que se apila con monto = 23.75 e impuesto = 2.85. 6: con_impuesto devuelve 26.6 y sale; cobrar tiene total = 26.6. 7: cobrar devuelve 26.6, sale, y el programa guarda total = 26.6. El marco de arriba es siempre el que está trabajando.">
+<text x="20" y="22" class="t t-xs t-m">CADA COLUMNA ES UN MOMENTO · EL MARCO DE ARRIBA ES EL QUE TRABAJA</text>
+<line x1="14" y1="236" x2="886" y2="236" class="ln"/>
+<g>
+<rect x="18" y="194" width="112" height="40" rx="6" class="caja"/><text x="74" y="211" class="t t-s t-b t-mono" text-anchor="middle">programa</text><text x="74" y="226" class="t t-s t-mono t-m" text-anchor="middle">(sin variables)</text>
+<text x="74" y="256" class="t t-s t-b" text-anchor="middle">1</text><text x="74" y="272" class="t t-s t-m" text-anchor="middle">empieza</text>
+</g>
+<g>
+<rect x="142" y="194" width="112" height="40" rx="6" class="caja"/><text x="198" y="218" class="t t-s t-b t-mono" text-anchor="middle">programa</text>
+<rect x="142" y="150" width="112" height="40" rx="6" class="c-red"/><text x="198" y="167" class="t t-s t-b t-mono k-red" text-anchor="middle">cobrar</text><text x="198" y="182" class="t t-s t-mono k-red" text-anchor="middle">venta=25.0</text>
+<text x="198" y="256" class="t t-s t-b" text-anchor="middle">2</text><text x="198" y="272" class="t t-s t-m" text-anchor="middle">llama a cobrar</text>
+</g>
+<g>
+<rect x="266" y="194" width="112" height="40" rx="6" class="caja"/><text x="322" y="218" class="t t-s t-b t-mono" text-anchor="middle">programa</text>
+<rect x="266" y="150" width="112" height="40" rx="6" class="caja"/><text x="322" y="167" class="t t-s t-b t-mono" text-anchor="middle">cobrar</text><text x="322" y="182" class="t t-s t-mono t-m" text-anchor="middle">venta=25.0</text>
+<rect x="266" y="106" width="112" height="40" rx="6" class="c-enl"/><text x="322" y="123" class="t t-s t-b t-mono k-enl" text-anchor="middle">con_descuento</text><text x="322" y="138" class="t t-s t-mono k-enl" text-anchor="middle">monto=23.75</text>
+<text x="322" y="256" class="t t-s t-b" text-anchor="middle">3</text><text x="322" y="272" class="t t-s t-m" text-anchor="middle">llama a</text><text x="322" y="286" class="t t-s t-m" text-anchor="middle">con_descuento</text>
+</g>
+<g>
+<rect x="390" y="194" width="112" height="40" rx="6" class="caja"/><text x="446" y="218" class="t t-s t-b t-mono" text-anchor="middle">programa</text>
+<rect x="390" y="150" width="112" height="40" rx="6" class="c-red"/><text x="446" y="167" class="t t-s t-b t-mono k-red" text-anchor="middle">cobrar</text><text x="446" y="182" class="t t-s t-mono k-red" text-anchor="middle">neto=23.75</text>
+<rect x="390" y="106" width="112" height="40" rx="6" class="caja apagado" style="stroke-dasharray:4 3"/><text x="446" y="130" class="t t-s t-mono t-m" text-anchor="middle">devolvió 23.75</text>
+<text x="446" y="256" class="t t-s t-b" text-anchor="middle">4</text><text x="446" y="272" class="t t-s t-m" text-anchor="middle">su marco sale</text>
+</g>
+<g>
+<rect x="514" y="194" width="112" height="40" rx="6" class="caja"/><text x="570" y="218" class="t t-s t-b t-mono" text-anchor="middle">programa</text>
+<rect x="514" y="150" width="112" height="40" rx="6" class="caja"/><text x="570" y="167" class="t t-s t-b t-mono" text-anchor="middle">cobrar</text><text x="570" y="182" class="t t-s t-mono t-m" text-anchor="middle">neto=23.75</text>
+<rect x="514" y="92" width="112" height="54" rx="6" class="c-tra"/><text x="570" y="109" class="t t-s t-b t-mono k-tra" text-anchor="middle">con_impuesto</text><text x="570" y="124" class="t t-s t-mono k-tra" text-anchor="middle">monto=23.75</text><text x="570" y="139" class="t t-s t-mono k-tra" text-anchor="middle">impuesto=2.85</text>
+<text x="570" y="256" class="t t-s t-b" text-anchor="middle">5</text><text x="570" y="272" class="t t-s t-m" text-anchor="middle">llama a</text><text x="570" y="286" class="t t-s t-m" text-anchor="middle">con_impuesto</text>
+</g>
+<g>
+<rect x="638" y="194" width="112" height="40" rx="6" class="caja"/><text x="694" y="218" class="t t-s t-b t-mono" text-anchor="middle">programa</text>
+<rect x="638" y="150" width="112" height="40" rx="6" class="c-red"/><text x="694" y="167" class="t t-s t-b t-mono k-red" text-anchor="middle">cobrar</text><text x="694" y="182" class="t t-s t-mono k-red" text-anchor="middle">total=26.6</text>
+<rect x="638" y="106" width="112" height="40" rx="6" class="caja apagado" style="stroke-dasharray:4 3"/><text x="694" y="130" class="t t-s t-mono t-m" text-anchor="middle">devolvió 26.6</text>
+<text x="694" y="256" class="t t-s t-b" text-anchor="middle">6</text><text x="694" y="272" class="t t-s t-m" text-anchor="middle">su marco sale</text>
+</g>
+<g>
+<rect x="762" y="194" width="120" height="40" rx="6" class="c-red"/><text x="822" y="211" class="t t-s t-b t-mono k-red" text-anchor="middle">programa</text><text x="822" y="226" class="t t-s t-mono k-red" text-anchor="middle">total=26.6</text>
+<rect x="762" y="150" width="120" height="40" rx="6" class="caja apagado" style="stroke-dasharray:4 3"/><text x="822" y="174" class="t t-s t-mono t-m" text-anchor="middle">devolvió 26.6</text>
+<text x="822" y="256" class="t t-s t-b" text-anchor="middle">7</text><text x="822" y="272" class="t t-s t-m" text-anchor="middle">cobrar termina</text>
+</g>
+<text x="20" y="316" class="t t-s t-m">Las variables de cada marco son locales: cuando el marco sale de la pila, desaparecen. Solo viaja hacia abajo el valor de return.</text>
+</svg></div><figcaption><b>La pila de llamadas de <code>cobrar(25.00)</code>, en siete momentos.</b> Cada columna es un instante, de izquierda a derecha, y los marcos se apilan de abajo hacia arriba. El marco de color es el que acaba de cambiar. En el momento 3, <code>cobrar</code> espera mientras trabaja <code>con_descuento</code>; en el 4, ese marco ya salió y solo quedó su resultado, 23.75, guardado en <code>neto</code>. En el 7 queda solo el programa, con <code>total = 26.6</code>. Ninguna variable local sobrevive a su marco.</figcaption></figure><div class="prose"><p>El laboratorio ejecuta ese mismo programa paso a paso. Fíjate en tres cosas: cuántos marcos hay en cada paso, qué variables tiene cada uno y qué pasa con ellas cuando una función devuelve su valor.</p></div><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La pila de llamadas: sigue una función que llama a otra y mira cómo entran y salen los marcos con sus variables</h3></div><p class="hint">El programa cobra una venta de 25,00 USD: <code>cobrar</code> llama a <code>con_descuento</code> y después a <code>con_impuesto</code>. Avanza con «Siguiente» y mira crecer y bajar la pila, de uno a tres marcos y de vuelta a uno. La lectura dice en cada paso quién trabaja y qué variables ve. Después edita el código, cambia la venta por <code>12.50</code> y compara: sin descuento, <code>con_descuento</code> devuelve el mismo monto que recibió.</p><style>
+[id="07-lab-1"] .m07a-pila{display:flex;flex-direction:column-reverse;gap:4px;margin:8px 0 0;padding:8px;border:1px dashed var(--line);border-radius:8px;min-height:3em}
+[id="07-lab-1"] .m07a-pila span{display:block;padding:4px 10px;border-radius:6px;background:var(--card);border:1px solid var(--line);font:600 .82rem var(--f-mono);color:var(--ink)}
+[id="07-lab-1"] .m07a-pila span.m07a-top{border-color:var(--accent);background:var(--accent-soft)}
+[id="07-lab-1"] .m07a-rot{font:700 .72rem var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+</style>
+<p class="hint">Cada recuadro con nombre es un <b>marco</b>: una llamada en curso, con sus variables. Abajo, la misma pila dibujada como una torre.</p>
+<div class="m07a-tr"></div>
+<p class="m07a-rot">La pila en este paso (la de arriba es la que trabaja)</p>
+<div class="m07a-pila" aria-hidden="true"><span>programa</span></div>
+<div class="readout" aria-live="polite"><span class="m07a-lectura">Todavía no empezaste. Hay un solo marco: el del programa.</span></div></div><div class="prose"><p>¿Y si una función quiere <b>cambiar</b> una variable global? Aquí hay una trampa. Este programa intenta llevar el total del día en una global:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">total_del_dia = 0</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def registrar(monto):</span>
+<span class="ln">    total_del_dia = total_del_dia + monto</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">registrar(12.50)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">UnboundLocalError: cannot access local variable 'total_del_dia' where it is not associated with a value</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Como la función le <b>asigna</b> un valor a <code>total_del_dia</code>, Python decide que es una variable local, una hoja suelta nueva. Y en esa hoja todavía no hay nada que sumar. Python tiene una palabra, <code>global</code>, para decir «esta asignación es al letrero de la pared», pero la costumbre es evitarla: una función que cambia variables globales es difícil de seguir, porque para entenderla hay que leer todo el programa. Lo limpio es que el dato entre por un parámetro y salga por <code>return</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def registrar(total, monto):</span>
+<span class="ln">    return total + monto</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">total_del_dia = 0</span>
+<span class="ln">total_del_dia = registrar(total_del_dia, 12.50)</span>
+<span class="ln">total_del_dia = registrar(total_del_dia, 3.75)</span>
+<span class="ln">print(total_del_dia)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">16.25</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Las globales sí son buena idea para los datos fijos que todo el programa comparte, como <code>IMPUESTO</code>. Por costumbre se escriben en mayúsculas, para avisar que nadie debería cambiarlas. Se llaman <b>constantes</b> (<i>constants</i>), aunque Python no impide modificarlas.</p></div></section>
+<section><h2>Paso por valor y paso por referencia, y qué hace cada lenguaje</h2><div class="prose"><p>Cuando le pasas una variable a una función, ¿la función recibe la variable o solo su valor? Parece una pregunta de abogado, pero decide si una función puede cambiar lo que tú tenías. Y cada lenguaje responde a su manera.</p></div><div class="analogia"><b>Imagínalo así</b><p>Si le das a alguien una fotocopia de tu factura, puede rayarla todo lo que quiera: tu original queda intacto. Si en cambio le das la llave de tu casa, lo que mueva adentro lo vas a encontrar movido cuando vuelvas. La fotocopia es pasar el valor; la llave es pasar una referencia.</p></div><div class="prose"><p>En el <b>paso por valor</b> (<i>pass by value</i>), la función recibe una copia del dato: su parámetro es una caja nueva con el mismo contenido. En el <b>paso por referencia</b> (<i>pass by reference</i>), recibe un acceso a la misma caja de quien la llamó: si cambia su contenido, el cambio se ve afuera.</p><p>En Python, con números y textos, el resultado práctico es el del paso por valor:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def subir_precio(precio):</span>
+<span class="ln">    precio = precio * 1.10</span>
+<span class="ln">    return precio</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">pan = 0.25</span>
+<span class="ln">nuevo = subir_precio(pan)</span>
+<span class="ln">print("pan sigue valiendo", pan)</span>
+<span class="ln">print("el precio nuevo es", nuevo)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">pan sigue valiendo 0.25</span>
+<span class="ln">el precio nuevo es 0.275</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La explicación exacta es un poco más fina, y la da el tutorial oficial de Python: los argumentos se pasan «por valor», pero ese valor es siempre una <b>referencia a un objeto</b> (<i>object reference</i>), no el objeto. Dicho con una imagen: en Python las variables son etiquetas atadas a valores. Al llamar <code>subir_precio(pan)</code>, la etiqueta <code>precio</code> se ata al mismo 0.25 que <code>pan</code>. Cuando la función hace <code>precio = precio * 1.10</code>, no cambia el 0.25: desata la etiqueta <code>precio</code> y la ata a un valor nuevo, 0.275. La etiqueta <code>pan</code> sigue donde estaba.</p><p>La diferencia se nota con los datos que se pueden modificar por dentro, como las listas que verás en el capítulo 9. Si una función recibe una lista y le agrega un elemento, quien la llamó ve la lista con el elemento nuevo, porque las dos etiquetas están atadas a la misma lista. Por ahora basta con la regla de la sección anterior: si una función tiene que producir un valor nuevo, que lo devuelva con <code>return</code>.</p></div><figure class="fig fig-comparacion" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 340" style="min-width:760px" role="img" aria-label="Tres formas de pasar un argumento. Izquierda, copia del valor, como hacen Go y C con los números: pan es una caja con 0.25 y precio es otra caja con una copia; cambiar precio a 0.275 no toca pan. Centro, Python: pan y precio son dos etiquetas atadas al mismo valor 0.25; la asignación precio = precio * 1.10 ata la etiqueta precio a un valor nuevo, 0.275, y pan sigue atada a 0.25. Derecha, referencia a lo mismo, como pasa con las listas y los objetos que se modifican: dos nombres apuntan a una misma caja con varias ventas; si la función agrega una venta por un nombre, el otro también la ve. Las listas llegan en el capítulo 9.">
+<defs>
+<marker id="f07d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+<marker id="f07d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<text x="20" y="24" class="t t-xs t-m">COPIA DEL VALOR (GO Y C)</text>
+<text x="20" y="54" class="t t-s t-mono">pan</text>
+<rect x="60" y="36" width="90" height="30" rx="6" class="caja"/><text x="105" y="56" class="t t-mono" text-anchor="middle">0.25</text>
+<path d="M105 70V100" class="ln" marker-end="url(#f07d5-m)"/><text x="114" y="90" class="t t-s t-m">se copia</text>
+<text x="20" y="124" class="t t-s t-mono">precio</text>
+<rect x="60" y="106" width="90" height="30" rx="6" class="c-enl"/><text x="105" y="126" class="t t-mono k-enl" text-anchor="middle">0.25</text>
+<text x="20" y="168" class="t t-s">la función cambia su copia:</text>
+<text x="20" y="196" class="t t-s t-mono">precio</text>
+<rect x="60" y="178" width="90" height="30" rx="6" class="c-enl"/><text x="105" y="198" class="t t-mono k-enl" text-anchor="middle">0.275</text>
+<text x="20" y="236" class="t t-s t-mono">pan</text>
+<rect x="60" y="218" width="90" height="30" rx="6" class="caja"/><text x="105" y="238" class="t t-mono" text-anchor="middle">0.25</text>
+<text x="20" y="276" class="t t-s t-m">dos cajas: pan no se entera</text>
+<line x1="296" y1="30" x2="296" y2="290" class="ln ln-d"/>
+<text x="316" y="24" class="t t-xs t-m">PYTHON: ETIQUETAS ATADAS A VALORES</text>
+<rect x="316" y="40" width="64" height="26" rx="13" class="c-red"/><text x="348" y="58" class="t t-s t-mono k-red" text-anchor="middle">pan</text>
+<rect x="316" y="80" width="64" height="26" rx="13" class="c-red"/><text x="348" y="98" class="t t-s t-mono k-red" text-anchor="middle">precio</text>
+<rect x="460" y="56" width="90" height="34" rx="6" class="caja"/><text x="505" y="78" class="t t-mono" text-anchor="middle">0.25</text>
+<path d="M382 53L456 68M382 93L456 80" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#f07d5-a)"/>
+<text x="316" y="134" class="t t-s">al llamar: las dos atadas al mismo valor</text>
+<rect x="316" y="166" width="64" height="26" rx="13" class="c-red"/><text x="348" y="184" class="t t-s t-mono k-red" text-anchor="middle">pan</text>
+<rect x="316" y="214" width="64" height="26" rx="13" class="c-red"/><text x="348" y="232" class="t t-s t-mono k-red" text-anchor="middle">precio</text>
+<rect x="460" y="162" width="90" height="34" rx="6" class="caja"/><text x="505" y="184" class="t t-mono" text-anchor="middle">0.25</text>
+<rect x="460" y="210" width="90" height="34" rx="6" class="c-enl"/><text x="505" y="232" class="t t-mono k-enl" text-anchor="middle">0.275</text>
+<path d="M382 179H456M382 227H456" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#f07d5-a)"/>
+<text x="316" y="268" class="t t-s">precio = precio * 1.10 ata precio a otro</text>
+<text x="316" y="284" class="t t-s">valor; pan sigue en 0.25</text>
+<line x1="594" y1="30" x2="594" y2="290" class="ln ln-d"/>
+<text x="614" y="24" class="t t-xs t-m">REFERENCIA A LO MISMO (CAP. 9)</text>
+<rect x="614" y="58" width="70" height="26" rx="13" class="c-red"/><text x="649" y="76" class="t t-s t-mono k-red" text-anchor="middle">ventas</text>
+<rect x="614" y="110" width="70" height="26" rx="13" class="c-red"/><text x="649" y="128" class="t t-s t-mono k-red" text-anchor="middle">lista</text>
+<rect x="740" y="64" width="140" height="70" rx="6" class="c-tra"/>
+<text x="810" y="84" class="t t-s k-tra" text-anchor="middle">una sola colección</text>
+<text x="810" y="104" class="t t-s t-mono k-tra" text-anchor="middle">12.50  3.75</text>
+<text x="810" y="122" class="t t-s t-mono t-b k-tra" text-anchor="middle">+ 8.20</text>
+<path d="M686 71L736 86M686 123L736 112" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#f07d5-a)"/>
+<text x="614" y="172" class="t t-s">si la función le agrega una venta</text>
+<text x="614" y="188" class="t t-s">por un nombre, el otro también la</text>
+<text x="614" y="204" class="t t-s">ve: es la misma caja</text>
+<text x="614" y="240" class="t t-s t-m">pasa con las listas de Python,</text>
+<text x="614" y="256" class="t t-s t-m">los objetos de JavaScript y los</text>
+<text x="614" y="272" class="t t-s t-m">punteros de Go</text>
+<rect x="20" y="300" width="860" height="32" rx="8" class="caja"/>
+<text x="450" y="321" class="t t-s" text-anchor="middle">Con números y textos, en los tres casos la función no puede cambiar la variable de quien la llamó: si quieres otro valor, devuélvelo con return.</text>
+</svg></div><figcaption><b>Tres formas de pasar un argumento.</b> A la izquierda, la copia del valor de Go y C: dos cajas separadas, y cambiar <code>precio</code> no toca <code>pan</code>. En el centro, Python: dos etiquetas atadas al mismo 0.25; la asignación ata <code>precio</code> a un 0.275 nuevo y <code>pan</code> sigue en 0.25. A la derecha, dos nombres que apuntan a una misma colección: lo que se le agrega por un nombre se ve por el otro. Abajo, lo que vale en los tres casos para números y textos.</figcaption></figure><div class="prose"><p>Otros lenguajes lo dicen así:</p><ul><li><b>Go</b>: su documentación oficial lo resume en una frase, «todo en Go se pasa por valor». Si una función tiene que cambiar la variable de quien la llama, recibe un <b>puntero</b> (<i>pointer</i>): la dirección de esa variable en la memoria, que se escribe con <code>&amp;</code>.</li><li><b>JavaScript</b>: los números y los textos se comportan como copias. Los objetos (los registros y las listas de JavaScript) se pasan como en Python: la función recibe una referencia al mismo objeto y puede cambiar su contenido.</li><li><b>C++</b> tiene paso por referencia de verdad: con un <code>&amp;</code> en el parámetro, la función recibe la variable misma, y asignarle un valor cambia la de afuera.</li></ul><h3>En otros lenguajes</h3><p>La misma prueba en JavaScript y en Go. En los dos, <code>pan</code> sigue valiendo 0.25 después de llamar a la función. En Go, la segunda función recibe un puntero (<code>*float64</code>) y la llamada le pasa la dirección de <code>pan</code> con <code>&amp;pan</code>: esa sí la cambia.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">function subirPrecio(precio) {</span>
+<span class="ln">  precio = precio * 1.10;</span>
+<span class="ln">  return precio;</span>
+<span class="ln">}</span>
+<span class="ln">let pan = 0.25;</span>
+<span class="ln">let nuevo = subirPrecio(pan);</span>
+<span class="ln">console.log(pan, nuevo);   // 0.25 0.275</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">func subirConPuntero(precio *float64) {</span>
+<span class="ln">	*precio = *precio * 1.10</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">// en main:</span>
+<span class="ln">pan := 0.25</span>
+<span class="ln">subirConPuntero(&amp;pan)</span>
+<span class="ln">fmt.Println(pan) // 0.275</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>Funciones que ya trae el lenguaje y funciones propias</h2><div class="prose"><p>Llevas seis capítulos llamando funciones sin saberlo. <code>print</code>, <code>input</code> y <code>float</code> son funciones: tienen nombre, reciben argumentos entre paréntesis y, salvo <code>print</code>, devuelven un valor.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una cocina nueva ya trae horno, licuadora y cuchillos: no los fabricas tú. Pero la salsa de la casa, esa que solo se hace en tu cocina, la inventas tú y le pones nombre. Un lenguaje es igual: trae herramientas listas y te deja hacer las tuyas.</p></div><div class="prose"><p>Las <b>funciones integradas</b> (<i>built-in functions</i>) vienen con el lenguaje y se usan sin hacer nada. Además, Python trae una <b>biblioteca estándar</b> (<i>standard library</i>): cientos de funciones más, agrupadas en <b>módulos</b> (<i>modules</i>) por tema, que se piden con <code>import</code>. Las que defines tú con <code>def</code> son <b>funciones propias</b> (<i>user-defined functions</i>). Se llaman igual, con su nombre y paréntesis, y para quien las usa no hay diferencia.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import math</span>
+<span class="ln"></span>
+<span class="ln">print(round(9.191666, 2))         # redondea a 2 decimales</span>
+<span class="ln">print(max(12.50, 25.00, 3.75))    # el mayor de los argumentos</span>
+<span class="ln">print(min(12.50, 25.00, 3.75))    # el menor</span>
+<span class="ln">print(abs(-3.75))                 # el valor absoluto</span>
+<span class="ln">print(len("Tienda Amparo"))       # cuántos caracteres tiene</span>
+<span class="ln">print(float("8.20") + 1)          # convierte texto en número</span>
+<span class="ln">print(type(25.00))                # el tipo de un valor</span>
+<span class="ln">print(math.ceil(9.19))            # redondea hacia arriba</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">9.19</span>
+<span class="ln">25.0</span>
+<span class="ln">3.75</span>
+<span class="ln">3.75</span>
+<span class="ln">13</span>
+<span class="ln">9.2</span>
+<span class="ln">&lt;class 'float'&gt;</span>
+<span class="ln">10</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>round(9.191666, 2)</code> da 9.19: es el promedio de las ventas del día de ejemplo, redondeado como lo escribe la ficha de la tienda. <code>max</code> y <code>min</code> encuentran la mayor y la menor de varias ventas en una línea, sin escribir el <code>if</code> del capítulo 5. Y <code>math.ceil</code> viene del módulo <code>math</code>: la primera línea, <code>import math</code>, lo pide, y después cada función del módulo se llama con el nombre del módulo, un punto y el de la función.</p><p>Antes de escribir una función, conviene preguntarse si ya existe. La lista completa de las integradas está en la documentación oficial de Python, en español, y cada lenguaje tiene la suya: JavaScript trae <code>Math.max</code> y <code>Math.round</code>; Go, <code>math.Max</code> y <code>fmt.Println</code>. Una función que ya trae el lenguaje está probada por millones de programas; la tuya, todavía no.</p><p>Un cuidado: los nombres de las funciones integradas no están reservados. Si llamas <code>max</code> a una variable, la función desaparece de tu vista:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">max = 25.00</span>
+<span class="ln">print(max(12.50, 3.75))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">TypeError: 'float' object is not callable</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El mensaje dice que un número real (<i>float</i>) no se puede llamar como función. Pasó porque la etiqueta <code>max</code> ahora está atada a 25.00. No uses como nombres de variables <code>max</code>, <code>min</code>, <code>sum</code>, <code>len</code>, <code>list</code>, <code>type</code> ni <code>input</code>.</p></div></section>
+<section><h2>Reutilizar: escribir una vez, llamar muchas</h2><div class="prose"><p>Ya tienes todas las piezas. Falta usarlas en la caja de Amparo, donde los mismos pasos estaban copiados una vez por venta.</p></div><div class="analogia"><b>Imagínalo así</b><p>Amparo tiene un sello de goma con el nombre de la tienda. Antes lo escribía a mano en cada bolsa de papel; ahora lo estampa. Si un día cambia la dirección, encarga un sello nuevo y todas las bolsas que vienen salen bien. Copiar a mano es repetir el código; el sello es la función.</p></div><div class="prose"><p>Este es el programa que cobra tres ventas, sin funciones. La regla del descuento, <code>if venta &gt;= 20</code> con su <code>0.05</code>, está escrita tres veces:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">venta1 = 12.50</span>
+<span class="ln">if venta1 &gt;= 20:</span>
+<span class="ln">    venta1 = venta1 - venta1 * 0.05</span>
+<span class="ln">total1 = venta1 + venta1 * 0.12</span>
+<span class="ln"></span>
+<span class="ln">venta2 = 25.00</span>
+<span class="ln">if venta2 &gt;= 20:</span>
+<span class="ln">    venta2 = venta2 - venta2 * 0.05</span>
+<span class="ln">total2 = venta2 + venta2 * 0.12</span>
+<span class="ln"></span>
+<span class="ln"># … venta3 = 3.75, igual …</span>
+<span class="ln">print(f"Venta 1: {total1:.2f} USD")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La <code>f</code> antes de las comillas y el <code>{total1:.2f}</code> meten el valor de <code>total1</code> en el texto con dos decimales: es la cadena formateada del capítulo 3. El programa completo imprime <code>Venta 1: 14.00 USD</code>, <code>Venta 2: 26.60 USD</code>, <code>Venta 3: 4.20 USD</code> y <code>Total a cobrar: 44.80 USD</code>. La venta de 25,00 USD llega a 20, así que baja a 23,75 con el descuento y sube a 26,60 con el impuesto, que se calcula sobre el monto ya descontado.</p><p>Copiar y pegar funciona hasta el día en que cambia la regla. Si Amparo decide dar 10 % en lugar de 5 %, hay que encontrar y cambiar los tres <code>0.05</code>, y basta con olvidar uno para que una venta salga mal sin que nadie lo note. Los programadores tienen un principio para esto, <b>DRY</b> (<i>Don't Repeat Yourself</i>, «no te repitas»): cada regla debe estar escrita en un solo lugar. Cambiar la forma del código sin cambiar lo que hace se llama <b>refactorizar</b> (<i>refactoring</i>). La versión refactorizada usa tres funciones:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def con_descuento(monto):</span>
+<span class="ln">    if monto &gt;= 20:</span>
+<span class="ln">        monto = monto - monto * 0.05</span>
+<span class="ln">    return monto</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def con_impuesto(monto):</span>
+<span class="ln">    return monto + monto * 0.12</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def formatear(monto):</span>
+<span class="ln">    return f"{monto:.2f} USD"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">total1 = con_impuesto(con_descuento(12.50))</span>
+<span class="ln">total2 = con_impuesto(con_descuento(25.00))</span>
+<span class="ln">total3 = con_impuesto(con_descuento(3.75))</span>
+<span class="ln">print("Venta 1:", formatear(total1))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Las dos versiones imprimen exactamente lo mismo, letra por letra. La línea <code>con_impuesto(con_descuento(12.50))</code> se lee de adentro hacia afuera: primero se calcula <code>con_descuento(12.50)</code>, y su resultado entra como argumento de <code>con_impuesto</code>. Así se encadenan funciones que devuelven valores, algo imposible con funciones que solo muestran.</p><p>¿Se ahorraron muchas líneas? No tantas: 16 antes, 15 después, sin contar comentarios ni líneas en blanco. La ganancia de verdad es otra. Cada venta nueva cuesta una línea en lugar de cuatro, la regla del descuento vive en un solo lugar y cada paso tiene un nombre que dice qué hace. Quien lea <code>con_impuesto(con_descuento(25.00))</code> entiende el cobro sin mirar adentro de las funciones.</p></div><figure class="fig fig-comparacion" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 900 350" style="min-width:740px" role="img" aria-label="Refactorizar la caja. A la izquierda, antes: tres bloques iguales, uno por venta, y cada uno repite descuento, impuesto y total; abajo, cuatro líneas que muestran. Son 16 líneas de código, y la regla del descuento, 0.05, aparece tres veces. Una flecha dice refactorizar, misma salida. A la derecha, después: tres funciones, con_descuento, con_impuesto y formatear, escritas una vez, y debajo tres líneas que las llaman, una por venta, más cuatro líneas que muestran. Son 15 líneas, y la regla del descuento aparece una vez. La salida de los dos programas es la misma: 14.00, 26.60, 4.20 y un total de 44.80 USD.">
+<defs>
+<marker id="f07d6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+</defs>
+<text x="20" y="24" class="t t-xs t-m">ANTES: COPIAR Y PEGAR</text>
+<g>
+<rect x="20" y="36" width="300" height="56" rx="8" class="c-fis"/><text x="34" y="56" class="t t-s t-b k-fis">venta 1 = 12.50</text><text x="34" y="74" class="t t-s t-mono k-fis">descuento · impuesto · total</text>
+<rect x="20" y="100" width="300" height="56" rx="8" class="c-fis"/><text x="34" y="120" class="t t-s t-b k-fis">venta 2 = 25.00</text><text x="34" y="138" class="t t-s t-mono k-fis">descuento · impuesto · total</text>
+<rect x="20" y="164" width="300" height="56" rx="8" class="c-fis"/><text x="34" y="184" class="t t-s t-b k-fis">venta 3 = 3.75</text><text x="34" y="202" class="t t-s t-mono k-fis">descuento · impuesto · total</text>
+<rect x="20" y="228" width="300" height="40" rx="8" class="caja"/><text x="34" y="252" class="t t-s t-mono">4 print con f"…:.2f"</text>
+</g>
+<text x="20" y="292" class="t t-s t-b">16 líneas · el 0.05 aparece 3 veces</text>
+<path d="M336 150H424" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#f07d6-a)"/>
+<text x="380" y="136" class="t t-s t-b" style="fill:var(--accent)" text-anchor="middle">refactorizar</text>
+<text x="380" y="172" class="t t-s t-m" text-anchor="middle">misma salida</text>
+<text x="440" y="24" class="t t-xs t-m">DESPUÉS: ESCRIBIR UNA VEZ, LLAMAR MUCHAS</text>
+<rect x="440" y="36" width="140" height="56" rx="8" class="c-enl"/><text x="510" y="58" class="t t-s t-b t-mono k-enl" text-anchor="middle">con_descuento</text><text x="510" y="76" class="t t-s k-enl" text-anchor="middle">la regla, una vez</text>
+<rect x="590" y="36" width="140" height="56" rx="8" class="c-enl"/><text x="660" y="58" class="t t-s t-b t-mono k-enl" text-anchor="middle">con_impuesto</text><text x="660" y="76" class="t t-s k-enl" text-anchor="middle">el 12 %</text>
+<rect x="740" y="36" width="140" height="56" rx="8" class="c-enl"/><text x="810" y="58" class="t t-s t-b t-mono k-enl" text-anchor="middle">formatear</text><text x="810" y="76" class="t t-s k-enl" text-anchor="middle">dos decimales y USD</text>
+<rect x="440" y="120" width="440" height="100" rx="8" class="caja"/>
+<text x="454" y="142" class="t t-s t-mono">total1 = con_impuesto(con_descuento(12.50))</text>
+<text x="454" y="164" class="t t-s t-mono">total2 = con_impuesto(con_descuento(25.00))</text>
+<text x="454" y="186" class="t t-s t-mono">total3 = con_impuesto(con_descuento(3.75))</text>
+<text x="454" y="208" class="t t-s t-m">tres llamadas, una por venta</text>
+<path d="M510 116V96M660 116V96" class="ln"/>
+<rect x="440" y="228" width="440" height="40" rx="8" class="caja"/><text x="454" y="252" class="t t-s t-mono">4 print con formatear(…)</text>
+<text x="440" y="292" class="t t-s t-b">15 líneas · el 0.05 aparece 1 vez</text>
+<rect x="20" y="310" width="860" height="32" rx="8" class="caja"/>
+<text x="450" y="331" class="t t-s" text-anchor="middle">Las dos versiones imprimen 14.00, 26.60 y 4.20 USD, con un total de 44.80 USD. Cambiar el descuento: tres lugares antes, uno después.</text>
+</svg></div><figcaption><b>Refactorizar la caja.</b> A la izquierda, antes: tres bloques naranjas iguales, uno por venta, y cuatro <code>print</code>; abajo, la cuenta: 16 líneas y el <code>0.05</code> repetido tres veces. A la derecha, después: tres funciones verdes escritas una vez y tres llamadas, una por venta; 15 líneas y el <code>0.05</code> una sola vez. La flecha del medio dice lo que no cambia: la salida.</figcaption></figure><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Refactoriza la caja: convierte el código repetido en tres funciones y comprueba que el resultado es el mismo</h3></div><p class="hint">El editor trae el programa de las tres ventas sin funciones. Ejecútalo una vez para ver la salida que hay que conservar. Después escribe tus funciones y vuelve a ejecutar: el laboratorio compara tu salida con la original línea por línea y cuenta tus <code>def</code>. Cuando lo logres, pulsa «Cambiar el descuento a 10 %» y mira en cuántos lugares hubo que cambiarlo, antes y después.</p><style>
+[id="07-lab-2"] .m07b-medidas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+[id="07-lab-2"] .m07b-medidas div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);text-align:center}
+[id="07-lab-2"] .m07b-medidas b{display:block;font:700 1.15rem var(--f-display);color:var(--ink)}
+[id="07-lab-2"] .m07b-medidas small{font:500 .74rem var(--f-display);color:var(--muted)}
+[id="07-lab-2"] .m07b-medidas div.m07b-bien{border-color:var(--good)}
+[id="07-lab-2"] .m07b-medidas div.m07b-mal{border-color:var(--warm)}
+</style>
+<p class="hint">Escribe tus funciones en el editor y pulsa «Ejecutar». Las tres cifras de abajo se actualizan: salida igual a la original, funciones y líneas.</p>
+<div class="m07b-ed"></div>
+<div class="btns"><button type="button" class="m07b-sol">Ver una solución</button><button type="button" class="m07b-regla">Cambiar el descuento a 10 %</button></div>
+<div class="m07b-medidas" aria-hidden="true">
+  <div class="m07b-m-sal"><b>—</b><small>salida igual</small></div>
+  <div class="m07b-m-def"><b>0</b><small>funciones (def)</small></div>
+  <div class="m07b-m-lin"><b>—</b><small>líneas de código</small></div>
+</div>
+<div class="readout" aria-live="polite"><span class="m07b-lectura">Ejecuta el programa tal como está para ver la salida que hay que conservar.</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Las dos cajas en tu computadora</h3></div><p>Vas a correr las dos versiones del programa y comprobar que imprimen lo mismo; después cambias la regla del descuento en un solo lugar. Necesitas Python 3.11 o más nuevo y la carpeta <code>caja-tienda</code> del <a href="caja-tienda.zip">proyecto del curso</a>, descomprimida. Abre la terminal en la carpeta donde quedó <code>caja-tienda</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd caja-tienda</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py cap07_funciones/01_sin_funciones.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py cap07_funciones/08_caja_con_funciones.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd caja-tienda</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 cap07_funciones/01_sin_funciones.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 cap07_funciones/08_caja_con_funciones.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre los dos programas y compara las cuatro líneas de cada uno.</span></li><li><span>Abre <code>cap07_funciones/08_caja_con_funciones.py</code> en tu editor. En <code>con_descuento</code>, cambia <code>0.05</code> por <code>0.10</code> y guarda.</span></li><li><span>Vuelve a correr <code>08_caja_con_funciones.py</code>.</span></li></ol><p><b>Qué observar:</b> antes del cambio, las dos salidas son idénticas: 14.00, 26.60, 4.20 y un total de 44.80 USD. Después, solo cambia la venta 2, que baja a 25.20 USD, y el total pasa a 43.40 USD. Hiciste un cambio en un solo lugar y alcanzó a todas las ventas que pasan por la función. En <code>01_sin_funciones.py</code> habrías tenido que hacer el mismo cambio tres veces.</p></div><div class="ml"><b>En la práctica</b><p><b>Las funciones en un sistema de verdad.</b> El programa de una caja registradora comercial, el que imprime el ticket en un supermercado, tiene miles de funciones, escritas por muchas personas a lo largo de años. Nadie lo entiende entero. Lo que permite trabajar en él es justamente esto: funciones cortas con nombres que dicen qué hacen, que reciben sus datos por parámetros y devuelven un resultado. Las herramientas acompañan la idea. Editores como Visual Studio Code tienen una acción de refactorización, «Extraer método», que convierte unas líneas marcadas en una función nueva y pone la llamada en su lugar. Los analizadores de código, como pylint para Python, avisan cuando encuentran bloques duplicados. Y en la revisión de código entre compañeros, «esto está repetido, sácalo a una función» es de los comentarios más frecuentes.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Una función, una tarea, con un nombre que diga cuál.</b> Una función es un bloque de código con nombre: se define una vez con <code>def</code> y se llama todas las veces que haga falta, escribiendo su nombre con paréntesis. Los parámetros son sus casillas de entrada y los argumentos, lo que cada llamada pone en ellas, por posición, por nombre o con un valor por omisión. <code>return</code> devuelve el resultado a quien llamó, para que lo siga usando; <code>print</code> solo lo muestra, y una función sin <code>return</code> devuelve <code>None</code>. Cada llamada tiene su marco en la pila de llamadas, con sus variables locales, que desaparecen cuando termina; las globales se leen desde todas partes, pero conviene no cambiarlas desde una función. En Python, con números y textos, una función no puede cambiar la variable de quien la llamó; cada lenguaje tiene su regla, y Go la resume en «todo se pasa por valor». Antes de escribir una función, mira si el lenguaje ya la trae. Y cuando veas los mismos pasos copiados, dales un nombre: refactorizar a funciones deja cada regla en un solo lugar. En el capítulo siguiente, las funciones salen de partir un problema grande en problemas pequeños.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre definir una función y llamarla?</summary><p>Definirla es escribir su nombre y sus pasos con <code>def</code>; no ejecuta nada. Llamarla es escribir su nombre con paréntesis, y en ese momento sus pasos se ejecutan.</p></details><details><summary>En <code>mostrar_venta(monto=8.20, numero=3)</code>, ¿cuáles son los parámetros y cuáles los argumentos?</summary><p>Los parámetros son <code>monto</code> y <code>numero</code>, las casillas de la definición. Los argumentos son 8.20 y 3, los valores de esta llamada, pasados por nombre.</p></details><details><summary>Una función calcula el impuesto con <code>print(monto * 0.12)</code> y no tiene <code>return</code>. ¿Qué guarda <code>x = impuesto(10)</code>?</summary><p>Guarda <code>None</code>. El impuesto se muestra en la pantalla, pero la función no devuelve nada, y Python devuelve <code>None</code> por omisión.</p></details><details><summary>¿Por qué falla <code>print(impuesto)</code> fuera de la función <code>con_impuesto</code>?</summary><p>Porque <code>impuesto</code> es una variable local: existe solo en el marco de la llamada y desaparece cuando la función termina. Afuera, ese nombre no está definido.</p></details><details><summary>Después de <code>nuevo = subir_precio(pan)</code>, ¿cuánto vale <code>pan</code> si valía 0.25?</summary><p>Sigue valiendo 0.25. La función ató su parámetro a un valor nuevo, pero eso no cambia la variable de quien la llamó; el valor nuevo vuelve por <code>return</code> y queda en <code>nuevo</code>.</p></details><details><summary>¿Qué ganas al pasar el descuento a una función <code>con_descuento</code> si casi no ahorras líneas?</summary><p>La regla queda en un solo lugar: cambiarla es un solo cambio, sin riesgo de olvidar una copia. Además, cada venta nueva cuesta una línea, y el nombre dice qué hace el paso.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Por qué <code>round(2.675, 2)</code> da 2.67 y no 2.68 en Python?<small>Pista: busca «floating point arithmetic issues» en la documentación de Python y «redondeo del banquero».</small></li><li>¿Por qué en Python los nombres se escriben <code>con_impuesto</code> y en JavaScript <code>conImpuesto</code>?<small>Pista: busca la guía de estilo PEP 8 y «camelCase frente a snake_case».</small></li><li>¿Qué es una función pura y por qué muchos programadores prefieren escribirlas?<small>Pista: busca «pure function» y «efectos secundarios».</small></li><li>¿Para qué sirven <code>*args</code> y <code>**kwargs</code> en una definición de Python?<small>Pista: busca «listas de argumentos arbitrarios» en el tutorial de Python.</small></li><li>¿Qué hace la palabra <code>nonlocal</code> y en qué se diferencia de <code>global</code>?<small>Pista: busca «funciones anidadas» y «nonlocal» en la referencia del lenguaje.</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/es/3/tutorial/controlflow.html" target="_blank" rel="noopener">Definiendo funciones <small>el tutorial oficial de Python, en español: definición, valores por omisión, argumentos por nombre y la nota sobre el paso de argumentos</small></a><a class="vid" href="https://docs.python.org/es/3/library/functions.html" target="_blank" rel="noopener">Funciones incorporadas <small>la lista completa de las funciones que trae Python, en español</small></a><a class="vid" href="https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Functions" target="_blank" rel="noopener">Funciones <small>la guía de MDN sobre funciones en JavaScript, con alcance y paso de parámetros, en español</small></a><a class="vid" href="https://go.dev/tour/basics/4" target="_blank" rel="noopener">Un tour por Go: funciones <small>el tour oficial de Go, con ejemplos que corren en la página, en inglés</small></a><a class="vid" href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor <small>visualiza la pila de llamadas de cualquier programa corto, gratis y sin registro</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-1"]');
+  if(!raiz)return;
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const lectura=raiz.querySelector('.m07a-lectura'),pila=raiz.querySelector('.m07a-pila');
+  let maximo=1;
+  FP.traza(raiz.querySelector('.m07a-tr'),{
+    codigo:'def con_descuento(monto):\n    if monto >= 20:\n        monto = monto - monto * 0.05\n    return monto\n\ndef con_impuesto(monto):\n    impuesto = monto * 0.12\n    return monto + impuesto\n\ndef cobrar(venta):\n    neto = con_descuento(venta)\n    total = con_impuesto(neto)\n    return total\n\ntotal = cobrar(25.00)\nprint("A cobrar:", round(total, 2))\n',
+    alPaso(p,i,r){
+      if(i===0)maximo=1;
+      const nombres=p.pila.map(m=>m.funcion);
+      maximo=Math.max(maximo,nombres.length);
+      pila.innerHTML=nombres.map((n,k)=>'<span'+(k===nombres.length-1?' class="m07a-top"':'')+'>'+FP.esc(n)+(n!=='programa'?'()':'')+'</span>').join('');
+      const arriba=p.pila[p.pila.length-1];
+      let t='';
+      if(p.evento==='fin'){
+        t=r.error?'<span class="warn">El programa se detuvo con '+FP.esc(r.error.tipo)+'.</span>':'<span class="ok">Terminó.</span> La pila llegó a tener '+maximo+' marcos a la vez. Ahora queda solo el del programa: las variables <code>monto</code>, <code>impuesto</code>, <code>venta</code> y <code>neto</code> ya no existen, porque eran locales.';
+      }else if(p.evento==='retorno'){
+        t='<b>'+FP.esc(arriba.funcion)+'</b> devuelve <b>'+FP.esc(p.valor)+'</b>. Al siguiente paso su marco sale de la pila y sus variables locales desaparecen; el valor vuelve a la línea que la llamó.';
+      }else if(nombres.length===1){
+        t='Estás en el programa principal (1 marco). Las funciones ya están definidas, pero ninguna corrió todavía: <code>def</code> solo les da nombre.';
+      }else{
+        const vs=Object.keys(arriba.variables);
+        t=nombres.length+' marcos: '+nombres.map(FP.esc).join(' → ')+'. Trabaja <b>'+FP.esc(arriba.funcion)+'</b>, que solo ve sus propias variables'+(vs.length?' ('+vs.map(v=>'<code>'+FP.esc(v)+'</code>').join(', ')+')':'')+'. Las de los marcos de abajo siguen ahí, esperando.';
+      }
+      lectura.innerHTML=t;
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="07-lab-2"]');
+  if(!raiz)return;
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const ORIGINAL='venta1 = 12.50\nif venta1 >= 20:\n    venta1 = venta1 - venta1 * 0.05\ntotal1 = venta1 + venta1 * 0.12\n\nventa2 = 25.00\nif venta2 >= 20:\n    venta2 = venta2 - venta2 * 0.05\ntotal2 = venta2 + venta2 * 0.12\n\nventa3 = 3.75\nif venta3 >= 20:\n    venta3 = venta3 - venta3 * 0.05\ntotal3 = venta3 + venta3 * 0.12\n\nprint(f"Venta 1: {total1:.2f} USD")\nprint(f"Venta 2: {total2:.2f} USD")\nprint(f"Venta 3: {total3:.2f} USD")\nprint(f"Total a cobrar: {total1 + total2 + total3:.2f} USD")\n';
+  const SOLUCION='def con_descuento(monto):\n    if monto >= 20:\n        monto = monto - monto * 0.05\n    return monto\n\ndef con_impuesto(monto):\n    return monto + monto * 0.12\n\ndef formatear(monto):\n    return f"{monto:.2f} USD"\n\ntotal1 = con_impuesto(con_descuento(12.50))\ntotal2 = con_impuesto(con_descuento(25.00))\ntotal3 = con_impuesto(con_descuento(3.75))\nprint("Venta 1:", formatear(total1))\nprint("Venta 2:", formatear(total2))\nprint("Venta 3:", formatear(total3))\nprint("Total a cobrar:", formatear(total1 + total2 + total3))\n';
+  const $=s=>raiz.querySelector(s);
+  const lectura=$('.m07b-lectura');
+  const contar=c=>c.split('\n').filter(l=>l.trim()&&!l.trim().startsWith('#')).length;
+  const funciones=c=>(c.match(/^\s*def\s+[A-Za-z_]\w*\s*\(/gm)||[]).length;
+  const cuantas05=c=>(c.match(/0\.05/g)||[]).length;
+  let referencia=null;
+  function medida(cl,valor,estado){const d=$(cl);d.querySelector('b').textContent=valor;d.classList.toggle('m07b-bien',estado===true);d.classList.toggle('m07b-mal',estado===false);}
+  function medir(codigo){medida('.m07b-m-def',String(funciones(codigo)),funciones(codigo)>=3);medida('.m07b-m-lin',String(contar(codigo)),null);$('.m07b-m-lin small').textContent='líneas (antes '+contar(ORIGINAL)+')';}
+  const ed=FP.editor($('.m07b-ed'),{
+    codigo:ORIGINAL,filas:14,
+    async alCorrer(r,codigo){
+      if(!referencia)referencia=await FP.correr(ORIGINAL);
+      medir(codigo);
+      if(r.error){medida('.m07b-m-sal','no',false);lectura.innerHTML='<span class="warn">'+FP.esc(r.error.tipo)+(r.error.linea?' en la línea '+r.error.linea:'')+'.</span> Lee la última línea del mensaje. Un error común al crear funciones: olvidar los dos puntos después de <code>def nombre(parametro)</code> o la sangría del cuerpo.';return;}
+      const a=FP.lineas(referencia.salida),b=FP.lineas(r.salida);
+      let k=-1;for(let j=0;j<Math.max(a.length,b.length);j++){if(a[j]!==b[j]){k=j;break;}}
+      const n=funciones(codigo),veces=cuantas05(codigo);
+      if(k>=0){
+        medida('.m07b-m-sal','no',false);
+        lectura.innerHTML='<span class="warn">La salida cambió.</span> La línea '+(k+1)+' dice «'+FP.esc(b[k]===undefined?'(nada)':b[k])+'» y el original decía «'+FP.esc(a[k]===undefined?'(nada)':a[k])+'». Refactorizar es cambiar la forma del código sin cambiar lo que hace.'+(veces===1&&codigo.indexOf('0.10')<0?'':' Si cambiaste la regla a propósito, este aviso es justo lo esperado.');
+        return;
+      }
+      medida('.m07b-m-sal','sí',true);
+      if(codigo===ORIGINAL||n===0){lectura.innerHTML='Esta es la salida que tu versión debe conservar, letra por letra. Fíjate: la regla del descuento (<code>0.05</code>) aparece '+veces+' veces. Ahora escribe las funciones.';return;}
+      lectura.innerHTML=n>=3
+        ?'<span class="ok">Misma salida, con '+n+' funciones.</span> Pasaste de '+contar(ORIGINAL)+' a '+contar(codigo)+' líneas y la regla del descuento aparece '+veces+(veces===1?' vez':' veces')+'. Prueba «Cambiar el descuento a 10 %»: en tu versión es un solo cambio.'
+        :'<span class="ok">La salida es igual</span>, y llevas '+n+(n===1?' función':' funciones')+' de 3. Sigue: ¿qué otro paso se repite?';
+    },
+    alRestaurar(){medir(ORIGINAL);medida('.m07b-m-sal','—',null);lectura.textContent='Volviste al programa original.';}
+  });
+  medir(ORIGINAL);
+  ed.area.addEventListener('input',()=>medir(ed.obtener()));
+  $('.m07b-sol').addEventListener('click',()=>{ed.poner(SOLUCION);medir(SOLUCION);lectura.textContent='Esta es una solución posible. Pulsa «Ejecutar» para comprobar que da la misma salida.';});
+  $('.m07b-regla').addEventListener('click',()=>{
+    const c=ed.obtener(),veces=cuantas05(c);
+    if(!veces){lectura.textContent='No encontré 0.05 en el código: ya lo cambiaste.';return;}
+    ed.poner(c.replace(/0\.05/g,'0.10'));medir(ed.obtener());
+    lectura.innerHTML='Cambié <code>0.05</code> por <code>0.10</code> en '+veces+(veces===1?' lugar':' lugares')+'. '+(veces>1?'Sin funciones, había que cambiarlo en '+veces+' sitios y no olvidar ninguno.':'Con la función, la regla vive en un solo sitio.')+' Ejecuta: la venta 2 baja a 25.20 USD y el aviso dice que la salida cambió, como debe ser.';
+  });
+})();
+</script>
+</body>
+</html>

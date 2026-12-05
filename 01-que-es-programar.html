@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qué es programar · Fundamentos de programación · Fundamentos de programación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lo que vale en cualquier lenguaje: qué es un algoritmo, valores y variables, condiciones, bucles, funciones, colecciones, recursión, errores y una primera prueba, con ejemplos en Python que corren en la misma página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="que-es-programar">
+<header class="topbar"><a class="brand" href="index.html">Fundamentos de <b>programación</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 14</span><h1>Qué es programar: algoritmos, programas y lenguajes</h1><p class="lede">Programar no empieza en el teclado. Empieza cuando alguien escribe, paso a paso y sin dejar nada a la imaginación, cómo se resuelve un problema. Esa lista de pasos es un algoritmo, y un programa es ese mismo algoritmo escrito en un idioma que la computadora sabe seguir. En este capítulo escribes tu primer algoritmo en palabras, lo dibujas como diagrama de flujo, conoces de dónde vienen los lenguajes de programación y corres tu primer programa en esta misma página. También conoces a Amparo Galindo y la caja de su tienda, el ejemplo que crece en todo el curso.</p></header>
+<section><h2>Un algoritmo como receta: pasos precisos, en orden y que terminan</h2><div class="prose"><p>Amparo Galindo tiene una tienda de barrio. Cada vez que una clienta se acerca al mostrador con lo que va a llevar, Amparo hace lo mismo: mira el precio de cada producto, suma, dice el total, cobra, da el vuelto y anota la venta en su cuaderno. Lo hace sin pensarlo. Pero si un día tuviera que explicárselo a alguien que nunca atendió una tienda, tendría que decirlo todo, en orden y sin saltarse nada.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una receta de cocina. «Hierve dos tazas de agua. Agrega una taza de arroz y una cucharadita de sal. Tapa la olla y cocina a fuego bajo durante 20 minutos. Apaga el fuego.» Cualquiera que la siga llega al mismo arroz. Una receta que dijera «cocina el arroz hasta que esté listo» no le serviría a quien nunca cocinó arroz: no dice cuánta agua, ni cuánto tiempo, ni qué significa «listo».</p></div><div class="prose"><p>Un <b>algoritmo</b> (<i>algorithm</i>) es eso: una lista de pasos para resolver un problema, escrita de manera que cualquiera que la siga llegue al mismo resultado. Para que una lista de pasos sea un algoritmo, tiene que cumplir tres condiciones:</p><ul><li><b>Cada paso es preciso.</b> No admite dos interpretaciones. «Agrega sal al gusto» no es preciso; «agrega una cucharadita de sal» sí.</li><li><b>Los pasos van en orden.</b> Se sabe cuál va primero y cuál después. No se puede sumar el total antes de saber los precios.</li><li><b>Termina.</b> Después de un número finito de pasos, se llega al final y hay un resultado. Una receta que dijera «revuelve hasta que te canses» podría no terminar nunca.</li></ul><p>Así queda la forma de cobrar de Amparo, escrita como algoritmo:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Cobrar una venta</span>
+<span class="ln">1. Anotar el precio de cada producto que lleva la clienta.</span>
+<span class="ln">2. Sumar los precios. Ese es el total.</span>
+<span class="ln">3. Si el total es de 20 USD o más, descontarle el 5 %.</span>
+<span class="ln">4. Decirle el total a la clienta.</span>
+<span class="ln">5. Recibir el pago y entregar el vuelto.</span>
+<span class="ln">6. Anotar la venta en el cuaderno.</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El paso 3 es una regla de la tienda: una venta de 20 USD o más lleva un descuento de 5 %. La regla es inventada para el curso, como el resto de los datos de la tienda.</p></div><figure class="fig fig-comparacion" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:720px" role="img" aria-label="La receta y el algoritmo. A la izquierda, la receta del arroz blanco en cuatro pasos: hervir dos tazas de agua, agregar una taza de arroz y una cucharadita de sal, tapar y cocinar a fuego bajo 20 minutos, apagar el fuego. A la derecha, el algoritmo de cobrar una venta en seis pasos: anotar el precio de cada producto, sumar los precios, si el total es de 20 USD o más descontar el 5 por ciento, decir el total, recibir el pago y dar el vuelto, anotar la venta en el cuaderno. Debajo, las tres condiciones que comparten, con un ejemplo que cumple y otro que no: preciso, una cucharadita de sal frente a sal al gusto; en orden, sumar después de anotar los precios frente a sumar antes; y termina, cocinar 20 minutos frente a revolver hasta cansarse.">
+<rect x="20" y="16" width="420" height="250" rx="12" class="c-tra"/>
+<text x="40" y="46" class="t t-b k-tra">Una receta: arroz blanco</text>
+<text x="40" y="82" class="t">1. Hierve dos tazas de agua.</text>
+<text x="40" y="112" class="t">2. Agrega una taza de arroz y una</text>
+<text x="58" y="130" class="t">cucharadita de sal.</text>
+<text x="40" y="160" class="t">3. Tapa la olla y cocina a fuego bajo</text>
+<text x="58" y="178" class="t">durante 20 minutos.</text>
+<text x="40" y="208" class="t">4. Apaga el fuego.</text>
+<text x="40" y="246" class="t t-s t-m">la sigue una persona en la cocina</text>
+
+<rect x="460" y="16" width="420" height="250" rx="12" class="c-apl"/>
+<text x="480" y="46" class="t t-b k-apl">Un algoritmo: cobrar una venta</text>
+<text x="480" y="82" class="t">1. Anotar el precio de cada producto.</text>
+<text x="480" y="108" class="t">2. Sumar los precios: ese es el total.</text>
+<text x="480" y="134" class="t">3. Si el total es de 20 USD o más,</text>
+<text x="498" y="152" class="t">descontarle el 5 %.</text>
+<text x="480" y="178" class="t">4. Decirle el total a la clienta.</text>
+<text x="480" y="204" class="t">5. Recibir el pago y entregar el vuelto.</text>
+<text x="480" y="230" class="t">6. Anotar la venta en el cuaderno.</text>
+<text x="480" y="254" class="t t-s t-m">la sigue Amparo, o una computadora</text>
+
+<text x="450" y="296" class="t t-b" text-anchor="middle">Lo que comparten: tres condiciones</text>
+
+<rect x="20" y="310" width="274" height="146" rx="10" class="caja"/>
+<text x="36" y="338" class="t t-b">Cada paso es preciso</text>
+<text x="36" y="372" class="t t-s k-apl t-b">✓ sí</text>
+<text x="74" y="372" class="t t-s">«una cucharadita de sal»</text>
+<text x="36" y="402" class="t t-s k-warm t-b">✗ no</text>
+<text x="74" y="402" class="t t-s">«sal al gusto»</text>
+<text x="36" y="438" class="t t-s t-m">no admite dos lecturas</text>
+
+<rect x="313" y="310" width="274" height="146" rx="10" class="caja"/>
+<text x="329" y="338" class="t t-b">Los pasos van en orden</text>
+<text x="329" y="372" class="t t-s k-apl t-b">✓ sí</text>
+<text x="367" y="372" class="t t-s">sumar después de anotar</text>
+<text x="329" y="402" class="t t-s k-warm t-b">✗ no</text>
+<text x="367" y="402" class="t t-s">sumar antes de anotar</text>
+<text x="329" y="438" class="t t-s t-m">se sabe qué va primero</text>
+
+<rect x="606" y="310" width="274" height="146" rx="10" class="caja"/>
+<text x="622" y="338" class="t t-b">Termina</text>
+<text x="622" y="372" class="t t-s k-apl t-b">✓ sí</text>
+<text x="660" y="372" class="t t-s">«cocina 20 minutos»</text>
+<text x="622" y="402" class="t t-s k-warm t-b">✗ no</text>
+<text x="660" y="402" class="t t-s">«revuelve hasta que te canses»</text>
+<text x="622" y="438" class="t t-s t-m">llega a un final, con un resultado</text>
+</svg></div><figcaption><b>La receta y el algoritmo.</b> A la izquierda, la receta del arroz, con sus cuatro pasos numerados. A la derecha, el algoritmo de cobrar una venta, con sus seis pasos. Debajo de las dos columnas, las tres condiciones que comparten, cada una con un ejemplo que la cumple y otro que no: preciso («una cucharadita de sal» frente a «sal al gusto»), en orden («sumar después de anotar los precios» frente a «sumar antes») y que termina («cocina 20 minutos» frente a «revuelve hasta que te canses»).</figcaption></figure><div class="prose"><p>Los algoritmos no son cosa de computadoras. Las instrucciones para armar un mueble, el camino que le explicas a alguien para llegar a tu casa y el procedimiento para cambiar una llanta son algoritmos. Lo nuevo es que una computadora puede seguirlos, siempre que se los escribas de una forma que entienda. Y la computadora es la lectora más exigente del mundo: no adivina, no completa lo que falta y no se salta lo que sobra. Hace exactamente lo que dice cada paso.</p></div></section>
+<section><h2>Programar frente a codificar: primero se piensa, después se escribe</h2><div class="prose"><p>Un <b>programa</b> (<i>program</i>) es un algoritmo escrito en un idioma que la computadora puede seguir. Ese idioma es un <b>lenguaje de programación</b> (<i>programming language</i>). Y el texto que escribes en ese lenguaje se llama <b>código</b> (<i>code</i>).</p><p>Con esas tres palabras se entiende una diferencia que confunde a muchos principiantes. <b>Codificar</b> (<i>coding</i>) es escribir el código: traducir un algoritmo que ya tienes a un lenguaje de programación. <b>Programar</b> (<i>programming</i>) es todo el trabajo: entender el problema, inventar el algoritmo, escribirlo como código, probar que hace lo que debe y corregirlo cuando no.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un discurso para el cumpleaños de tu abuela. Lo difícil no es escribir las frases. Lo difícil es decidir qué contar, en qué orden y qué dejar afuera. Una vez que lo tienes claro, escribirlo es lo más rápido. Pasarlo a otro idioma también es fácil, si el discurso ya está pensado. Programar es pensar el discurso; codificar es escribirlo.</p></div><div class="prose"><p>Quien empieza suele saltar directo al código: abre el editor y escribe, a ver qué sale. Funciona con programas de dos líneas, pero en cuanto el problema crece, se pierde. Muchos errores de un programa, y casi siempre los más difíciles, no son errores de escritura. Son errores de razonamiento: un caso que nadie pensó, un paso en el orden equivocado o una regla mal entendida. Esos errores se ven mucho mejor en una lista de pasos en español que en cien líneas de código.</p><p>Por eso, en este curso, cada programa nace en palabras. Primero el algoritmo, en una lista o en un diagrama. Después el código. Después la prueba: ejecutar el programa y comparar lo que hizo con lo que esperabas. Si no coincide, vuelves al paso que corresponda, que muchas veces es el primero.</p></div><figure class="fig fig-esquema" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 350" style="min-width:720px" role="img" aria-label="El ciclo de programar. Cuatro cajas en fila unidas por flechas: entender el problema, qué hay que resolver; escribir el algoritmo en palabras, qué pasos y en qué orden; codificar, escribirlo en un lenguaje; y probar, hizo lo que esperaba. De probar salen dos flechas de vuelta: una corta a codificar, rotulada error de escritura, y una larga a escribir el algoritmo, rotulada error de razonamiento. Abajo, una llave abarca las cuatro cajas con el rótulo programar; otra, más corta, abarca solo codificar.">
+<defs>
+<marker id="f01d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+<marker id="f01d2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker>
+</defs>
+<path d="M784 110C784 34 338 34 338 108" class="ln s-warm" marker-end="url(#f01d2-w)"/>
+<rect x="461" y="22" width="200" height="24" rx="6" class="caja"/>
+<text x="561" y="39" class="t t-s t-b k-warm" text-anchor="middle">error de razonamiento</text>
+
+<rect x="20" y="112" width="190" height="86" rx="10" class="caja"/>
+<text x="115" y="144" class="t t-b" text-anchor="middle">1. Entender</text>
+<text x="115" y="162" class="t t-b" text-anchor="middle">el problema</text>
+<text x="115" y="184" class="t t-s t-m" text-anchor="middle">¿qué hay que resolver?</text>
+
+<rect x="243" y="112" width="190" height="86" rx="10" class="c-apl"/>
+<text x="338" y="144" class="t t-b k-apl" text-anchor="middle">2. Escribir el</text>
+<text x="338" y="162" class="t t-b k-apl" text-anchor="middle">algoritmo en palabras</text>
+<text x="338" y="184" class="t t-s t-m" text-anchor="middle">¿qué pasos, en qué orden?</text>
+
+<rect x="466" y="112" width="190" height="86" rx="10" class="c-tra"/>
+<text x="561" y="150" class="t t-b k-tra" text-anchor="middle">3. Codificar</text>
+<text x="561" y="176" class="t t-s t-m" text-anchor="middle">escribirlo en un lenguaje</text>
+
+<rect x="689" y="112" width="190" height="86" rx="10" class="caja"/>
+<text x="784" y="150" class="t t-b" text-anchor="middle">4. Probar</text>
+<text x="784" y="176" class="t t-s t-m" text-anchor="middle">¿hizo lo que esperaba?</text>
+
+<path d="M210 155H241" class="ln" marker-end="url(#f01d2-a)"/>
+<path d="M433 155H464" class="ln" marker-end="url(#f01d2-a)"/>
+<path d="M656 155H687" class="ln" marker-end="url(#f01d2-a)"/>
+
+<path d="M760 200C760 250 585 250 585 202" class="ln s-warm" marker-end="url(#f01d2-w)"/>
+<text x="672" y="262" class="t t-s t-b k-warm" text-anchor="middle">error de escritura</text>
+
+<path d="M20 290V300H879V290" class="ln"/>
+<text x="450" y="322" class="t t-b" text-anchor="middle">programar: todo el ciclo</text>
+<path d="M466 280V286H656V280" class="ln s-tra"/>
+<text x="561" y="278" class="t t-xs k-tra" text-anchor="middle">CODIFICAR</text>
+<text x="450" y="342" class="t t-s t-m" text-anchor="middle">los errores más difíciles suelen nacer en el paso 2, no en el 3</text>
+</svg></div><figcaption><b>El ciclo de programar.</b> Cuatro cajas en fila, unidas por flechas: entender el problema («¿qué hay que resolver?»), escribir el algoritmo en palabras («¿qué pasos, en qué orden?»), codificar («escribirlo en un lenguaje») y probar («¿hizo lo que esperaba?»). De probar salen dos flechas: una vuelve a codificar, rotulada «error de escritura», y otra vuelve a escribir el algoritmo, rotulada «error de razonamiento». Una llave abarca las cuatro cajas con el rótulo «programar»; otra, más chica, abarca solo «codificar».</figcaption></figure><div class="prose"><p>Hoy existen asistentes de inteligencia artificial que escriben código a partir de una descripción en español. No cambian esta idea: la vuelven más importante. El asistente codifica, pero alguien tiene que saber qué pedirle, revisar si lo que propone resuelve el problema y darse cuenta cuando no. Eso es programar. El capítulo 14 vuelve sobre esto, y el curso de Ingeniería de software lo trata a fondo en <a href="https://aaramirez.github.io/desarrollo-de-aplicaciones/11-programar-con-ia.html" target="_blank" rel="noopener">Programar con IA</a>.</p></div></section>
+<section><h2>Lenguajes de programación: de las instrucciones de la máquina a lenguajes que se leen casi como texto</h2><div class="prose"><p>Una computadora, por dentro, solo entiende instrucciones muy simples: copiar un número de un lugar a otro, sumar dos números, comparar dos números, saltar a otra instrucción. Cada instrucción es un número, y cada número se guarda como una fila de ceros y unos. Ese idioma se llama <b>lenguaje de máquina</b> (<i>machine code</i>).</p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina que tuvieras que dar todas las indicaciones de una receta con códigos numéricos: «7 2 230» para «calienta la olla número 2 a 230 grados». Se puede hacer, pero es lento, es fácil equivocarse con un número y nadie más entiende lo que escribiste. Ahora imagina que alguien inventa un traductor que entiende «calienta la olla 2 a 230 grados» y lo convierte en «7 2 230». Escribir recetas se vuelve mucho más fácil. Eso pasó con los lenguajes de programación.</p></div><div class="prose"><p>La historia avanzó por escalones:</p><ul><li><b>Antes de las computadoras.</b> En 1843, Ada Lovelace publicó unas notas sobre la máquina analítica, una calculadora mecánica que Charles Babbage diseñó pero nunca terminó. Según el Computer History Museum, las notas traían la primera secuencia publicada de operaciones paso a paso para que una máquina resolviera un problema matemático. Por eso a Lovelace se la suele llamar la primera programadora.</li><li><b>Lenguaje de máquina.</b> Las primeras computadoras electrónicas, en los años cuarenta, se programaban con números, o directamente con cables e interruptores.</li><li><b>Lenguaje ensamblador</b> (<i>assembly language</i>). Cada instrucción de la máquina recibe un nombre corto, como <code>ADD</code> para sumar o <code>MOV</code> para mover. Un programa traduce esos nombres a números. Sigue siendo una instrucción de la máquina por línea, pero ya se puede leer.</li><li><b>El primer compilador.</b> En 1952, el equipo de Grace Hopper desarrolló el A-0, que la Universidad de Yale describe como el primer «compilador». Un <b>compilador</b> (<i>compiler</i>) es un programa que traduce un lenguaje pensado para personas al lenguaje de la máquina. El capítulo 2 explica cómo trabaja.</li><li><b>Lenguajes de alto nivel</b> (<i>high-level languages</i>). En 1957, IBM lanzó Fortran, un lenguaje para cálculos científicos creado por un equipo dirigido por John Backus. Por primera vez, mucha gente escribía fórmulas casi como en un cuaderno de matemáticas y dejaba que el compilador se ocupara de la máquina. Después vinieron cientos de lenguajes: C, Java, JavaScript, Go y, en 1991, Python.</li></ul><p>Un lenguaje es «de alto nivel» cuando está lejos de los detalles de la máquina y cerca de cómo piensa una persona. «De bajo nivel» quiere decir lo contrario, no que sea peor: los lenguajes de bajo nivel se siguen usando donde importa cada instrucción, como en el programa que arranca una computadora o en el que controla un aparato pequeño.</p></div><figure class="fig fig-comparacion" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 480" style="min-width:720px" role="img" aria-label="La escalera de los lenguajes. Tres escalones con la misma tarea: sumar las dos primeras ventas de la tienda. Abajo, el lenguaje de máquina, filas de ceros y unos. En el medio, el ensamblador, con tres líneas: MOV, ADD y OUT. Arriba, Python, una sola línea: print de 12.50 más 3.75. El código de máquina y el ensamblador son ilustrativos y cambian según el procesador. A la derecha, una flecha sube desde más cerca de la máquina hasta más cerca de las personas. Debajo, una línea de tiempo: 1843, las notas de Ada Lovelace; 1952, el A-0 de Grace Hopper, el primer compilador; 1957, Fortran, de IBM; 1991, Python.">
+<defs>
+<marker id="f01d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<text x="20" y="28" class="t t-b">La misma tarea en tres escalones: sumar las dos primeras ventas</text>
+
+<rect x="200" y="48" width="440" height="88" rx="10" class="c-apl"/>
+<text x="216" y="72" class="t t-b k-apl">Python: un lenguaje de alto nivel</text>
+<text x="216" y="104" class="t t-mono t-b">print(12.50 + 3.75)</text>
+<text x="216" y="126" class="t t-s t-m">una línea que se lee casi como texto</text>
+
+<rect x="110" y="148" width="530" height="110" rx="10" class="c-tra"/>
+<text x="126" y="172" class="t t-b k-tra">Ensamblador</text>
+<text x="126" y="196" class="t t-mono">MOV  A, [venta1]</text>
+<text x="126" y="216" class="t t-mono">ADD  A, [venta2]</text>
+<text x="126" y="236" class="t t-mono">OUT  A</text>
+<text x="330" y="216" class="t t-s t-m">una instrucción de la máquina</text>
+<text x="330" y="232" class="t t-s t-m">por línea, con nombre corto</text>
+
+<rect x="20" y="270" width="620" height="110" rx="10" class="c-fis"/>
+<text x="36" y="294" class="t t-b k-fis">Lenguaje de máquina</text>
+<text x="36" y="318" class="t t-mono">10110000 00000110</text>
+<text x="36" y="338" class="t t-mono">00000100 00000111</text>
+<text x="36" y="358" class="t t-mono">11100110 00000001</text>
+<text x="250" y="338" class="t t-s t-m">números: lo único que el procesador entiende</text>
+<text x="630" y="372" class="t t-xs t-m" text-anchor="end">ILUSTRATIVO: CAMBIA SEGÚN EL PROCESADOR</text>
+
+<path d="M700 360V70" class="ln" marker-end="url(#f01d3-a)"/>
+<text x="716" y="90" class="t t-s t-b">más cerca de</text>
+<text x="716" y="106" class="t t-s t-b">las personas</text>
+<text x="716" y="334" class="t t-s t-b">más cerca de</text>
+<text x="716" y="350" class="t t-s t-b">la máquina</text>
+<text x="716" y="210" class="t t-s t-m">un compilador o un</text>
+<text x="716" y="226" class="t t-s t-m">intérprete traduce</text>
+<text x="716" y="242" class="t t-s t-m">hacia abajo</text>
+
+<path d="M40 412H860" class="ln"/>
+<circle cx="110" cy="412" r="6" class="c-fis"/>
+<circle cx="330" cy="412" r="6" class="c-tra"/>
+<circle cx="550" cy="412" r="6" class="c-tra"/>
+<circle cx="770" cy="412" r="6" class="c-apl"/>
+<text x="110" y="402" class="t t-b" text-anchor="middle">1843</text>
+<text x="330" y="402" class="t t-b" text-anchor="middle">1952</text>
+<text x="550" y="402" class="t t-b" text-anchor="middle">1957</text>
+<text x="770" y="402" class="t t-b" text-anchor="middle">1991</text>
+<text x="110" y="436" class="t t-s" text-anchor="middle">Ada Lovelace publica sus</text>
+<text x="110" y="452" class="t t-s" text-anchor="middle">notas sobre la máquina analítica</text>
+<text x="330" y="436" class="t t-s" text-anchor="middle">el equipo de Grace Hopper</text>
+<text x="330" y="452" class="t t-s" text-anchor="middle">crea el A-0, el primer compilador</text>
+<text x="550" y="436" class="t t-s" text-anchor="middle">IBM lanza Fortran, de</text>
+<text x="550" y="452" class="t t-s" text-anchor="middle">un equipo de John Backus</text>
+<text x="770" y="436" class="t t-s" text-anchor="middle">Guido van Rossum</text>
+<text x="770" y="452" class="t t-s" text-anchor="middle">publica Python</text>
+</svg></div><figcaption><b>La escalera de los lenguajes.</b> Tres escalones, de abajo hacia arriba, con la misma tarea en cada uno: sumar las dos primeras ventas de la tienda. Abajo, el lenguaje de máquina: filas de ceros y unos. En el medio, el ensamblador: tres líneas con instrucciones como <code>MOV</code> y <code>ADD</code>. Arriba, Python: una sola línea, <code>print(12.50 + 3.75)</code>. El código de máquina y el ensamblador son ilustrativos: cambian según el procesador. A la derecha, una flecha sube desde «más cerca de la máquina» hasta «más cerca de las personas». Debajo, una línea de tiempo con cuatro hitos: 1843, las notas de Ada Lovelace; 1952, el A-0 de Grace Hopper; 1957, Fortran; 1991, Python.</figcaption></figure><div class="prose"><p>Todo lenguaje de programación tiene una <b>sintaxis</b> (<i>syntax</i>): las reglas de cómo se escribe, como la ortografía y la gramática de un idioma. Un idioma humano tolera errores: si escribes «ola, ke tal», igual te entienden. Un lenguaje de programación no. Una coma de más o un paréntesis de menos y la computadora no sabe qué hacer. Por eso el primer error que vas a ver, en unas secciones más, es un error de sintaxis.</p></div></section>
+<section><h2>Pseudocódigo y diagramas de flujo: escribir el algoritmo antes del código</h2><div class="prose"><p>Ya escribiste un algoritmo en palabras. Hay dos maneras más ordenadas de hacerlo, que los programadores usan desde hace décadas para pensar antes de codificar.</p><p>La primera es el <b>pseudocódigo</b> (<i>pseudocode</i>): el algoritmo escrito en español, pero con una estructura parecida a la de un programa. Cada paso en una línea, con palabras fijas para lo que se repite: «si… entonces», «mientras», «mostrar». No es un lenguaje de programación, así que no tiene una sintaxis oficial: cada libro y cada equipo lo escribe a su manera. Lo importante es que no deje dudas. Este es el algoritmo de cobrar en pseudocódigo:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">inicio</span>
+<span class="ln">  anotar el precio de cada producto</span>
+<span class="ln">  total ← suma de los precios</span>
+<span class="ln">  si total ≥ 20 entonces</span>
+<span class="ln">    total ← total − 5 % del total</span>
+<span class="ln">  mostrar total</span>
+<span class="ln">  recibir el pago y entregar el vuelto</span>
+<span class="ln">  anotar la venta en el cuaderno</span>
+<span class="ln">fin</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La flecha <code>←</code> quiere decir «guarda en»: <code>total ← suma de los precios</code> se lee «guarda la suma de los precios con el nombre total». El capítulo 3 explica esa idea a fondo; por ahora basta con leerla así.</p><p>La segunda manera es el <b>diagrama de flujo</b> (<i>flowchart</i>): el algoritmo dibujado con figuras unidas por flechas. Cada figura tiene un significado fijo:</p><ul><li>El <b>óvalo</b> marca el inicio y el fin.</li><li>El <b>rectángulo</b> es un paso que hace algo: sumar, descontar, anotar.</li><li>El <b>paralelogramo</b> (un rectángulo inclinado) es un dato que entra o sale: los precios que se anotan, el total que se muestra.</li><li>El <b>rombo</b> es una pregunta con dos salidas, sí o no. Según la respuesta, el camino sigue por una flecha o por la otra.</li></ul><p>Las flechas dicen el orden. Se sigue el dibujo con el dedo, desde el óvalo de inicio, hasta llegar al de fin.</p></div><figure class="fig fig-flujo" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 630" style="min-width:680px" role="img" aria-label="El diagrama de flujo de cobrar una venta. De arriba hacia abajo: el óvalo inicio; el paralelogramo anotar el precio de cada producto; el rectángulo sumar los precios, total; el rombo, total mayor o igual a 20 USD. Por el sí, a la derecha, el rectángulo descontar el 5 por ciento, que vuelve al camino principal. Por el no, el camino sigue recto. Luego, el paralelogramo mostrar el total, el rectángulo cobrar y dar el vuelto, el rectángulo anotar la venta en el cuaderno y el óvalo fin. A la derecha, una leyenda: el óvalo es inicio y fin, el rectángulo un paso que hace algo, el paralelogramo un dato que entra o sale, y el rombo una pregunta con dos salidas.">
+<defs>
+<marker id="f01d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<rect x="250" y="16" width="160" height="40" rx="20" class="caja"/>
+<text x="330" y="41" class="t t-b" text-anchor="middle">inicio</text>
+<path d="M330 56V86" class="ln" marker-end="url(#f01d4-a)"/>
+
+<path d="M218 88H460L442 134H200Z" class="c-tra"/>
+<text x="330" y="116" class="t" text-anchor="middle">anotar el precio de cada producto</text>
+<path d="M330 134V156" class="ln" marker-end="url(#f01d4-a)"/>
+
+<rect x="200" y="158" width="260" height="46" rx="4" class="c-apl"/>
+<text x="330" y="186" class="t" text-anchor="middle">sumar los precios: total</text>
+<path d="M330 204V226" class="ln" marker-end="url(#f01d4-a)"/>
+
+<path d="M330 228L460 272L330 316L200 272Z" class="c-red"/>
+<text x="330" y="277" class="t t-b" text-anchor="middle">¿total ≥ 20 USD?</text>
+<path d="M460 272H538" class="ln" marker-end="url(#f01d4-a)"/>
+<text x="496" y="264" class="t t-s t-b k-red" text-anchor="middle">sí</text>
+<rect x="540" y="249" width="200" height="46" rx="4" class="c-apl"/>
+<text x="640" y="277" class="t" text-anchor="middle">descontar el 5 %</text>
+<path d="M640 295V336H336" class="ln" marker-end="url(#f01d4-a)"/>
+<path d="M330 316V352" class="ln" marker-end="url(#f01d4-a)"/>
+<text x="316" y="334" class="t t-s t-b k-red" text-anchor="end">no</text>
+
+<path d="M218 354H460L442 400H200Z" class="c-tra"/>
+<text x="330" y="382" class="t" text-anchor="middle">mostrar el total</text>
+<path d="M330 400V422" class="ln" marker-end="url(#f01d4-a)"/>
+
+<rect x="200" y="424" width="260" height="46" rx="4" class="c-apl"/>
+<text x="330" y="452" class="t" text-anchor="middle">cobrar y dar el vuelto</text>
+<path d="M330 470V492" class="ln" marker-end="url(#f01d4-a)"/>
+
+<rect x="200" y="494" width="260" height="46" rx="4" class="c-apl"/>
+<text x="330" y="522" class="t" text-anchor="middle">anotar la venta en el cuaderno</text>
+<path d="M330 540V562" class="ln" marker-end="url(#f01d4-a)"/>
+
+<rect x="250" y="564" width="160" height="40" rx="20" class="caja"/>
+<text x="330" y="589" class="t t-b" text-anchor="middle">fin</text>
+
+<rect x="600" y="380" width="280" height="230" rx="10" class="caja"/>
+<text x="616" y="404" class="t t-xs t-m">LAS CUATRO FIGURAS</text>
+<rect x="616" y="418" width="56" height="28" rx="14" class="caja"/>
+<text x="686" y="437" class="t t-s">inicio y fin</text>
+<rect x="616" y="462" width="56" height="28" rx="3" class="c-apl"/>
+<text x="686" y="481" class="t t-s">un paso que hace algo</text>
+<path d="M626 506H672L662 534H616Z" class="c-tra"/>
+<text x="686" y="525" class="t t-s">un dato que entra o sale</text>
+<path d="M644 548L672 566L644 584L616 566Z" class="c-red"/>
+<text x="686" y="563" class="t t-s">una pregunta con</text>
+<text x="686" y="578" class="t t-s">dos salidas: sí o no</text>
+<text x="616" y="602" class="t t-s t-m">las flechas dicen el orden</text>
+</svg></div><figcaption><b>El diagrama de flujo de cobrar una venta.</b> De arriba hacia abajo: el óvalo «inicio»; el paralelogramo «anotar el precio de cada producto»; el rectángulo «sumar los precios: total»; el rombo «¿total ≥ 20 USD?». Por el «sí», a la derecha, el rectángulo «descontar el 5 %», que vuelve al camino principal; por el «no», el camino sigue recto. Luego, el paralelogramo «mostrar el total», el rectángulo «cobrar y dar el vuelto», el rectángulo «anotar la venta en el cuaderno» y el óvalo «fin». A la derecha, una leyenda con las cuatro figuras y qué significa cada una.</figcaption></figure><div class="prose"><p>¿Cuál conviene usar? El diagrama se entiende de un vistazo y muestra muy bien los caminos que se separan. El pseudocódigo se escribe más rápido, cabe en cualquier lado y se parece más al código que vendrá después. En la práctica, la mayoría de los programadores escribe pseudocódigo en un papel, en una pizarra o como comentarios dentro del propio programa, y dibuja un diagrama cuando necesita explicarle el algoritmo a otra persona.</p><p>En el laboratorio, los pasos de cobrar están desordenados. Ordénalos y mira cómo el diagrama se arma con cada cambio. Después, pruébalo con una venta.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>De receta a diagrama: ordena los pasos para cobrar una venta y mira cómo se arma el diagrama de flujo</h3></div><p class="hint">Los seis pasos de cobrar están mezclados. Muévelos con las flechas ▲ y ▼ hasta que el orden tenga sentido: el diagrama de flujo se redibuja con cada cambio, y la lectura avisa qué paso está antes de lo que necesita. Después elige una venta y pulsa «Seguir el diagrama»: el recorrido ilumina cada figura y muestra qué pasa con el total. Fíjate en que hay más de un orden correcto.</p><style>
+[id="01-lab-1"] .m01a-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;align-items:start}
+[id="01-lab-1"] .m01a-t{font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+[id="01-lab-1"] .m01a-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+[id="01-lab-1"] .m01a-lista li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:6px;align-items:center;border:1.5px solid var(--line);border-left-width:6px;border-radius:8px;padding:6px 6px 6px 8px;background:var(--card);font:500 .88rem/1.3 var(--f-body)}
+[id="01-lab-1"] .m01a-lista li.m01a-mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="01-lab-1"] .m01a-lista li.m01a-bien{border-left-color:var(--c-apl)}
+[id="01-lab-1"] .m01a-lista b{font:700 .85rem var(--f-mono);color:var(--muted)}
+[id="01-lab-1"] .m01a-lista small{display:block;color:var(--muted);font-size:.74rem}
+[id="01-lab-1"] .m01a-mv{display:flex;gap:4px}
+[id="01-lab-1"] .m01a-mv button{min-width:2.2em;padding:4px 6px}
+[id="01-lab-1"] .m01a-svg{width:100%;max-width:420px;margin:0 auto;height:auto;display:block;background:var(--paper);border-radius:10px}
+[id="01-lab-1"] .m01a-svg text{fill:var(--ink);font:500 12px var(--f-display)}
+[id="01-lab-1"] .m01a-svg .m01a-chico{font-size:11px;fill:var(--muted)}
+[id="01-lab-1"] .m01a-svg .m01a-f{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+[id="01-lab-1"] .m01a-svg .m01a-f.ok{fill:var(--c-apl-s);stroke:var(--c-apl)}
+[id="01-lab-1"] .m01a-svg .m01a-f.dato{fill:var(--c-tra-s);stroke:var(--c-tra)}
+[id="01-lab-1"] .m01a-svg .m01a-f.preg{fill:var(--c-red-s);stroke:var(--c-red)}
+[id="01-lab-1"] .m01a-svg .m01a-f.mal{fill:var(--warm-soft);stroke:var(--warm);stroke-width:2.5}
+[id="01-lab-1"] .m01a-svg .m01a-f.ahora{stroke:var(--accent);stroke-width:4}
+[id="01-lab-1"] .m01a-svg .m01a-ln{stroke:var(--muted);stroke-width:1.5;fill:none}
+[id="01-lab-1"] .m01a-svg .m01a-pf{fill:var(--muted)}
+[id="01-lab-1"] .m01a-log{margin:0;padding-left:1.4em;font:500 .86rem/1.45 var(--f-body)}
+[id="01-lab-1"] .m01a-log li.m01a-x{color:var(--warm)}
+[id="01-lab-1"] .readout.texto{display:block;line-height:1.55}
+</style>
+<div class="m01a-cols">
+  <div>
+    <p class="m01a-t">Los pasos de cobrar</p>
+    <ol class="m01a-lista" aria-label="Los seis pasos, en el orden actual"></ol>
+    <div class="btns" style="margin-top:8px"><button type="button" class="m01a-mezclar">Mezclar de nuevo</button><button type="button" class="m01a-resolver">Mostrar un orden correcto</button></div>
+  </div>
+  <div>
+    <p class="m01a-t">El diagrama de flujo</p>
+    <svg class="m01a-svg" viewBox="0 0 300 600" role="img" aria-label="Diagrama de flujo armado con el orden actual de los pasos"></svg>
+  </div>
+</div>
+<div class="readout texto m01a-orden" aria-live="polite"></div>
+<div class="opciones" style="margin-top:10px">
+  <label>Una venta para probar<select class="m01a-venta"><option value="chica">Leche y café: 1,10 + 3,80</option><option value="grande">Una compra grande: dos de cada producto, menos pan</option></select></label>
+</div>
+<div class="btns" style="margin-top:8px"><button type="button" class="primary m01a-seguir">Seguir el diagrama</button><button type="button" class="m01a-paso" disabled>Siguiente figura ▶</button></div>
+<div class="readout texto m01a-rec" aria-live="polite"><ol class="m01a-log"></ol><span class="m01a-fin">Pulsa «Seguir el diagrama» para recorrerlo con la venta elegida, figura por figura.</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Dibuja el algoritmo de cerrar la caja en diagrams.net</h3></div><p>Al final del día, Amparo cierra la caja: suma todas las ventas del día, cuenta el dinero del cajón y compara las dos cifras. Vas a escribir ese algoritmo en pseudocódigo y dibujarlo como diagrama de flujo con diagrams.net, una herramienta gratuita que funciona en el navegador y no pide registrarse.</p><ol class="steps"><li><span>Escribe en un papel el algoritmo de cerrar la caja, de cinco a ocho pasos. Incluye una pregunta: «¿el dinero del cajón es igual al total de las ventas?», con lo que hace Amparo en cada caso.</span></li><li><span>Abre app.diagrams.net. Si te pregunta dónde guardar, elige «Dispositivo» (<i>Device</i>) o «Decidir más tarde» (<i>Decide later</i>). Elige un diagrama en blanco.</span></li><li><span>En el panel de la izquierda, en la sección «Diagrama de flujo» (<i>Flowchart</i>), arrastra un óvalo para el inicio, rectángulos para los pasos, un rombo para la pregunta y otro óvalo para el fin. Haz doble clic en cada figura para escribirle su texto.</span></li><li><span>Une las figuras con flechas: acerca el ratón al borde de una figura y arrastra desde la flechita azul hasta la siguiente. Escribe «sí» y «no» en las dos flechas que salen del rombo.</span></li><li><span>Sigue el diagrama con el dedo, desde el inicio, por los dos caminos del rombo.</span></li></ol><p><b>Qué observar:</b> si pudiste llegar al fin por los dos caminos, el diagrama está completo. Si en algún punto no sabías hacia dónde seguir, faltaba una flecha o un paso; eso mismo le pasaría a la computadora. Fíjate también en que dibujar te obligó a decidir algo que el algoritmo en palabras quizás no decía: qué hace Amparo cuando el dinero no cuadra. Pensar ese caso antes de codificar es justamente programar.</p></div></section>
+<section><h2>Por qué los ejemplos de este curso están en Python, y por qué las ideas sirven en cualquier lenguaje</h2><div class="prose"><p>Hay cientos de lenguajes de programación, y este curso usa uno para sus ejemplos: <b>Python</b>, creado por Guido van Rossum. Según la historia que él mismo publicó, empezó a escribirlo en diciembre de 1989 y lo hizo público en febrero de 1991. El nombre no viene de la serpiente: viene de <i>Monty Python's Flying Circus</i>, el programa de humor de la BBC que Van Rossum leía mientras lo creaba, como cuenta la documentación oficial.</p><p>El curso usa Python por cuatro razones:</p><ul><li><b>Se lee casi como texto.</b> Tiene pocos símbolos y muchas palabras en inglés sencillo, como <code>print</code> (imprimir), <code>if</code> (si) o <code>while</code> (mientras). Un programa corto en Python se parece mucho a su pseudocódigo.</li><li><b>Se usa de verdad.</b> Con Python se hacen sitios web, análisis de datos, inteligencia artificial, automatización de tareas de oficina y programas científicos. No es un lenguaje de juguete para aprender: es una herramienta de trabajo.</li><li><b>Es libre y gratuito.</b> Cualquiera puede descargarlo de python.org, para Windows, macOS o Linux.</li><li><b>Corre en el navegador.</b> Los editores de este curso usan <b>Pyodide</b>, una versión de Python preparada para funcionar dentro de una página web. No tienes que instalar nada: el Python que corre en estas páginas está en tu navegador, no en un servidor.</li></ul><p>Pero Python es solo el vehículo. Lo que aprendes en este curso es lo que comparten todos los lenguajes: guardar un valor, decidir, repetir, darle nombre a un paso y partir un problema grande en problemas pequeños. Cambia la forma de escribirlo, la sintaxis; la idea es la misma.</p><h3>En otros lenguajes</h3><p>Así se muestra el total de las dos primeras ventas en Python:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">print("Total:", 12.50 + 3.75, "USD")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>En JavaScript, el lenguaje de las páginas web, la misma orden se llama <code>console.log</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">console.log("Total:", 12.50 + 3.75, "USD");</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>En Go, un lenguaje creado en Google, hace falta un poco más de ceremonia: decir que el programa es el principal y traer el paquete <code>fmt</code>, que es el que sabe escribir en la pantalla:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">package main</span>
+<span class="ln"></span>
+<span class="ln">import "fmt"</span>
+<span class="ln"></span>
+<span class="ln">func main() {</span>
+<span class="ln">	fmt.Println("Total:", 12.50+3.75, "USD")</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Los tres muestran <code>Total: 16.25 USD</code>. Cambian las palabras y los signos; la idea, mostrar un texto y el resultado de una suma, es la misma. Cuando termines este curso, aprender JavaScript o Go será aprender otra sintaxis para ideas que ya conoces. Cada lenguaje tiene su curso en esta biblioteca: <a href="https://aaramirez.github.io/programacion-python/temario.html" target="_blank" rel="noopener">Python</a>, <a href="https://aaramirez.github.io/javascript/temario.html" target="_blank" rel="noopener">JavaScript</a>, <a href="https://aaramirez.github.io/go/temario.html" target="_blank" rel="noopener">Go</a> y <a href="https://aaramirez.github.io/rust/temario.html" target="_blank" rel="noopener">Rust</a>.</p></div></section>
+<section><h2><code>print</code> y el primer programa, en esta misma página</h2><div class="prose"><p>Llegó el momento de escribir código. Este es el primer programa de la caja de Amparo:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">print("Tienda Amparo")</span>
+<span class="ln">print("Caja abierta")</span>
+<span class="ln">print("Primera venta del día: 12,50 USD")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Al ejecutarlo, muestra:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Tienda Amparo</span>
+<span class="ln">Caja abierta</span>
+<span class="ln">Primera venta del día: 12,50 USD</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Cada línea es una <b>instrucción</b> (<i>statement</i>): una orden para la computadora. Las tres usan <code>print</code>, que en Python muestra en la pantalla lo que le pongas entre paréntesis. <code>print</code> es una <b>función</b> (<i>function</i>): una orden con nombre que ya viene con el lenguaje. Para usarla se escribe su nombre y, entre paréntesis, lo que tiene que mostrar. En el capítulo 7 vas a escribir tus propias funciones.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un programa es como una lista de mandados que le dejas a alguien muy obediente y muy literal. Lee la primera línea, la hace; lee la segunda, la hace; y así hasta el final. Si le escribes «compra pan», compra pan. Si le escribes «compra pna», se queda parado en la puerta sin saber qué hacer.</p></div><div class="prose"><p>Fíjate en tres detalles:</p><ul><li><b>Las comillas.</b> <code>"Tienda Amparo"</code> es una <b>cadena de texto</b> (<i>string</i>): letras, espacios y signos que Python no interpreta, solo guarda y muestra tal cual. Las comillas marcan dónde empieza y dónde termina. Python acepta comillas dobles (<code>"…"</code>) o simples (<code>'…'</code>), siempre que abras y cierres con las mismas.</li><li><b>El orden.</b> Las líneas se ejecutan de arriba hacia abajo, una por una. Si cambias el orden de las instrucciones, cambia el orden de lo que aparece.</li><li><b>Las mayúsculas importan.</b> <code>print</code> y <code>Print</code> son palabras distintas para Python. Solo la primera existe.</li></ul><p>¿Y qué pasa cuando algo está mal escrito? Si a la segunda línea le falta la comilla de cierre, Python no ejecuta nada y responde con un <b>mensaje de error</b> (<i>error message</i>):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">print("Tienda Amparo")</span>
+<span class="ln">print("Caja abierta)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">  File "programa.py", line 2</span>
+<span class="ln">    print("Caja abierta)</span>
+<span class="ln">          ^</span>
+<span class="ln">SyntaxError: unterminated string literal (detected at line 2)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Asusta la primera vez, pero dice tres cosas útiles. La primera línea dice en qué archivo y en qué línea encontró el problema: la 2. La segunda muestra esa línea, y el signo <code>^</code> apunta adonde empieza lo que no entendió. La última dice qué tipo de error es, <code>SyntaxError</code>, un <b>error de sintaxis</b> (<i>syntax error</i>), y por qué: una cadena de texto sin terminar (<i>unterminated string literal</i>). Faltó cerrar la comilla. Los mensajes de error de Python están en inglés; con las palabras clave alcanza para entenderlos, y el capítulo 12 enseña a leerlos completos.</p></div><figure class="fig fig-esquema" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:720px" role="img" aria-label="Las partes de una instrucción print. Arriba, print abre paréntesis comillas Tienda Amparo comillas cierra paréntesis, separado en piezas: el nombre de la función, print; los paréntesis, que encierran lo que se va a mostrar; las comillas, que marcan dónde empieza y dónde termina el texto; y el texto mismo, la cadena. Una flecha lleva a una ventana de salida donde aparece Tienda Amparo, sin comillas. Abajo, la línea print abre paréntesis comillas Caja abierta cierra paréntesis, sin la comilla de cierre, y el mensaje de error de Python: el número de línea, el signo de intercalación que señala dónde empieza el texto sin cerrar y SyntaxError, unterminated string literal.">
+<defs>
+<marker id="f01d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker>
+</defs>
+<rect x="20" y="40" width="110" height="50" rx="8" class="c-apl"/>
+<text x="75" y="72" class="t t-mono t-b" text-anchor="middle" style="font-size:20px">print</text>
+<rect x="138" y="40" width="34" height="50" rx="8" class="c-tra"/>
+<text x="155" y="72" class="t t-mono t-b" text-anchor="middle" style="font-size:20px">(</text>
+<rect x="180" y="40" width="34" height="50" rx="8" class="c-red"/>
+<text x="197" y="72" class="t t-mono t-b" text-anchor="middle" style="font-size:20px">"</text>
+<rect x="222" y="40" width="200" height="50" rx="8" class="caja"/>
+<text x="322" y="72" class="t t-mono t-b" text-anchor="middle" style="font-size:20px">Tienda Amparo</text>
+<rect x="430" y="40" width="34" height="50" rx="8" class="c-red"/>
+<text x="447" y="72" class="t t-mono t-b" text-anchor="middle" style="font-size:20px">"</text>
+<rect x="472" y="40" width="34" height="50" rx="8" class="c-tra"/>
+<text x="489" y="72" class="t t-mono t-b" text-anchor="middle" style="font-size:20px">)</text>
+
+<path d="M75 92V112" class="ln s-apl"/>
+<text x="20" y="128" class="t t-s t-b k-apl">el nombre</text>
+<text x="20" y="143" class="t t-s">de la función</text>
+<path d="M155 92V164H489V92" class="ln s-tra"/>
+<text x="322" y="182" class="t t-s t-b k-tra" text-anchor="middle">los paréntesis encierran lo que se va a mostrar</text>
+<path d="M197 34V22H447V34" class="ln s-red"/>
+<text x="322" y="16" class="t t-s t-b k-red" text-anchor="middle">las comillas marcan dónde empieza y termina el texto</text>
+<path d="M322 92V136" class="ln"/>
+<text x="322" y="152" class="t t-s" text-anchor="middle">la cadena de texto</text>
+
+<path d="M512 65H608" class="ln" marker-end="url(#f01d5-a)"/>
+<text x="560" y="56" class="t t-s t-m" text-anchor="middle">ejecutar</text>
+<rect x="612" y="30" width="268" height="104" rx="10" class="caja"/>
+<text x="628" y="52" class="t t-xs t-m">SALIDA</text>
+<text x="628" y="86" class="t t-mono" style="font-size:16px">Tienda Amparo</text>
+<text x="628" y="120" class="t t-s t-m">sin comillas: se muestra el texto</text>
+
+<text x="20" y="232" class="t t-b">Si falta la comilla de cierre:</text>
+<text x="20" y="262" class="t t-mono" style="font-size:16px">print("Caja abierta)</text>
+<rect x="20" y="282" width="860" height="124" rx="10" class="c-fis"/>
+<text style="white-space:pre" x="36" y="306" class="t t-mono">  File "programa.py", line 2</text>
+<text style="white-space:pre" x="36" y="328" class="t t-mono">    print("Caja abierta)</text>
+<text style="white-space:pre" x="36" y="350" class="t t-mono">          ^</text>
+<text style="white-space:pre" x="36" y="372" class="t t-mono t-b k-warm">SyntaxError: unterminated string literal (detected at line 2)</text>
+<text x="380" y="306" class="t t-s t-b k-fis">① en qué línea</text>
+<text x="380" y="350" class="t t-s t-b k-fis">② dónde empieza lo que no entendió</text>
+<text x="36" y="396" class="t t-s t-b k-fis">③ qué tipo de error es y por qué: una cadena de texto sin terminar</text>
+</svg></div><figcaption><b>Las partes de una instrucción <code>print</code>.</b> Arriba, en letra grande, <code>print("Tienda Amparo")</code>, con llaves que nombran cada parte: el nombre de la función (<code>print</code>), los paréntesis que encierran lo que se va a mostrar, las comillas que abren y cierran la cadena de texto y el texto mismo. Una flecha baja hasta una ventana de salida donde aparece <code>Tienda Amparo</code>, sin comillas. Debajo, la misma línea sin la comilla de cierre, con el <code>^</code> del mensaje de error señalando el lugar y el texto <code>SyntaxError</code>.</figcaption></figure><div class="prose"><p>Los errores no son un fracaso: son la forma en que la computadora te dice que no entendió. Todo programador ve decenas de mensajes de error por día. La diferencia entre quien empieza y quien tiene experiencia no es que el segundo no se equivoque: es que lee el mensaje con calma, antes de cambiar nada.</p><p>El laboratorio es un editor de Python que corre en tu navegador. Cambia el texto, agrega líneas y, sobre todo, rómpelo a propósito para conocer los errores antes de que te encuentren ellos a ti.</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El primer editor: cambia el mensaje de <code>print</code>, ejecútalo y rómpelo a propósito para ver qué responde</h3></div><p class="hint">El programa de la caja, listo para editar. Pulsa «Ejecutar» y mira la salida. Después cambia los textos, agrega una línea con otro <code>print</code> o cambia el orden de las líneas. Los botones de abajo rompen el programa de cuatro maneras distintas; la lectura explica qué error apareció y qué significa. «Restaurar» devuelve el programa original. La primera vez, Python tarda unos segundos en descargarse.</p><style>
+[id="01-lab-2"] .m01b-romper{margin-top:4px}
+[id="01-lab-2"] .readout.texto{display:block;line-height:1.55}
+</style>
+<div class="m01b-ed"></div>
+<p class="hint" style="margin-bottom:0">Rómpelo a propósito: cada botón cambia el programa original de una forma y lo ejecuta.</p>
+<div class="btns m01b-romper" role="group" aria-label="Romper el programa">
+  <button type="button" data-r="comilla">Quitar una comilla</button>
+  <button type="button" data-r="parentesis">Quitar un paréntesis</button>
+  <button type="button" data-r="mayuscula">Escribir Print</button>
+  <button type="button" data-r="sincomillas">Texto sin comillas</button>
+</div>
+<div class="readout texto" aria-live="polite"><span class="m01b-lectura">Todavía no ejecutaste nada.</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Tu propia tienda en el editor</h3></div><p>Vas a usar el editor del laboratorio para escribir un programa con los datos de una tienda o un negocio que conozcas.</p><ol class="steps"><li><span>En el editor del laboratorio, borra todo y escribe una línea con <code>print</code> y el nombre de la tienda entre comillas. Pulsa «Ejecutar».</span></li><li><span>Agrega dos líneas más: una con lo que vende y otra con su horario. Ejecuta.</span></li><li><span>Agrega una línea que haga una cuenta: <code>print("Dos panes:", 0.25 + 0.25)</code>. Ejecuta.</span></li><li><span>Escribe la misma cuenta, pero entre comillas: <code>print("0.25 + 0.25")</code>. Ejecuta.</span></li><li><span>Cambia el orden de dos líneas y vuelve a ejecutar.</span></li></ol><p><b>Qué observar:</b> en el paso 3, Python muestra <code>Dos panes: 0.5</code>: hizo la suma y mostró el resultado, sin el cero final, porque para Python 0.5 y 0.50 son el mismo número. En el paso 4 muestra <code>0.25 + 0.25</code> tal cual, porque lo que está entre comillas es texto y Python no lo interpreta. Esa es la diferencia entre un texto y un número, que el capítulo 3 desarrolla. En el paso 5, la salida cambia de orden igual que las líneas: el programa se ejecuta de arriba hacia abajo.</p></div></section>
+<section><h2>La caja de la tienda: el ejemplo que crece en todo el curso</h2><div class="prose"><p><b>Amparo Galindo</b> es la dueña de <b>Tienda Amparo</b>, una tienda de barrio inventada para este curso. Vende ocho productos y lleva todas las cuentas en un cuaderno: cada venta en una línea, el total del día al pie de la página y, en otra hoja, cuánto le queda de cada producto. Quiere que la computadora lleve esas cuentas por ella. Ese programa, la <b>caja de la tienda</b>, es el ejemplo que recorre todo el curso.</p><div class="tbl"><table><thead><tr><th>Código</th><th>Producto</th><th>Precio (USD)</th><th>Existencias</th></tr></thead><tbody><tr><td>P01</td><td>Pan</td><td>0.25</td><td>120</td></tr><tr><td>P02</td><td>Leche</td><td>1.10</td><td>30</td></tr><tr><td>P03</td><td>Huevos (docena)</td><td>2.40</td><td>15</td></tr><tr><td>P04</td><td>Arroz (kilo)</td><td>1.35</td><td>40</td></tr><tr><td>P05</td><td>Café (250 g)</td><td>3.80</td><td>12</td></tr><tr><td>P06</td><td>Azúcar (kilo)</td><td>1.20</td><td>25</td></tr><tr><td>P07</td><td>Jabón</td><td>0.90</td><td>20</td></tr><tr><td>P08</td><td>Gaseosa (2 litros)</td><td>1.75</td><td>18</td></tr></tbody></table></div><p>Los precios están en dólares y escritos con punto decimal, como los escribe Python. En el texto del curso, los montos van con coma: 12,50 USD. Las reglas de la tienda también son inventadas: una venta de 20 USD o más lleva un descuento de 5 %, una venta de 0 USD o menos se rechaza, el impuesto es de 12 % y, cuando quedan menos de 5 unidades de un producto, el programa avisa que hay que reponerlo.</p><p>La primera versión de la caja ya hace una cuenta. Suma las dos primeras ventas del día:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">print("Tienda Amparo")</span>
+<span class="ln">print("Venta 1: 12,50 USD")</span>
+<span class="ln">print("Venta 2: 3,75 USD")</span>
+<span class="ln">print("Total:", 12.50 + 3.75, "USD")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Tienda Amparo</span>
+<span class="ln">Venta 1: 12,50 USD</span>
+<span class="ln">Venta 2: 3,75 USD</span>
+<span class="ln">Total: 16.25 USD</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La última línea le da a <code>print</code> tres cosas separadas por comas: un texto, una suma y otro texto. <code>print</code> las muestra en orden, con un espacio entre cada una. Mira la diferencia entre <code>"Venta 1: 12,50 USD"</code>, que es texto y se muestra tal cual, con su coma, y <code>12.50 + 3.75</code>, que son números, con punto decimal, y que Python suma antes de mostrar.</p></div><figure class="fig fig-esquema" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 1000 420" style="min-width:760px" role="img" aria-label="La caja crece capítulo a capítulo. Una escalera de diez escalones, de izquierda a derecha, con el cuaderno de Amparo encima del primero. Cada escalón es una versión de la caja: suma dos ventas, capítulos 1 a 3; decide el descuento, 4; cierra la caja con un bucle, 5; funciones con nombre, 7; el reporte de fin de día, 8; listas y registros, 9; busca y ordena, 10; avisa los errores, 12; sus primeras pruebas, 13; y la caja completa, 14. El primer escalón está resaltado con el rótulo aquí estás.">
+<defs><marker id="f01d6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<rect x="20" y="320" width="90" height="80" rx="6" class="c-apl"/>
+<text x="65" y="340" class="t t-s t-b k-apl" text-anchor="middle">cap. 1 a 3</text>
+<text x="65" y="358" class="t t-s" text-anchor="middle">suma dos</text>
+<text x="65" y="373" class="t t-s" text-anchor="middle">ventas</text>
+<rect x="116" y="296" width="90" height="104" rx="6" class="caja"/>
+<text x="161" y="316" class="t t-s t-b" text-anchor="middle">cap. 4</text>
+<text x="161" y="334" class="t t-s" text-anchor="middle">decide el</text>
+<text x="161" y="349" class="t t-s" text-anchor="middle">descuento</text>
+<rect x="212" y="272" width="90" height="128" rx="6" class="caja"/>
+<text x="257" y="292" class="t t-s t-b" text-anchor="middle">cap. 5</text>
+<text x="257" y="310" class="t t-s" text-anchor="middle">cierra la caja</text>
+<text x="257" y="325" class="t t-s" text-anchor="middle">con un bucle</text>
+<rect x="308" y="248" width="90" height="152" rx="6" class="caja"/>
+<text x="353" y="268" class="t t-s t-b" text-anchor="middle">cap. 7</text>
+<text x="353" y="286" class="t t-s" text-anchor="middle">funciones</text>
+<text x="353" y="301" class="t t-s" text-anchor="middle">con nombre</text>
+<rect x="404" y="224" width="90" height="176" rx="6" class="caja"/>
+<text x="449" y="244" class="t t-s t-b" text-anchor="middle">cap. 8</text>
+<text x="449" y="262" class="t t-s" text-anchor="middle">reporte de</text>
+<text x="449" y="277" class="t t-s" text-anchor="middle">fin de día</text>
+<rect x="500" y="200" width="90" height="200" rx="6" class="caja"/>
+<text x="545" y="220" class="t t-s t-b" text-anchor="middle">cap. 9</text>
+<text x="545" y="238" class="t t-s" text-anchor="middle">listas y</text>
+<text x="545" y="253" class="t t-s" text-anchor="middle">registros</text>
+<rect x="596" y="176" width="90" height="224" rx="6" class="caja"/>
+<text x="641" y="196" class="t t-s t-b" text-anchor="middle">cap. 10</text>
+<text x="641" y="214" class="t t-s" text-anchor="middle">busca y</text>
+<text x="641" y="229" class="t t-s" text-anchor="middle">ordena</text>
+<rect x="692" y="152" width="90" height="248" rx="6" class="caja"/>
+<text x="737" y="172" class="t t-s t-b" text-anchor="middle">cap. 12</text>
+<text x="737" y="190" class="t t-s" text-anchor="middle">avisa los</text>
+<text x="737" y="205" class="t t-s" text-anchor="middle">errores</text>
+<rect x="788" y="128" width="90" height="272" rx="6" class="caja"/>
+<text x="833" y="148" class="t t-s t-b" text-anchor="middle">cap. 13</text>
+<text x="833" y="166" class="t t-s" text-anchor="middle">sus primeras</text>
+<text x="833" y="181" class="t t-s" text-anchor="middle">pruebas</text>
+<rect x="884" y="104" width="90" height="296" rx="6" class="caja"/>
+<text x="929" y="124" class="t t-s t-b" text-anchor="middle">cap. 14</text>
+<text x="929" y="142" class="t t-s" text-anchor="middle">la caja</text>
+<text x="929" y="157" class="t t-s" text-anchor="middle">completa</text>
+<rect x="30" y="120" width="96" height="120" rx="4" class="c-tra"/>
+<path d="M42 150H114" class="ln s-tra"/>
+<path d="M42 166H114" class="ln s-tra"/>
+<path d="M42 182H114" class="ln s-tra"/>
+<path d="M42 198H114" class="ln s-tra"/>
+<path d="M42 214H114" class="ln s-tra"/>
+<text x="78" y="138" class="t t-xs k-tra" text-anchor="middle">CUADERNO</text>
+<text x="140" y="160" class="t t-s t-b">el cuaderno de Amparo:</text>
+<text x="140" y="176" class="t t-s">las cuentas, a mano</text>
+<path d="M78 244V312" class="ln s-apl" marker-end="url(#f01d6-a)"/>
+<text x="90" y="284" class="t t-s t-b k-apl">aquí estás</text>
+<text x="980" y="40" class="t t-b" text-anchor="end">del cuaderno al programa completo</text>
+</svg></div><figcaption><b>La caja crece capítulo a capítulo.</b> Una escalera de izquierda a derecha, con el cuaderno de Amparo encima del primer escalón. Cada escalón es una versión de la caja: suma dos ventas (capítulos 1 a 3), decide el descuento (4), cierra la caja con un bucle (5), funciones con nombre (7), el reporte de fin de día (8), los productos en listas y registros (9), buscar y ordenar (10), avisar los errores (12), sus primeras pruebas (13) y la caja completa (14). El primer escalón está resaltado: «aquí estás».</figcaption></figure><div class="prose"><p>Cada capítulo agrega algo a la caja, con la idea nueva que enseña:</p><div class="tbl"><table><thead><tr><th>Capítulo</th><th>Qué gana la caja</th></tr></thead><tbody><tr><td>1 a 3</td><td>Muestra y suma dos ventas; después, las guarda con nombre y le pregunta los montos a Amparo</td></tr><tr><td>4. Condiciones</td><td>Decide si una venta lleva descuento o si hay que rechazarla</td></tr><tr><td>5. Bucles</td><td>Cierra la caja: pide ventas hasta que Amparo escribe «fin»</td></tr><tr><td>7. Funciones</td><td>Cada tarea con su nombre: calcular el impuesto, aplicar el descuento</td></tr><tr><td>8. Descomposición</td><td>El reporte de fin de día, partido en pasos pequeños</td></tr><tr><td>9. Colecciones</td><td>Las ventas del día en una lista y los productos como registros</td></tr><tr><td>10. Algoritmos sencillos</td><td>Busca un producto y ordena las ventas</td></tr><tr><td>12. Errores</td><td>Avisa cuando algo sale mal en lugar de detenerse</td></tr><tr><td>13. Primera prueba</td><td>Un programa que comprueba que la caja suma bien</td></tr><tr><td>14. Proyecto final</td><td>Registra ventas, controla el inventario y da el reporte del día</td></tr></tbody></table></div><p>Todo se puede hacer en los editores de las páginas, sin instalar nada. Si prefieres correr los programas en tu computadora, el curso tiene un proyecto descargable con una carpeta por capítulo: <a href="caja-tienda.zip">caja-tienda.zip</a>. Necesitas Python 3.11 o más nuevo, que se descarga gratis de python.org; la práctica que sigue muestra cómo correrlo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Corre la caja en tu computadora</h3></div><p>Vas a correr los programas del capítulo desde la terminal, la ventana donde se le escriben órdenes a la computadora. Necesitas Python instalado y el proyecto <code>caja-tienda</code> descomprimido. Si nunca usaste una terminal, el curso <a href="https://aaramirez.github.io/linea-de-comandos/temario.html" target="_blank" rel="noopener">Línea de comandos y PowerShell</a> la explica desde cero.</p><ol class="steps"><li><span>Abre la carpeta <code>caja-tienda</code> y abre una terminal en ella. En Windows 11, haz clic derecho en un espacio vacío de la carpeta y elige «Abrir en Terminal». En macOS, haz clic derecho sobre la carpeta en el Finder y elige Servicios › Nueva terminal en la carpeta. En Linux, la mayoría de los exploradores de archivos tiene «Abrir en una terminal» en el menú del clic derecho.</span></li><li><span>Escribe los comandos de tu sistema, uno por uno, y pulsa Enter después de cada uno. El primero muestra la versión de Python; los otros corren los tres programas del capítulo.</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py --version</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py cap01_que_es_programar/01_primera_venta.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py cap01_que_es_programar/02_comilla_que_falta.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py cap01_que_es_programar/03_dos_ventas.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 --version</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 cap01_que_es_programar/01_primera_venta.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 cap01_que_es_programar/02_comilla_que_falta.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 cap01_que_es_programar/03_dos_ventas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Abre <code>02_comilla_que_falta.py</code> con un editor de texto, como el Bloc de notas o TextEdit, agrega la comilla que falta en la línea 4, guarda y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> el primer comando muestra algo como <code>Python 3.13.1</code>; el número exacto depende de lo que instalaste, y tiene que ser 3.11 o más. Si dice que no encuentra el comando, Python no está instalado o no quedó en la ruta del sistema. El segundo programa no muestra ninguna línea de la tienda, solo el <code>SyntaxError</code> que señala la línea 4: Python no ejecutó ni siquiera la línea 3, que estaba bien. Por qué pasa eso es tema del capítulo 2. Con la comilla en su lugar, el programa muestra sus dos líneas. El tercero termina con <code>Total: 16.25 USD</code>, la misma suma que en la página.</p></div><div class="ml"><b>En la práctica</b><p><b>La caja de verdad: los sistemas de punto de venta.</b> Lo que Amparo quiere ya existe como producto. En casi cualquier comercio, la caja es un <b>sistema de punto de venta</b> (<i>point of sale</i>, POS): un programa que registra cada venta, calcula el impuesto, descuenta del inventario, imprime el recibo y al final del día da el cierre de caja. Hay sistemas de punto de venta que se instalan en una computadora del local, otros que funcionan en una tableta o un teléfono y guardan los datos en internet, y otros integrados con la terminal de pago con tarjeta. Por dentro, todos están hechos de las mismas piezas que vas a escribir en este curso: valores guardados con nombre, decisiones, bucles, funciones, listas de productos, manejo de errores y pruebas. La diferencia está en el tamaño, no en las ideas.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Escribir el algoritmo en palabras antes de escribirlo en código.</b> Un algoritmo es una lista de pasos precisos, en orden y que termina, y un programa es ese algoritmo escrito en un lenguaje de programación. Programar es todo el trabajo, de entender el problema a probar la solución; codificar es solo escribir el código, y muchos errores nacen antes, en el razonamiento. Los lenguajes subieron por escalones, del lenguaje de máquina al ensamblador y de ahí a los lenguajes de alto nivel, como Fortran en 1957 y Python en 1991, gracias a los compiladores que traducen por nosotros. El pseudocódigo y el diagrama de flujo, con su óvalo, su rectángulo, su paralelogramo y su rombo, sirven para pensar el algoritmo antes de codificarlo. En Python, <code>print</code> muestra en pantalla lo que va entre paréntesis; el texto va entre comillas y los números no. Un error de sintaxis no es un fracaso: es un mensaje que dice qué no se entendió y en qué línea. En el capítulo siguiente ves qué hace la computadora, por dentro, cuando ejecuta esas líneas.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué tres condiciones debe cumplir una lista de pasos para ser un algoritmo?</summary><p>Cada paso tiene que ser preciso, los pasos tienen que ir en un orden definido y la lista tiene que terminar después de un número finito de pasos, con un resultado.</p></details><details><summary>¿Qué diferencia hay entre programar y codificar?</summary><p>Codificar es escribir el código, es decir, traducir a un lenguaje un algoritmo que ya existe. Programar es todo el trabajo: entender el problema, inventar el algoritmo, codificarlo, probarlo y corregirlo.</p></details><details><summary>En un diagrama de flujo, ¿qué figura representa una pregunta y cuántas salidas tiene?</summary><p>El rombo, con dos salidas: una para el sí y otra para el no.</p></details><details><summary>¿Qué muestran <code>print("12.50 + 3.75")</code> y <code>print(12.50 + 3.75)</code>?</summary><p>El primero muestra el texto <code>12.50 + 3.75</code> tal cual, porque está entre comillas. El segundo muestra <code>16.25</code>, porque Python hace la suma.</p></details><details><summary>En un mensaje de error de Python, ¿dónde está el tipo de error y dónde la línea en que ocurrió?</summary><p>El tipo de error está en la última línea, por ejemplo <code>SyntaxError</code>. La línea aparece al principio, después del nombre del archivo, como <code>line 2</code>.</p></details><details><summary>¿Por qué un lenguaje como Python se llama «de alto nivel»?</summary><p>Porque está lejos de los detalles de la máquina y cerca de cómo piensa y escribe una persona. Un compilador o un intérprete se ocupa de traducirlo a las instrucciones de la máquina.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el sistema binario y por qué las computadoras guardan todo como ceros y unos?<small>Pista: busca «sistema binario» y «bit».</small></li><li>¿Qué era la máquina analítica de Charles Babbage y por qué nunca se terminó de construir?<small>Pista: busca en el sitio del Computer History Museum o del Science Museum de Londres.</small></li><li>¿Qué es WebAssembly y cómo hace Pyodide para que Python corra dentro de un navegador?<small>Pista: busca «WebAssembly» en MDN y la página «What is Pyodide» en pyodide.org.</small></li><li>¿Qué es Scratch y en qué se diferencia un lenguaje de bloques de uno que se escribe?<small>Pista: busca «programación por bloques».</small></li><li>¿Qué es la Python Software Foundation y quién decide cómo cambia Python de una versión a otra?<small>Pista: busca «PEP Python» y «Python Steering Council».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener">El tutorial de Python <small>el tutorial oficial de Python, traducido al español; su capítulo 3 muestra Python como calculadora</small></a><a class="vid" href="https://www.computerhistory.org/babbage/adalovelace/" target="_blank" rel="noopener">Ada Lovelace <small>la biografía de Ada Lovelace y sus notas sobre la máquina analítica, en el Computer History Museum, en inglés</small></a><a class="vid" href="https://www.ibm.com/history/fortran" target="_blank" rel="noopener">Fortran <small>la historia del primer lenguaje de alto nivel de uso amplio, contada por IBM, en inglés</small></a><a class="vid" href="https://python-history.blogspot.com/2009/01/brief-timeline-of-python.html" target="_blank" rel="noopener">A Brief Timeline of Python <small>las primeras fechas de Python, contadas por su creador, Guido van Rossum, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-1"]');
+  if(!raiz)return;
+  const $=s=>raiz.querySelector(s);
+  const PASOS={
+    a:{txt:'Anotar el precio de cada producto',forma:'dato',req:[]},
+    b:{txt:'Sumar los precios: total',forma:'paso',req:['a']},
+    c:{txt:'¿total ≥ 20 USD? Si sí, descontar el 5 %',forma:'preg',req:['b']},
+    d:{txt:'Mostrar el total',forma:'dato',req:['c']},
+    e:{txt:'Cobrar y dar el vuelto',forma:'paso',req:['d']},
+    f:{txt:'Anotar la venta en el cuaderno',forma:'paso',req:['c']}
+  };
+  const POR={b:'no se puede sumar lo que todavía no se anotó',c:'no se puede preguntar por el total antes de calcularlo',d:'se mostraría un total sin decidir el descuento',e:'se cobraría sin que la clienta sepa cuánto es',f:'se anotaría la venta sin decidir el descuento'};
+  const FORMA={dato:'paralelogramo: un dato que entra o sale',paso:'rectángulo: un paso que hace algo',preg:'rombo: una pregunta'};
+  const VENTAS={chica:{precios:[1.10,3.80],desc:'Leche 1,10 y café 3,80'},grande:{precios:[3.80,3.80,2.40,2.40,1.75,1.75,1.10,1.10,1.35,1.35,1.20,1.20,0.90,0.90],desc:'dos cafés, dos docenas de huevos, dos gaseosas, dos leches, dos kilos de arroz, dos de azúcar y dos jabones'}};
+  const INICIAL=['b','d','a','f','c','e'];
+  let orden=INICIAL.slice(),rec=null;
+  const usd=x=>x.toFixed(2).replace('.',',')+' USD';
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function problemas(){
+    const pos={};orden.forEach((k,i)=>pos[k]=i);
+    const p=[];
+    orden.forEach(k=>PASOS[k].req.forEach(r=>{if(pos[r]>pos[k])p.push({k,r});}));
+    return p;
+  }
+  function malos(){return new Set(problemas().map(x=>x.k));}
+  function pintarLista(){
+    const m=malos(),ol=$('.m01a-lista');
+    ol.innerHTML=orden.map((k,i)=>'<li class="'+(m.has(k)?'m01a-mal':'m01a-bien')+'"><b>'+(i+1)+'</b><span>'+esc(PASOS[k].txt)+'<small>'+FORMA[PASOS[k].forma]+'</small></span><span class="m01a-mv"><button type="button" data-k="'+k+'" data-d="-1" aria-label="Subir: '+esc(PASOS[k].txt)+'"'+(i===0?' disabled':'')+'>▲</button><button type="button" data-k="'+k+'" data-d="1" aria-label="Bajar: '+esc(PASOS[k].txt)+'"'+(i===orden.length-1?' disabled':'')+'>▼</button></span></li>').join('');
+  }
+  function pintarDiagrama(ahora){
+    const m=malos(),svg=$('.m01a-svg');
+    const X=110,W=200,H=44,G=24;
+    const txt=(s,yc)=>{const w=s.split(' '),l=[''];w.forEach(p=>{if((l[l.length-1]+' '+p).trim().length>22)l.push(p);else l[l.length-1]=(l[l.length-1]+' '+p).trim();});return l.map((q,i)=>'<text x="'+X+'" y="'+(yc+4+(i-(l.length-1)/2)*14)+'" text-anchor="middle">'+esc(q)+'</text>').join('');};
+    let y=12,h='';
+    const flecha=(x1,y1,x2,y2)=>'<path class="m01a-ln" d="M'+x1+' '+y1+'L'+x2+' '+(y2-6)+'"/><path class="m01a-pf" d="M'+(x2-5)+' '+(y2-7)+'L'+(x2+5)+' '+(y2-7)+'L'+x2+' '+y2+'z"/>';
+    h+='<rect class="m01a-f'+(ahora==='ini'?' ahora':'')+'" x="'+(X-60)+'" y="'+y+'" width="120" height="32" rx="16"/><text x="'+X+'" y="'+(y+21)+'" text-anchor="middle">inicio</text>';
+    y+=32;
+    orden.forEach(k=>{
+      h+=flecha(X,y,X,y+G);y+=G;
+      const p=PASOS[k],cl='m01a-f '+(m.has(k)?'mal':p.forma==='dato'?'dato':p.forma==='preg'?'preg':'ok')+(ahora===k?' ahora':'');
+      if(p.forma==='preg'){
+        const hh=64;
+        h+='<path class="'+cl+'" d="M'+X+' '+y+'L'+(X+W/2)+' '+(y+hh/2)+'L'+X+' '+(y+hh)+'L'+(X-W/2)+' '+(y+hh/2)+'Z"/>';
+        h+='<text x="'+X+'" y="'+(y+hh/2+4)+'" text-anchor="middle">¿total ≥ 20 USD?</text>';
+        const bx=X+W/2+14;
+        h+='<path class="m01a-ln" d="M'+(X+W/2)+' '+(y+hh/2)+'H'+(bx-6)+'"/><path class="m01a-pf" d="M'+(bx-7)+' '+(y+hh/2-5)+'L'+(bx-7)+' '+(y+hh/2+5)+'L'+bx+' '+(y+hh/2)+'z"/>';
+        h+='<text class="m01a-chico" x="'+(X+W/2+3)+'" y="'+(y+hh/2-8)+'">sí</text>';
+        h+='<rect class="'+cl+'" x="'+bx+'" y="'+(y+hh/2-20)+'" width="72" height="40" rx="4"/><text x="'+(bx+36)+'" y="'+(y+hh/2-3)+'" text-anchor="middle">descontar</text><text x="'+(bx+36)+'" y="'+(y+hh/2+11)+'" text-anchor="middle">el 5 %</text>';
+        h+='<path class="m01a-ln" d="M'+(bx+36)+' '+(y+hh/2+20)+'V'+(y+hh+12)+'H'+(X+4)+'"/>';
+        h+='<text class="m01a-chico" x="'+(X-8)+'" y="'+(y+hh+14)+'" text-anchor="end">no</text>';
+        y+=hh;
+      }else if(p.forma==='dato'){
+        h+='<path class="'+cl+'" d="M'+(X-W/2+14)+' '+y+'H'+(X+W/2)+'L'+(X+W/2-14)+' '+(y+H)+'H'+(X-W/2)+'Z"/>'+txt(p.txt,y+H/2);
+        y+=H;
+      }else{
+        h+='<rect class="'+cl+'" x="'+(X-W/2)+'" y="'+y+'" width="'+W+'" height="'+H+'" rx="4"/>'+txt(p.txt,y+H/2);
+        y+=H;
+      }
+    });
+    h+=flecha(X,y,X,y+G);y+=G;
+    h+='<rect class="m01a-f'+(ahora==='fin'?' ahora':'')+'" x="'+(X-60)+'" y="'+y+'" width="120" height="32" rx="16"/><text x="'+X+'" y="'+(y+21)+'" text-anchor="middle">fin</text>';
+    y+=44;
+    svg.setAttribute('viewBox','0 0 300 '+y);
+    svg.innerHTML=h;
+  }
+  function pintarOrden(){
+    const p=problemas(),out=$('.m01a-orden');
+    if(!p.length){
+      const fi=orden.indexOf('f')-orden.indexOf('c');
+      out.innerHTML='<span class="ok">El orden funciona.</span> Cada paso tiene antes lo que necesita. Fíjate en «Anotar la venta en el cuaderno»: puede ir justo después de la pregunta, después de mostrar el total o al final, y las tres versiones dan el mismo resultado'+(fi===1?' (ahora está justo después de la pregunta)':'')+'. Un problema puede tener más de un algoritmo correcto.';
+    }else{
+      out.innerHTML='<span class="warn">'+p.length+(p.length===1?' paso está':' pasos están')+' antes de lo que necesitan</span> (en naranja en el diagrama):<br>'+p.map(x=>'· «'+esc(PASOS[x.k].txt)+'» va antes de «'+esc(PASOS[x.r].txt)+'»: '+POR[x.k]+'.').join('<br>');
+    }
+  }
+  function todo(){pintarLista();pintarDiagrama(rec&&rec.ahora);pintarOrden();}
+  function parar(){rec=null;$('.m01a-paso').disabled=true;}
+  $('.m01a-lista').addEventListener('click',ev=>{
+    const b=ev.target.closest('button');if(!b)return;
+    const k=b.dataset.k,d=+b.dataset.d,i=orden.indexOf(k),j=i+d;
+    if(j<0||j>=orden.length)return;
+    [orden[i],orden[j]]=[orden[j],orden[i]];
+    parar();$('.m01a-log').innerHTML='';$('.m01a-fin').textContent='Cambiaste el orden. Pulsa «Seguir el diagrama» para probarlo.';
+    todo();
+    const nb=raiz.querySelector('.m01a-lista button[data-k="'+k+'"][data-d="'+d+'"]');if(nb&&!nb.disabled)nb.focus();
+  });
+  $('.m01a-mezclar').addEventListener('click',()=>{orden=INICIAL.slice();parar();$('.m01a-log').innerHTML='';$('.m01a-fin').textContent='Los pasos volvieron a mezclarse.';todo();});
+  $('.m01a-resolver').addEventListener('click',()=>{orden=['a','b','c','d','e','f'];parar();$('.m01a-log').innerHTML='';$('.m01a-fin').textContent='Un orden correcto. Pruébalo con las dos ventas.';todo();});
+  $('.m01a-venta').addEventListener('change',()=>{parar();$('.m01a-log').innerHTML='';$('.m01a-fin').textContent='Venta elegida: '+VENTAS[$('.m01a-venta').value].desc+'. Pulsa «Seguir el diagrama».';todo();});
+  function ejecutar(k,s){
+    const v=VENTAS[$('.m01a-venta').value];
+    if(k==='a'){s.precios=v.precios.slice();return {t:'Anota '+s.precios.length+' precios: '+v.desc+'.'};}
+    if(k==='b'){
+      if(!s.precios){s.total=0;return {t:'Suma los precios… pero todavía no anotó ninguno: el total queda en '+usd(0)+'.',x:1};}
+      s.total=Math.round(s.precios.reduce((a,b)=>a+b,0)*100)/100;return {t:'Suma los precios: el total es '+usd(s.total)+'.'};}
+    if(k==='c'){
+      if(s.total===null){s.total=0;return {t:'Pregunta si el total es de 20 USD o más… pero el total todavía no existe. La computadora no sabría qué comparar.',x:1};}
+      s.decidido=true;
+      if(s.total>=20){const d=Math.round(s.total*5)/100;s.total=Math.round((s.total-d)*100)/100;return {t:'¿El total es de 20 USD o más? Sí: descuenta '+usd(d)+' y el total queda en '+usd(s.total)+'.'};}
+      return {t:'¿El total es de 20 USD o más? No: el total sigue en '+usd(s.total)+'.'};}
+    if(k==='d'){s.mostrado=s.total;if(s.total===null)return {t:'Muestra el total… pero todavía no hay total que mostrar.',x:1};return {t:'Le muestra a la clienta: '+usd(s.total)+'.'+(s.decidido?'':' Ojo: todavía no se decidió el descuento.'),x:s.decidido?0:1};}
+    if(k==='e'){s.cobrado=s.total;if(s.mostrado===null)return {t:'Cobra '+(s.total===null?'… sin saber cuánto':usd(s.total))+', sin haberle dicho el total a la clienta.',x:1};return {t:'Cobra '+usd(s.mostrado)+' y da el vuelto.'};}
+    if(k==='f'){s.anotado=s.total;if(s.total===null)return {t:'Anota la venta en el cuaderno… pero no hay ningún monto todavía.',x:1};return {t:'Anota '+usd(s.total)+' en el cuaderno.'+(s.decidido?'':' Ojo: antes de decidir el descuento.'),x:s.decidido?0:1};}
+  }
+  function avanzar(){
+    if(!rec)return;
+    const log=$('.m01a-log');
+    rec.i++;
+    if(rec.i<orden.length){
+      const k=orden[rec.i];rec.ahora=k;
+      const r=ejecutar(k,rec.s);
+      log.insertAdjacentHTML('beforeend','<li'+(r.x?' class="m01a-x"':'')+'>'+esc(r.t)+'</li>');
+      $('.m01a-fin').textContent='';
+      pintarDiagrama(k);
+    }else{
+      rec.ahora='fin';pintarDiagrama('fin');
+      const s=rec.s,v=VENTAS[$('.m01a-venta').value];
+      const tot=Math.round(v.precios.reduce((a,b)=>a+b,0)*100)/100,esperado=tot>=20?Math.round((tot-Math.round(tot*5)/100)*100)/100:tot;
+      const bien=s.cobrado===esperado&&s.anotado===esperado&&s.mostrado===esperado&&!problemas().length;
+      $('.m01a-fin').innerHTML=bien
+        ?'<span class="ok">Fin.</span> Cobró y anotó '+usd(esperado)+', lo correcto para esta venta.'
+        :'<span class="warn">Fin, con problemas.</span> Para esta venta había que cobrar y anotar '+usd(esperado)+'. Mostró '+(s.mostrado===null?'nada':usd(s.mostrado))+', cobró '+(s.cobrado===null?'nada':usd(s.cobrado))+' y anotó '+(s.anotado===null?'nada':usd(s.anotado))+'. La computadora siguió el diagrama al pie de la letra: el error está en el orden.';
+      $('.m01a-paso').disabled=true;rec=null;
+    }
+  }
+  $('.m01a-seguir').addEventListener('click',()=>{
+    rec={i:-1,ahora:'ini',s:{precios:null,total:null,decidido:false,mostrado:null,cobrado:null,anotado:null}};
+    $('.m01a-log').innerHTML='';$('.m01a-fin').textContent='Empieza en el óvalo de inicio. Pulsa «Siguiente figura».';
+    $('.m01a-paso').disabled=false;pintarDiagrama('ini');$('.m01a-paso').focus();
+  });
+  $('.m01a-paso').addEventListener('click',avanzar);
+  todo();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="01-lab-2"]');
+  if(!raiz)return;
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const lectura=raiz.querySelector('.m01b-lectura');
+  const ORIGINAL='print("Tienda Amparo")\nprint("Caja abierta")\nprint("Venta 1: 12,50 USD")\nprint("Venta 2: 3,75 USD")\nprint("Total:", 12.50 + 3.75, "USD")\n';
+  const ROTO={
+    comilla:ORIGINAL.replace('print("Caja abierta")','print("Caja abierta)'),
+    parentesis:ORIGINAL.replace('print("Venta 1: 12,50 USD")','print("Venta 1: 12,50 USD"'),
+    mayuscula:ORIGINAL.replace('print("Venta 2: 3,75 USD")','Print("Venta 2: 3,75 USD")'),
+    sincomillas:ORIGINAL.replace('print("Caja abierta")','print(Caja abierta)')
+  };
+  const EXPLICA={
+    SyntaxError:'Es un <b>error de sintaxis</b>: algo está mal escrito y Python no entiende la línea. Por eso no ejecutó ninguna, ni siquiera las que estaban bien. Mira el <code>^</code>: apunta cerca del problema.',
+    NameError:'Es un <b>error de nombre</b>: Python no conoce esa palabra. Las mayúsculas importan, y <code>Print</code> no es <code>print</code>. Fíjate en que las líneas anteriores sí se ejecutaron: este error aparece recién al llegar a su línea (el capítulo 2 explica por qué).'
+  };
+  const ed=FP.editor(raiz.querySelector('.m01b-ed'),{
+    codigo:ORIGINAL,
+    alCorrer(r){
+      if(r.error){
+        const t=r.error.tipo,n=FP.lineas(r.salida).length;
+        let extra=EXPLICA[t]||'Lee la última línea del mensaje: dice qué tipo de error es y por qué.';
+        if(t==='SyntaxError'&&/never closed/.test(r.error.mensaje))extra+=' Aquí dice <i>never closed</i>: un paréntesis que se abrió y nunca se cerró.';
+        if(t==='SyntaxError'&&/unterminated string/.test(r.error.mensaje))extra+=' Aquí dice <i>unterminated string literal</i>: una cadena de texto sin su comilla de cierre.';
+        if(t==='SyntaxError'&&/invalid syntax|forget a comma/.test(r.error.mensaje))extra+=' Sin comillas, Python intenta leer las palabras como nombres de cosas que conoce, y dos palabras seguidas no tienen sentido para él.';
+        lectura.innerHTML='<span class="warn">'+FP.esc(t)+(r.error.linea?' en la línea '+r.error.linea:'')+'.</span> Antes del error se mostraron '+n+(n===1?' línea':' líneas')+'. '+extra;
+      }else{
+        const n=FP.lineas(r.salida).length;
+        lectura.innerHTML='<span class="ok">El programa corrió.</span> Ejecutó '+r.pasos+(r.pasos===1?' línea':' líneas')+' y mostró '+n+(n===1?' línea':' líneas')+' de salida, en el mismo orden que el código. Lo que está entre comillas sale tal cual; <code>12.50 + 3.75</code>, sin comillas, sale como el resultado de la suma.';
+      }
+    },
+    alRestaurar(){lectura.textContent='Volviste al programa original.';}
+  });
+  raiz.querySelector('.m01b-romper').addEventListener('click',ev=>{
+    const b=ev.target.closest('button');if(!b)return;
+    ed.poner(ROTO[b.dataset.r]);ed.ejecutar();
+  });
+})();
+</script>
+</body>
+</html>

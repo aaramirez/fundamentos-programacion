@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Errores · Fundamentos de programación · Fundamentos de programación</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lo que vale en cualquier lenguaje: qué es un algoritmo, valores y variables, condiciones, bucles, funciones, colecciones, recursión, errores y una primera prueba, con ejemplos en Python que corren en la misma página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="errores">
+<header class="topbar"><a class="brand" href="index.html">Fundamentos de <b>programación</b></a><span class="eyebrow">Curso visual e interactivo · Desarrollo de software</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 14</span><h1>Qué es un error y cómo leerlo</h1><p class="lede">Todo programa falla alguna vez, también los de quienes programan hace veinte años. La diferencia entre quien empieza y quien tiene oficio no es que uno se equivoque menos, sino que el segundo lee el mensaje de error completo, entiende qué le dice y busca la causa con método. En este capítulo conoces las tres familias de errores, aprendes a leer un mensaje de error de Python de abajo hacia arriba, depuras paso a paso el total de la caja de Amparo que no cuadra con su cuaderno y haces que la caja no se caiga cuando alguien escribe doce en lugar de 12.</p></header>
+<section><h2>Tres familias: errores de sintaxis, de ejecución y de lógica</h2><div class="prose"><p>En los capítulos anteriores ya te encontraste con varios errores: una comilla que faltaba en el capítulo 1, una posición fuera de la lista en el capítulo 9, el <code>RecursionError</code> del capítulo 11. Este capítulo los ordena. Todos los errores de programación, en cualquier lenguaje, caen en una de tres familias.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una receta de cocina. Si la receta tiene una frase que no se entiende, como «batir los huevos con el», el cocinero ni siquiera empieza: pide que la corrijan. Si la receta está bien escrita, pero en el paso 4 dice «agrega el azúcar» y no hay azúcar en la cocina, el cocinero empieza, hace los tres primeros pasos y se detiene ahí. Y si la receta dice «sal» donde debía decir «azúcar», el cocinero la sigue entera sin quejarse, el pastel sale del horno… y sabe horrible. Nadie avisó nada.</p></div><div class="prose"><p><b>Errores de sintaxis</b> (<i>syntax errors</i>). El programa no respeta las reglas de escritura del lenguaje: falta un paréntesis, unas comillas, los dos puntos de un <code>if</code>. Antes de ejecutar una sola línea, Python lee el archivo completo y lo traduce a sus propias instrucciones. Si encuentra algo que no entiende, no ejecuta nada. Este programa, <code>01_error_de_sintaxis.py</code>, tiene un <code>print</code> en la primera línea, y aun así no lo muestra:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">print("Abriendo la caja")</span>
+<span class="ln"></span>
+<span class="ln">venta = 25.00</span>
+<span class="ln">if venta &gt;= 20</span>
+<span class="ln">    venta = venta * 0.95</span>
+<span class="ln">print("A cobrar:", venta)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">  File "…\cap12_errores\01_error_de_sintaxis.py", line 6</span>
+<span class="ln">    if venta &gt;= 20</span>
+<span class="ln">                  ^</span>
+<span class="ln">SyntaxError: expected ':'</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>(En este capítulo la ruta de los archivos va acortada con <code>…</code>; en tu terminal aparece completa.) El mensaje dice qué esperaba Python, los dos puntos, y la marca <code>^</code> señala dónde: al final de la línea 6.</p><p><b>Errores de ejecución</b> (<i>runtime errors</i>). El programa está bien escrito, empieza a correr y, en algún paso, se encuentra con algo imposible: dividir entre cero, usar una variable que no existe, sumar un texto con un número. En ese momento se detiene. En Python, estos errores se llaman <b>excepciones</b> (<i>exceptions</i>). El programa <code>02_error_de_ejecucion.py</code> calcula el promedio de un día en que todavía no hubo ventas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def promedio(ventas):</span>
+<span class="ln">    return sum(ventas) / len(ventas)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">ventas_del_dia = []</span>
+<span class="ln">print("Ventas registradas:", len(ventas_del_dia))</span>
+<span class="ln">print("Promedio:", promedio(ventas_del_dia))</span>
+<span class="ln">print("Esta línea nunca se imprime")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Ventas registradas: 0</span>
+<span class="ln">Traceback (most recent call last):</span>
+<span class="ln">  File "…\cap12_errores\02_error_de_ejecucion.py", line 11, in &lt;module&gt;</span>
+<span class="ln">    print("Promedio:", promedio(ventas_del_dia))</span>
+<span class="ln">                       ~~~~~~~~^^^^^^^^^^^^^^^^</span>
+<span class="ln">  File "…\cap12_errores\02_error_de_ejecucion.py", line 6, in promedio</span>
+<span class="ln">    return sum(ventas) / len(ventas)</span>
+<span class="ln">           ~~~~~~~~~~~~^~~~~~~~~~~~~</span>
+<span class="ln">ZeroDivisionError: division by zero</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La primera línea sí se imprimió: el programa corrió hasta la línea 11, entró en <code>promedio</code> y ahí, al dividir 0 entre 0, se detuvo. La última línea nunca llegó.</p><p><b>Errores de lógica</b> (<i>logic errors</i>). Son los peores, porque el programa no se queja. Corre de principio a fin y muestra un resultado, pero el resultado está mal. Este, <code>03_error_de_logica.py</code>, suma las ventas del día:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def total_del_dia(ventas):</span>
+<span class="ln">    for venta in ventas:</span>
+<span class="ln">        total = 0</span>
+<span class="ln">        total = total + venta</span>
+<span class="ln">    return total</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">ventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]</span>
+<span class="ln">print("Total del día:", round(total_del_dia(ventas), 2))</span>
+<span class="ln">print("El cuaderno dice: 55.15")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Total del día: 4.6</span>
+<span class="ln">El cuaderno dice: 55.15</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Python no ve ningún problema: cada línea es válida y se puede ejecutar. El error está en lo que el programa hace, que no es lo que Amparo quería. Solo se descubre comparando con lo que se esperaba, y para eso sirven las trazas del capítulo 6 y las pruebas del capítulo 13. Más adelante en este capítulo vas a encontrar la causa con método.</p></div><figure class="fig fig-comparacion" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 410" style="min-width:760px" role="img" aria-label="Las tres familias de errores, en tres columnas. Error de sintaxis: la receta no se entiende; aparece antes de ejecutar; avisa Python con SyntaxError; no corre ninguna línea; ejemplo, un if sin dos puntos. Error de ejecución: falta el azúcar en el paso 4; aparece mientras el programa corre; avisa Python con una excepción, como ZeroDivisionError; corren las líneas hasta la del error; ejemplo, el promedio de un día sin ventas. Error de lógica: sal en lugar de azúcar; aparece cuando alguien compara el resultado con lo esperado; no avisa nadie; corren todas las líneas; ejemplo, el total que da 4,6 en lugar de 55,15. Una flecha abajo, de izquierda a derecha: cada vez más difícil de encontrar.">
+<defs>
+<marker id="f12d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker>
+</defs>
+<rect x="20" y="20" width="270" height="330" rx="10" class="caja"/>
+<rect x="20" y="20" width="270" height="40" rx="10" class="c-tra"/>
+<text x="155" y="46" class="t t-b k-tra" text-anchor="middle">ERROR DE SINTAXIS</text>
+<text x="155" y="84" class="t t-s" text-anchor="middle" style="font-style:italic">«La receta no se entiende»</text>
+<text x="36" y="116" class="t t-xs t-m">CUÁNDO APARECE</text><text x="36" y="134" class="t t-s">antes de ejecutar</text>
+<text x="36" y="164" class="t t-xs t-m">QUIÉN AVISA</text><text x="36" y="182" class="t t-s">Python, con <tspan class="t-mono">SyntaxError</tspan></text>
+<text x="36" y="212" class="t t-xs t-m">LÍNEAS QUE CORREN</text><text x="36" y="230" class="t t-s">ninguna</text>
+<text x="36" y="260" class="t t-xs t-m">EJEMPLO</text><text x="36" y="278" class="t t-s t-mono">if venta &gt;= 20</text><text x="36" y="296" class="t t-s">sin los dos puntos</text>
+<rect x="315" y="20" width="270" height="330" rx="10" class="caja"/>
+<rect x="315" y="20" width="270" height="40" rx="10" class="c-apl"/>
+<text x="450" y="46" class="t t-b k-apl" text-anchor="middle">ERROR DE EJECUCIÓN</text>
+<text x="450" y="84" class="t t-s" text-anchor="middle" style="font-style:italic">«Falta el azúcar en el paso 4»</text>
+<text x="331" y="116" class="t t-xs t-m">CUÁNDO APARECE</text><text x="331" y="134" class="t t-s">mientras el programa corre</text>
+<text x="331" y="164" class="t t-xs t-m">QUIÉN AVISA</text><text x="331" y="182" class="t t-s">Python, con una excepción:</text><text x="331" y="198" class="t t-s t-mono">ZeroDivisionError</text>
+<text x="331" y="228" class="t t-xs t-m">LÍNEAS QUE CORREN</text><text x="331" y="246" class="t t-s">hasta la del error</text>
+<text x="331" y="276" class="t t-xs t-m">EJEMPLO</text><text x="331" y="294" class="t t-s">el promedio de un día</text><text x="331" y="310" class="t t-s">sin ventas</text>
+<rect x="610" y="20" width="270" height="330" rx="10" class="caja"/>
+<rect x="610" y="20" width="270" height="40" rx="10" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="745" y="46" class="t t-b k-warm" text-anchor="middle">ERROR DE LÓGICA</text>
+<text x="745" y="84" class="t t-s" text-anchor="middle" style="font-style:italic">«Sal en lugar de azúcar»</text>
+<text x="626" y="116" class="t t-xs t-m">CUÁNDO APARECE</text><text x="626" y="134" class="t t-s">cuando alguien compara</text><text x="626" y="150" class="t t-s">el resultado con lo esperado</text>
+<text x="626" y="180" class="t t-xs t-m">QUIÉN AVISA</text><text x="626" y="198" class="t t-s t-b k-warm">nadie</text>
+<text x="626" y="228" class="t t-xs t-m">LÍNEAS QUE CORREN</text><text x="626" y="246" class="t t-s">todas</text>
+<text x="626" y="276" class="t t-xs t-m">EJEMPLO</text><text x="626" y="294" class="t t-s">el total da 4.6</text><text x="626" y="310" class="t t-s">en lugar de 55.15</text>
+<path d="M60 380H836" style="stroke:var(--warm);stroke-width:2.5" marker-end="url(#f12d1-a)"/>
+<text x="450" y="400" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">cada vez más difícil de encontrar</text>
+</svg></div><figcaption><b>Las tres familias de errores.</b> Tres columnas, cada una con la receta de la analogía arriba. Sintaxis: «la receta no se entiende»; cuándo aparece, antes de ejecutar; quién avisa, Python, con <code>SyntaxError</code>; cuántas líneas corren, ninguna; ejemplo, el <code>if</code> sin dos puntos. Ejecución: «falta el azúcar en el paso 4»; aparece mientras corre; avisa Python, con una excepción como <code>ZeroDivisionError</code>; corren las líneas hasta la del error; ejemplo, el promedio de un día sin ventas. Lógica: «sal en lugar de azúcar»; aparece cuando alguien compara el resultado; no avisa nadie; corre todo; ejemplo, el total que da 4,6 en lugar de 55,15. Una flecha abajo va de izquierda a derecha: cada vez más difícil de encontrar.</figcaption></figure><div class="prose"><p>Los nombres cambian de un lenguaje a otro, pero las familias no. Un lenguaje <b>compilado</b> (<i>compiled</i>) como Go o Rust encuentra todos los errores de sintaxis, y además varios que en Python aparecerían al ejecutar (como sumar un texto con un número), antes de producir el programa. Ninguno encuentra solo los errores de lógica.</p></div></section>
+<section><h2>Leer un mensaje de error sin miedo: qué pasó, dónde y por qué</h2><div class="prose"><p>Un mensaje de error asusta al principio porque es largo, está en inglés y aparece en un color de alarma. Pero no es un regaño: es el mejor dato que tienes para encontrar el problema, escrito por el propio lenguaje.</p></div><div class="analogia"><b>Imagínalo así</b><p>Cuando un paquete no llega, la empresa de envíos no escribe solo «falló». Escribe: «No entregado. Motivo: la dirección no existe. Dónde: calle 8, número 14, en el barrio tal. Último intento: hoy a las 10:20». Con eso sabes qué pasó, dónde y casi siempre por qué. Un mensaje de error de Python es esa misma nota, y como la nota, se lee empezando por el motivo.</p></div><div class="prose"><p>En Python, el mensaje completo de un error de ejecución se llama <b>traceback</b> (rastreo): el rastro de lo que el programa estaba haciendo cuando falló. Tiene tres partes, y conviene leerlas en este orden:</p><ol class="steps"><li><span><b>La última línea dice qué pasó.</b> Tiene el tipo de error, dos puntos y un mensaje: <code>ZeroDivisionError: division by zero</code>. El tipo es una categoría (división entre cero) y el mensaje da el detalle.</span></li><li><span><b>La línea <code>File</code> de más abajo dice dónde.</b> Trae el archivo, el número de línea y la función: <code>File "…02_error_de_ejecucion.py", line 6, in promedio</code>. Debajo, la línea de código tal como está en el archivo.</span></li><li><span><b>Las marcas señalan qué parte de la línea.</b> Desde Python 3.11, debajo del código aparecen marcas que apuntan a la parte exacta que falló. <code>~</code> subraya los datos y <code>^</code>, la operación que falló: en <code>sum(ventas) / len(ventas)</code>, el <code>^</code> está justo debajo de la barra de dividir. La forma de las marcas cambia un poco de una versión de Python a otra (casi todos los mensajes de este capítulo son de Python 3.13 y 3.14), pero siempre apuntan al mismo lugar.</span></li></ol><p>¿Y el <b>por qué</b>? Esa parte es tuya. El mensaje dice que se dividió entre cero en la línea 6; pensar por qué <code>len(ventas)</code> valía 0 en ese momento (porque la lista estaba vacía, porque el día no tuvo ventas) es el trabajo de depurar.</p></div><figure class="fig fig-esquema" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 340" style="min-width:780px" role="img" aria-label="Las partes de un mensaje de error. El traceback del promedio de un día sin ventas, en letra monoespaciada, con rótulos a la derecha. La primera línea, Traceback most recent call last, empieza el rastro: la llamada más reciente va al final. Las líneas File dicen dónde: archivo, línea y función. Debajo de cada una, la línea de código tal como está en el archivo, y debajo las marcas con virgulillas y circunflejos, que señalan qué parte exacta de la línea falló. La última línea, resaltada, es ZeroDivisionError: division by zero: el tipo dice qué clase de problema y el mensaje da el detalle. Números grandes indican el orden de lectura: 1, la última línea; 2, la última línea File; 3, las marcas.">
+<rect x="20" y="20" width="490" height="216" rx="8" class="caja"/>
+<rect x="24" y="200" width="482" height="30" rx="4" style="fill:var(--warm-soft)"/>
+<g class="t t-s t-mono" style="white-space:pre">
+<text x="32" y="44" xml:space="preserve">Traceback (most recent call last):</text>
+<text x="32" y="66" xml:space="preserve">  File "…02_error_de_ejecucion.py", line 11, in &lt;module&gt;</text>
+<text x="32" y="88" xml:space="preserve">    print("Promedio:", promedio(ventas_del_dia))</text>
+<text x="32" y="110" xml:space="preserve" class="t-m">                       ~~~~~~~~^^^^^^^^^^^^^^^^</text>
+<text x="32" y="134" xml:space="preserve">  File "…02_error_de_ejecucion.py", line 6, in promedio</text>
+<text x="32" y="156" xml:space="preserve">    return sum(ventas) / len(ventas)</text>
+<text x="32" y="178" xml:space="preserve" class="t-m">           ~~~~~~~~~~~~^~~~~~~~~~~~~</text>
+<text x="32" y="220" xml:space="preserve" class="t-b k-warm">ZeroDivisionError: division by zero</text>
+</g>
+<path d="M514 40H530M514 62H530M514 84H530M514 106H530M514 130H530M514 152H530M514 174H530M514 216H530" class="ln" style="stroke:var(--line)"/>
+<text x="540" y="44" class="t t-s">empieza el rastro: la llamada más reciente va al final</text>
+<text x="540" y="66" class="t t-s">dónde: archivo, línea y función (quien llamó)</text>
+<text x="540" y="88" class="t t-s t-m">la línea tal como está en el archivo</text>
+<text x="540" y="110" class="t t-s t-m">qué parte de la línea</text>
+<circle cx="552" cy="130" r="11" style="fill:var(--accent)"/><text x="552" y="135" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">2</text>
+<text x="570" y="134" class="t t-s t-b">dónde se rompió: archivo, línea, función</text>
+<text x="540" y="156" class="t t-s t-m">la línea tal como está en el archivo</text>
+<circle cx="552" cy="174" r="11" style="fill:var(--accent)"/><text x="552" y="179" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">3</text>
+<text x="570" y="178" class="t t-s t-b">qué parte exacta: ^ bajo la división</text>
+<circle cx="552" cy="216" r="11" style="fill:var(--warm)"/><text x="552" y="221" class="t t-s t-b" text-anchor="middle" style="fill:var(--card)">1</text>
+<text x="570" y="220" class="t t-s t-b">qué pasó: se lee primero</text>
+<path d="M100 240V262" class="ln" style="stroke:var(--warm)"/>
+<path d="M300 240V262" class="ln" style="stroke:var(--warm)"/>
+<rect x="30" y="262" width="150" height="58" rx="6" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="42" y="284" class="t t-s t-mono t-b">ZeroDivisionError</text>
+<text x="42" y="306" class="t t-s">el tipo: qué clase de problema</text>
+<rect x="230" y="262" width="230" height="58" rx="6" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="242" y="284" class="t t-s t-mono t-b">division by zero</text>
+<text x="242" y="306" class="t t-s">el mensaje: el detalle</text>
+<text x="540" y="284" class="t t-s t-m">Orden de lectura: 1, 2 y 3.</text>
+<text x="540" y="304" class="t t-s t-m">El porqué lo pones tú: ¿por qué la</text>
+<text x="540" y="320" class="t t-s t-m">lista de ventas estaba vacía?</text>
+</svg></div><figcaption><b>Las partes de un mensaje de error.</b> El traceback del promedio de un día sin ventas, en letra monoespaciada, con rótulos a la derecha. Arriba, <code>Traceback (most recent call last):</code>, rotulado «empieza el rastro; la llamada más reciente va al final». Las líneas <code>File</code>, rotuladas «dónde: archivo, línea y función». Las líneas de código, «la línea tal como está en el archivo». Las marcas <code>~~~^~~~</code>, «qué parte exacta de la línea». La última línea, resaltada, partida en dos rótulos: <code>ZeroDivisionError</code>, «el tipo: qué clase de problema», y <code>division by zero</code>, «el mensaje: el detalle». Un número grande al costado de cada parte indica el orden de lectura: 1 la última línea, 2 la última línea <code>File</code>, 3 las marcas.</figcaption></figure><div class="prose"><p>Los tipos de error que más vas a ver son pocos. Esta tabla tiene cada uno con un ejemplo de la caja y el mensaje real que da Python:</p><div class="tbl"><table><thead><tr><th>Tipo</th><th>Qué quiere decir</th><th>Ejemplo en la caja</th><th>Mensaje</th></tr></thead><tbody><tr><td><code>SyntaxError</code></td><td>El código no respeta la escritura del lenguaje</td><td><code>if venta &gt;= 20</code> sin dos puntos</td><td><code>expected ':'</code></td></tr><tr><td><code>IndentationError</code></td><td>La sangría no corresponde</td><td>Un <code>if</code> sin nada sangrado debajo</td><td><code>expected an indented block after 'if' statement on line 1</code></td></tr><tr><td><code>NameError</code></td><td>Se usa un nombre que no existe</td><td><code>print(totl)</code>, con una letra de menos</td><td><code>name 'totl' is not defined</code></td></tr><tr><td><code>TypeError</code></td><td>La operación no sirve para ese tipo</td><td><code>"Total: " + 55.15</code></td><td><code>can only concatenate str (not "float") to str</code></td></tr><tr><td><code>ValueError</code></td><td>El tipo está bien, el valor no</td><td><code>float("doce")</code></td><td><code>could not convert string to float: 'doce'</code></td></tr><tr><td><code>ZeroDivisionError</code></td><td>División entre cero</td><td>El promedio de un día sin ventas</td><td><code>division by zero</code></td></tr><tr><td><code>IndexError</code></td><td>Posición fuera de la lista</td><td><code>ventas[2]</code> en una lista de dos ventas</td><td><code>list index out of range</code></td></tr><tr><td><code>KeyError</code></td><td>Clave que no está en el diccionario</td><td><code>precios["P09"]</code>, un código que no existe</td><td><code>'P09'</code></td></tr><tr><td><code>RecursionError</code></td><td>La pila de llamadas se llenó</td><td>Un factorial sin caso base (capítulo 11)</td><td><code>maximum recursion depth exceeded</code></td></tr></tbody></table></div><p>Dos avisos para leerlos bien. El primero: en los errores de sintaxis, Python señala el lugar <b>donde se dio cuenta</b>, que no siempre es donde hay que corregir. Si a <code>print("Total:", round(55.15, 2)</code> le falta el último paréntesis, el problema está al final de esa línea, pero lo que Python ve es un paréntesis abierto que nunca se cerró, y lo dice así: <code>'(' was never closed</code>, con la marca debajo del paréntesis que abrió, no al final de la línea, que es donde falta el cierre. El segundo: a veces Python agrega una sugerencia al final, como <code>Did you mean: 'total'?</code> cuando escribes <code>totl</code> y existe una variable <code>total</code>. Léela: muchas veces acierta.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Lee dos errores y corrígelos</h3></div><p>Con el proyecto <code>caja-tienda</code> (descárgalo de <a href="caja-tienda.zip">caja-tienda.zip</a>) y una terminal abierta en su carpeta, corre los dos programas que fallan a propósito.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py cap12_errores/01_error_de_sintaxis.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py cap12_errores/02_error_de_ejecucion.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cap12_errores/01_error_de_sintaxis.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 cap12_errores/02_error_de_ejecucion.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En cada uno, lee primero la última línea y anota el tipo de error.</span></li><li><span>Anota el número de línea de la última línea <code>File</code> y búscala en el archivo con tu editor.</span></li><li><span>Corrige el primero agregando los dos puntos al final del <code>if</code>, guarda y vuelve a correrlo.</span></li><li><span>En el segundo, cambia <code>ventas_del_dia = []</code> por <code>ventas_del_dia = [12.50, 3.75]</code>, guarda y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> el primero no imprime «Abriendo la caja» aunque el <code>print</code> esté antes del error: un error de sintaxis frena todo el archivo. Corregido, muestra la línea de bienvenida y <code>A cobrar: 23.75</code> (25 USD con 5 % de descuento). El segundo sí imprime su primera línea y se detiene en la 6, dentro de <code>promedio</code>. Con dos ventas imprime el promedio, 8.125, y también la última línea, que antes nunca llegaba.</p></div></section>
+<section><h2>La pila de llamadas en el mensaje: leerla de abajo hacia arriba</h2><div class="prose"><p>Cuando el error ocurre dentro de una función que fue llamada por otra, el traceback no muestra una sola línea <code>File</code>, sino varias. Es la pila de llamadas del capítulo 7, escrita en el momento exacto del error.</p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina una cadena de encargos. Amparo le pide a su sobrino que cobre una venta. El sobrino, para cobrar, le pide a la vecina que le calcule el impuesto. La vecina busca la tasa del impuesto en la libreta y no la encuentra. ¿Quién falló? La vecina, en el último encargo. Pero para entender qué estaba pasando, sirve saber toda la cadena: Amparo pidió cobrar, el sobrino pidió el impuesto y ahí se cortó.</p></div><div class="prose"><p>El programa <code>04_pila_de_llamadas.py</code> tiene esa cadena:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def con_impuesto(monto):</span>
+<span class="ln">    return monto + monto * impuesto</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def cobrar(venta):</span>
+<span class="ln">    total = con_impuesto(venta)</span>
+<span class="ln">    return round(total, 2)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("A cobrar:", cobrar(12.50))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Traceback (most recent call last):</span>
+<span class="ln">  File "…\cap12_errores\04_pila_de_llamadas.py", line 14, in &lt;module&gt;</span>
+<span class="ln">    print("A cobrar:", cobrar(12.50))</span>
+<span class="ln">                       ^^^^^^^^^^^^^</span>
+<span class="ln">  File "…\cap12_errores\04_pila_de_llamadas.py", line 10, in cobrar</span>
+<span class="ln">    total = con_impuesto(venta)</span>
+<span class="ln">            ^^^^^^^^^^^^^^^^^^^</span>
+<span class="ln">  File "…\cap12_errores\04_pila_de_llamadas.py", line 6, in con_impuesto</span>
+<span class="ln">    return monto + monto * impuesto</span>
+<span class="ln">                           ^^^^^^^^</span>
+<span class="ln">NameError: name 'impuesto' is not defined</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>(Este mensaje es de Python 3.12; las versiones más nuevas dibujan algunas marcas un poco distintas.) La primera línea lo advierte: <i>most recent call last</i>, «la llamada más reciente, al final». El traceback está escrito en el orden en que se hicieron las llamadas, de la más vieja a la más nueva. Por eso se lee <b>de abajo hacia arriba</b>:</p><ul><li><b>Abajo, dónde se rompió:</b> en <code>con_impuesto</code>, línea 6, la variable <code>impuesto</code> no existe.</li><li><b>Un nivel arriba, quién llamó:</b> <code>cobrar</code>, en la línea 10, llamó a <code>con_impuesto</code>.</li><li><b>Arriba del todo, dónde empezó:</b> el programa principal (<code>&lt;module&gt;</code>, el archivo mismo), en la línea 14, llamó a <code>cobrar</code>.</li></ul><p>Si pones el traceback al lado del dibujo de la pila del capítulo 7, son la misma información al revés: en la pila, el marco más nuevo está arriba; en el traceback, abajo.</p></div><figure class="fig fig-esquema" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:760px" role="img" aria-label="El traceback y la pila de llamadas son lo mismo, al revés. A la izquierda, las tres líneas File del traceback de 04_pila_de_llamadas.py, de arriba abajo: module en la línea 14, cobrar en la línea 10 y con_impuesto en la línea 6, y debajo la línea NameError: name impuesto is not defined, resaltada. A la derecha, la pila de marcos en el momento del error, de abajo arriba: el programa; cobrar, con venta igual a 12,5; y arriba con_impuesto, con monto igual a 12,5, marcado en naranja como el que falló. Líneas finas unen cada línea File con su marco y se cruzan, porque el orden está invertido. Una flecha a la izquierda, de abajo hacia arriba, dice cómo leerlo: dónde se rompió, quién llamó, dónde empezó.">
+<defs>
+<marker id="f12d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+</defs>
+<text x="70" y="26" class="t t-xs t-m">EL TRACEBACK (LA MÁS RECIENTE, AL FINAL)</text>
+<text x="590" y="26" class="t t-xs t-m">LA PILA (LA MÁS RECIENTE, ARRIBA)</text>
+<rect x="70" y="40" width="380" height="250" rx="8" class="caja"/>
+<text x="86" y="68" class="t t-s t-mono t-m">Traceback (most recent call last):</text>
+<text x="86" y="104" class="t t-s t-mono">File "…", line 14, in &lt;module&gt;</text>
+<text x="86" y="154" class="t t-s t-mono">File "…", line 10, in cobrar</text>
+<text x="86" y="204" class="t t-s t-mono">File "…", line 6, in con_impuesto</text>
+<rect x="76" y="236" width="368" height="40" rx="4" style="fill:var(--warm-soft)"/>
+<text x="86" y="252" class="t t-s t-mono t-b k-warm">NameError: name 'impuesto'</text>
+<text x="86" y="268" class="t t-s t-mono t-b k-warm">is not defined</text>
+<path d="M44 270V90" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#f12d3-a)"/>
+<text x="30" y="180" class="t t-s t-b" text-anchor="middle" transform="rotate(-90 30 180)" style="fill:var(--accent)">leer de abajo hacia arriba</text>
+<rect x="590" y="70" width="260" height="56" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="604" y="92" class="t t-s t-b t-mono k-warm">con_impuesto()</text>
+<text x="604" y="114" class="t t-s t-mono">monto = 12.5</text><text x="836" y="114" class="t t-xs k-warm" text-anchor="end">AQUÍ FALLÓ</text>
+<rect x="590" y="140" width="260" height="56" rx="8" class="c-tra"/>
+<text x="604" y="162" class="t t-s t-b t-mono k-tra">cobrar()</text>
+<text x="604" y="184" class="t t-s t-mono">venta = 12.5</text>
+<rect x="590" y="210" width="260" height="56" rx="8" class="caja"/>
+<text x="604" y="232" class="t t-s t-b">programa</text>
+<text x="604" y="254" class="t t-s t-m">(el archivo, &lt;module&gt;)</text>
+<path d="M452 100C520 100 520 238 586 238" class="ln" style="stroke:var(--muted)"/>
+<path d="M452 150C520 150 520 168 586 168" class="ln" style="stroke:var(--muted)"/>
+<path d="M452 200C520 200 520 98 586 98" class="ln" style="stroke:var(--warm)"/>
+<text x="70" y="314" class="t t-s">Abajo: dónde se rompió (<tspan class="t-mono">con_impuesto</tspan>, línea 6). Arriba: quién llamó (<tspan class="t-mono">cobrar</tspan>, línea 10) y dónde empezó (línea 14).</text>
+</svg></div><figcaption><b>El traceback y la pila de llamadas son lo mismo, al revés.</b> A la izquierda, las tres líneas <code>File</code> del traceback de <code>04_pila_de_llamadas.py</code>, de arriba abajo: <code>&lt;module&gt;</code> línea 14, <code>cobrar</code> línea 10, <code>con_impuesto</code> línea 6, y la última línea <code>NameError</code> resaltada. A la derecha, la pila de marcos en el momento del error, de abajo arriba: el programa, <code>cobrar</code> con <code>venta = 12.5</code> y, arriba, <code>con_impuesto</code> con <code>monto = 12.5</code>, marcado en naranja como el que falló. Líneas finas unen cada línea <code>File</code> con su marco. Una flecha a la izquierda, de abajo hacia arriba, dice «leer así: dónde se rompió, quién llamó, dónde empezó».</figcaption></figure><div class="prose"><p>El lugar donde se rompió no siempre es el lugar que hay que corregir. En este caso sí: falta definir <code>impuesto = 0.12</code>. Pero en el promedio de un día sin ventas, la división de la línea 6 está bien escrita; el problema es que alguien la llamó con una lista vacía. ¿Se corrige <code>promedio</code> para que acepte una lista vacía, o se corrige quien la llama para que no lo haga? Las dos son razonables, y decidir es parte del diseño. El traceback te dice dónde mirar; la decisión sigue siendo tuya.</p><p>Un caso más que vas a ver pronto: errores que salen de dentro de Python. Si calculas el promedio con la función <code>mean</code> de la biblioteca <code>statistics</code> sobre una lista vacía, el traceback termina en un archivo que no escribiste, <code>statistics.py</code>, con el error <code>StatisticsError: mean requires at least one data point</code>. No vas a corregir la biblioteca de Python. La regla: sube desde abajo hasta la <b>primera línea <code>File</code> que es de tu archivo</b>; ahí está la llamada que le pasó a la biblioteca un dato que no podía usar.</p></div><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mensaje de error interactivo: haz clic en cada línea y mira a qué parte del código corresponde</h3></div><p class="hint">Elige uno de los programas con error y pulsa «Ejecutar y leer el error». El código queda a la vista con sus números de línea, y debajo aparece el mensaje de error real que dio Python, partido en líneas que se pueden tocar. Toca cada una, empezando por la última: la lectura explica qué dice y, si la línea habla de un lugar del código, ese lugar se ilumina arriba. También puedes editar el código y provocar tu propio error.</p><style>
+[id="12-lab-1"] *{font-variant-ligatures:none}
+[id="12-lab-1"] .m12a-t{font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+[id="12-lab-1"] .m12a-area{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:400 .84rem/1.5 var(--f-mono);background:var(--card);color:var(--ink);white-space:pre;overflow:auto;resize:vertical;tab-size:4}
+[id="12-lab-1"] .m12a-cod{margin:0;padding:6px 0 6px 3em;border:1px solid var(--line);border-radius:8px;background:var(--card);font:400 .84rem/1.5 var(--f-mono);overflow-x:auto}
+[id="12-lab-1"] .m12a-cod li{padding:0 8px;color:var(--muted)}
+[id="12-lab-1"] .m12a-cod li code{white-space:pre;color:var(--ink);background:none;padding:0;font-size:inherit}
+[id="12-lab-1"] .m12a-cod li.m12a-luz{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent)}
+[id="12-lab-1"] .m12a-cod li.m12a-mal{background:var(--warm-soft);box-shadow:inset 4px 0 0 var(--warm)}
+[id="12-lab-1"] .m12a-cod mark{background:var(--mark);color:inherit;border-radius:2px}
+[id="12-lab-1"] .m12a-tb{display:grid;gap:2px;padding:6px;border-radius:8px;background:var(--paper)}
+[id="12-lab-1"] .m12a-tb button{display:block;width:100%;text-align:left;border:1px solid transparent;border-radius:4px;background:none;color:var(--ink);padding:2px 6px;font:400 .8rem/1.45 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer;min-height:0}
+[id="12-lab-1"] .m12a-tb button:hover{border-color:var(--line)}
+[id="12-lab-1"] .m12a-tb button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+[id="12-lab-1"] .m12a-tb button.m12a-ult{color:var(--warm);font-weight:700}
+[id="12-lab-1"] .m12a-sal{margin:0;padding:6px 10px;border-radius:8px;background:var(--paper);font:400 .8rem/1.45 var(--f-mono);white-space:pre-wrap}
+</style>
+<div class="opciones">
+  <label>Programa <select class="m12a-ej">
+    <option value="cadena" selected>Una cadena de llamadas (NameError)</option>
+    <option value="cero">Un día sin ventas (ZeroDivisionError)</option>
+    <option value="texto">Un dato que llega como texto (TypeError)</option>
+    <option value="sintaxis">Faltan los dos puntos (SyntaxError)</option>
+  </select></label>
+</div>
+<p class="m12a-t">El código</p>
+<textarea class="m12a-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="9"></textarea>
+<ol class="m12a-cod" hidden></ol>
+<div class="btns">
+  <button type="button" class="primary m12a-ir">Ejecutar y leer el error</button>
+  <button type="button" class="m12a-ed" hidden>Editar el código</button>
+  <span class="m12a-estado hint" aria-live="polite"></span>
+</div>
+<div class="m12a-res" hidden>
+  <p class="m12a-t">Lo que alcanzó a mostrar el programa</p>
+  <pre class="m12a-sal"></pre>
+  <p class="m12a-t">El mensaje de error (toca cada línea)</p>
+  <div class="m12a-tb" role="group" aria-label="Líneas del mensaje de error"></div>
+</div>
+<div class="readout" aria-live="polite"><span class="m12a-lectura">Elige un programa y pulsa «Ejecutar y leer el error».</span></div></div></section>
+<section><h2>Depurar con método: reproducir, aislar, formular una hipótesis y comprobarla</h2><div class="prose"><p><b>Depurar</b> (<i>debug</i>) es encontrar la causa de un error y corregirla. Con un mensaje de error a la vista, muchas veces alcanza con leerlo. Con un error de lógica, como el total de 4,6 USD, no hay mensaje: hay que buscar. Y la diferencia entre buscar con método y buscar a ciegas es enorme.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un buen mecánico no empieza a cambiar piezas al azar cuando le dices «el auto hace un ruido raro». Primero sale a manejar contigo hasta escuchar el ruido. Después averigua cuándo pasa: ¿al frenar?, ¿solo en las curvas? Con eso sospecha de algo concreto, por ejemplo las pastillas de freno, y lo revisa. Si no eran, descarta y sospecha de otra cosa. Cambiar piezas hasta que el ruido se vaya es caro, y además nunca sabes cuál era.</p></div><div class="prose"><p>El método tiene cuatro pasos. Aplícalos al total de la caja que no cuadra:</p><ol class="steps"><li><span><b>Reproducir</b> (<i>reproduce</i>). Haz que el error pase siempre, con los mismos datos. Si no puedes provocarlo a voluntad, no vas a saber si lo arreglaste. Aquí es fácil: con las ventas del día, el programa da 4.6 cada vez.</span></li><li><span><b>Aislar</b> (<i>isolate</i>). Achica el problema hasta el caso más pequeño que todavía falla, y encuentra en qué parte del programa está. Con solo dos ventas, <code>[12.50, 3.75]</code>, el total debería ser 16,25 y el programa da 3.75. Sigue fallando con dos datos, así que no hace falta mirar seis. Y como la única cuenta está en <code>total_del_dia</code>, el error está en esas cinco líneas.</span></li><li><span><b>Formular una hipótesis</b> (<i>hypothesis</i>). Mira el resultado con atención y propón una causa concreta. 4.6 es exactamente la última venta; 3.75, la última de la lista corta. Parece que <code>total</code> se olvida de lo que llevaba: <b>hipótesis: <code>total</code> vuelve a 0 en cada vuelta del bucle</b>.</span></li><li><span><b>Comprobarla</b> (<i>test</i>). No corrijas todavía: primero confirma que la hipótesis es cierta, mirando el valor de <code>total</code> vuelta por vuelta con una de las herramientas de la sección siguiente. Si se confirma, corriges; si no, vuelves al paso 3 con lo que aprendiste.</span></li></ol><p>Después de corregir, repite el caso pequeño y el original: los dos tienen que dar lo esperado. Y anota qué era. El error de este programa es clásico: la línea <code>total = 0</code> está <b>dentro</b> del bucle, así que se ejecuta en cada vuelta y borra lo acumulado. Va <b>antes</b> del bucle, como en el patrón del acumulador del capítulo 5. El programa <code>06_total_corregido.py</code> lo tiene así y da 55.15.</p></div><figure class="fig fig-flujo" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:740px" role="img" aria-label="El ciclo de la depuración. Cuatro cajas unidas por flechas en círculo. Uno, reproducir: el error pasa siempre con estos datos; con las ventas del día, el total da 4.6. Dos, aislar: el caso más pequeño que falla y en qué parte está; con dos ventas da 3.75, en total_del_dia. Tres, hipótesis: una causa concreta que explica lo que veo; total vuelve a 0 en cada vuelta. Cuatro, comprobar: mirar los valores sin cambiar el código; un print o el depurador en el bucle. De comprobar salen dos flechas: si no se confirma, de vuelta a hipótesis; si se confirma, a una caja verde: corregir, total igual a 0 antes del bucle, y volver a probar el caso pequeño y el original, que da 55.15.">
+<defs>
+<marker id="f12d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+<marker id="f12d4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker>
+<marker id="f12d4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker>
+</defs>
+<rect x="60" y="30" width="300" height="100" rx="10" class="c-tra"/>
+<text x="76" y="56" class="t t-b k-tra">1 · Reproducir</text>
+<text x="76" y="78" class="t t-s">el error pasa siempre con estos datos</text>
+<text x="76" y="104" class="t t-s t-mono">ventas del día → 4.6</text>
+<rect x="540" y="30" width="300" height="100" rx="10" class="c-tra"/>
+<text x="556" y="56" class="t t-b k-tra">2 · Aislar</text>
+<text x="556" y="78" class="t t-s">el caso más pequeño que falla, y dónde</text>
+<text x="556" y="104" class="t t-s t-mono">[12.50, 3.75] → 3.75</text>
+<text x="556" y="120" class="t t-s t-mono">en total_del_dia</text>
+<rect x="540" y="200" width="300" height="100" rx="10" class="c-tra"/>
+<text x="556" y="226" class="t t-b k-tra">3 · Hipótesis</text>
+<text x="556" y="248" class="t t-s">una causa concreta que explica lo que veo</text>
+<text x="556" y="274" class="t t-s t-mono">total vuelve a 0 en cada vuelta</text>
+<rect x="60" y="200" width="300" height="100" rx="10" class="c-tra"/>
+<text x="76" y="226" class="t t-b k-tra">4 · Comprobar</text>
+<text x="76" y="248" class="t t-s">mirar los valores sin cambiar el código</text>
+<text x="76" y="274" class="t t-s t-mono">print o depurador en el bucle</text>
+<path d="M362 80H536" style="stroke:var(--accent);stroke-width:2" marker-end="url(#f12d4-a)"/>
+<path d="M690 132V196" style="stroke:var(--accent);stroke-width:2" marker-end="url(#f12d4-a)"/>
+<path d="M538 236H364" style="stroke:var(--accent);stroke-width:2" marker-end="url(#f12d4-a)"/>
+<path d="M362 272H536" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#f12d4-w)"/>
+<text x="450" y="292" class="t t-s k-warm" text-anchor="middle">no se confirma:</text>
+<text x="450" y="308" class="t t-s k-warm" text-anchor="middle">otra hipótesis</text>
+<path d="M210 302V336" style="stroke:var(--good);stroke-width:2" marker-end="url(#f12d4-g)"/>
+<text x="220" y="324" class="t t-s t-b" style="fill:var(--good)">se confirma</text>
+<rect x="60" y="340" width="440" height="66" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="76" y="364" class="t t-b" style="fill:var(--good)">Corregir y volver a probar</text>
+<text x="76" y="388" class="t t-s"><tspan class="t-mono">total = 0</tspan> antes del bucle: caso pequeño 16.25, original 55.15</text>
+</svg></div><figcaption><b>El ciclo de la depuración.</b> Cuatro cajas en círculo, unidas por flechas: reproducir («el error pasa siempre con estos datos»), aislar («el caso más pequeño que falla y en qué parte está»), hipótesis («una causa concreta que explica lo que veo») y comprobar («mirar los valores sin cambiar el código»). De comprobar salen dos flechas: «se confirma», hacia una caja verde, corregir y volver a probar el caso pequeño y el original; «no se confirma», de vuelta a hipótesis. Al costado, el ejemplo del total que no cuadra escrito en cada caja: 4.6 con las ventas del día; 3.75 con dos ventas; <code>total</code> vuelve a 0; <code>print</code> en el bucle.</figcaption></figure><div class="prose"><p>Tres hábitos completan el método. <b>Cambia una sola cosa a la vez</b>: si cambias tres líneas y el error desaparece, no sabes cuál lo arregló, ni si las otras dos rompieron algo. <b>No te quedes con «ya funciona»</b> sin saber por qué funciona: un error que se fue sin que entiendas la causa suele volver. Y <b>lee el error completo antes de cambiar una sola línea</b>, que es el patrón de este capítulo: la mayoría de las veces el mensaje ya dice lo que buscas.</p></div></section>
+<section><h2>Herramientas: <code>print</code>, el depurador paso a paso y explicarle el problema a otro</h2><div class="prose"><p>Para el paso de comprobar hace falta ver qué valores tienen las variables mientras el programa corre. Hay tres herramientas, de la más simple a la más poderosa, y una cuarta que no usa la computadora.</p><p><b><code>print</code>.</b> La más antigua y la que todos usan: agregar una línea que muestre las variables en el punto que te interesa. El programa <code>05_depurar_con_print.py</code> es el total con una línea más dentro del bucle:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def total_del_dia(ventas):</span>
+<span class="ln">    for venta in ventas:</span>
+<span class="ln">        total = 0</span>
+<span class="ln">        total = total + venta</span>
+<span class="ln">        print("  venta:", venta, "-&gt; total:", total)</span>
+<span class="ln">    return total</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">  venta: 12.5 -&gt; total: 12.5</span>
+<span class="ln">  venta: 3.75 -&gt; total: 3.75</span>
+<span class="ln">  venta: 8.2 -&gt; total: 8.2</span>
+<span class="ln">  venta: 1.1 -&gt; total: 1.1</span>
+<span class="ln">  venta: 25.0 -&gt; total: 25.0</span>
+<span class="ln">  venta: 4.6 -&gt; total: 4.6</span>
+<span class="ln">Total del día: 4.6</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La hipótesis se confirma en la segunda línea: después de sumar 3.75, <code>total</code> debería valer 16.25 y vale 3.75. Es una tabla de traza del capítulo 6, escrita por el propio programa. Cuando termines, borra esos <code>print</code>: son andamios, no parte del edificio.</p><p><b>El depurador.</b> Un <b>depurador</b> (<i>debugger</i>) es un programa que ejecuta el tuyo bajo control. Le marcas un <b>punto de parada</b> (<i>breakpoint</i>), una línea donde el programa se detiene antes de ejecutarla, y desde ahí puedes mirar todas las variables, avanzar <b>paso a paso</b> (<i>step</i>) una línea a la vez o <b>continuar</b> (<i>continue</i>) hasta el siguiente punto de parada. No hace falta tocar el código. Los editores de código lo traen con botones: Visual Studio Code, PyCharm o Thonny, un editor gratuito pensado para quien aprende a programar, que muestra las variables y las llamadas mientras avanza. Python trae además uno propio que corre en la terminal, <code>pdb</code>, y una función, <code>breakpoint()</code>, que lo abre en la línea donde la escribas.</p></div><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Depurador en la página: pon un punto de parada, avanza línea por línea y encuentra por qué el total de la caja no cuadra</h3></div><p class="hint">El programa del total que da 4.6, listo para depurar. Toca el número de una línea para ponerle un punto de parada (aparece un punto rojo; tócalo otra vez para quitarlo) y pulsa «Iniciar». Con «Continuar», el programa corre hasta el siguiente punto de parada; con «Paso», avanza una sola línea. A la derecha (debajo, en el teléfono) ves las variables de cada llamada en ese momento. Cuando encuentres la causa, pulsa «Editar el código», corrígelo y vuelve a iniciar: la lectura avisa cuando el total cuadra con el cuaderno.</p><style>
+[id="12-lab-2"] *{font-variant-ligatures:none}
+[id="12-lab-2"] .m12b-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="12-lab-2"] .m12b-cols>*{min-width:0}
+[id="12-lab-2"] .m12b-t{font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+[id="12-lab-2"] .m12b-cod{list-style:none;margin:0;padding:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);font:400 .84rem/1.5 var(--f-mono);overflow-x:auto}
+[id="12-lab-2"] .m12b-cod li{display:flex;align-items:stretch}
+[id="12-lab-2"] .m12b-cod li.m12b-ahora{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent)}
+[id="12-lab-2"] .m12b-cod li.m12b-malo{background:var(--warm-soft);box-shadow:inset 4px 0 0 var(--warm)}
+[id="12-lab-2"] .m12b-num{flex:0 0 3.4em;display:flex;align-items:center;justify-content:flex-end;gap:4px;border:0;background:none;color:var(--muted);font:inherit;padding:0 8px 0 4px;cursor:pointer;min-height:0;border-radius:0}
+[id="12-lab-2"] .m12b-num::before{content:"";width:.7em;height:.7em;border-radius:50%;border:1px dashed var(--line)}
+[id="12-lab-2"] .m12b-num[aria-pressed="true"]{color:var(--warm);font-weight:700}
+[id="12-lab-2"] .m12b-num[aria-pressed="true"]::before{background:var(--warm);border:1px solid var(--warm)}
+[id="12-lab-2"] .m12b-cod code{white-space:pre;color:var(--ink);background:none;padding:0 8px 0 0;font-size:inherit}
+[id="12-lab-2"] .m12b-area{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:400 .84rem/1.5 var(--f-mono);background:var(--card);color:var(--ink);white-space:pre;overflow:auto;resize:vertical;tab-size:4}
+[id="12-lab-2"] .m12b-vars{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;min-height:2em}
+[id="12-lab-2"] .m12b-vacio{color:var(--muted);font:400 .84rem var(--f-body);margin:0}
+</style>
+<div class="m12b-cols">
+  <div>
+    <p class="m12b-t">El programa (toca un número para poner un punto de parada)</p>
+    <ol class="m12b-cod" aria-label="Código con puntos de parada"></ol>
+    <textarea class="m12b-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="11" hidden></textarea>
+  </div>
+  <div>
+    <p class="m12b-t">Variables en este momento</p>
+    <div class="m12b-vars"><p class="m12b-vacio">El programa todavía no empezó.</p></div>
+    <p class="m12b-t" style="margin-top:10px">Salida</p>
+    <pre class="fp-ed-salida m12b-sal">(todavía nada)</pre>
+  </div>
+</div>
+<div class="btns">
+  <button type="button" class="primary m12b-ini">Iniciar</button>
+  <button type="button" class="m12b-cont" disabled>Continuar ▶▶</button>
+  <button type="button" class="m12b-paso" disabled>Paso ▶</button>
+  <button type="button" class="m12b-ed">Editar el código</button>
+  <span class="m12b-estado hint" aria-live="polite"></span>
+</div>
+<div class="readout" aria-live="polite"><span class="m12b-lectura">El total del día da 4.6 y el cuaderno de Amparo dice 55.15. Pon un punto de parada en la línea 4 y pulsa «Iniciar».</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El depurador de Python en la terminal</h3></div><p>Vas a detener <code>03_error_de_logica.py</code> en la línea de la suma con <code>pdb</code>, el depurador que trae Python, y mirar <code>venta</code> y <code>total</code> en dos vueltas seguidas. Abre una terminal en la carpeta <code>caja-tienda</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py -m pdb cap12_errores/03_error_de_logica.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m pdb cap12_errores/03_error_de_logica.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Cuando aparezca <code>(Pdb)</code>, escribe estos comandos de a uno, con Enter después de cada uno:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">break 8</span>
+<span class="ln">continue</span>
+<span class="ln">p venta, total</span>
+<span class="ln">continue</span>
+<span class="ln">p venta, total</span>
+<span class="ln">quit</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span><code>break 8</code> pone un punto de parada en la línea 8, <code>total = total + venta</code>.</span></li><li><span><code>continue</code> corre hasta el punto de parada. La flecha <code>-&gt;</code> muestra la línea que está por ejecutarse.</span></li><li><span><code>p venta, total</code> muestra los dos valores. Anótalos.</span></li><li><span>El segundo <code>continue</code> da una vuelta completa y vuelve a detenerse en la línea 8. Mira otra vez los valores.</span></li></ol><p><b>Qué observar:</b> en la primera parada, <code>p venta, total</code> muestra <code>(12.5, 0)</code>. En la segunda, <code>(3.75, 0)</code>: llegó la segunda venta y <code>total</code> está otra vez en 0, aunque en la vuelta anterior había acumulado 12.5. La línea 7, <code>total = 0</code>, se ejecutó de nuevo. Es la misma confirmación que dio <code>print</code>, sin agregar ni una línea al programa. Si en algún momento te pierdes, <code>quit</code> sale del depurador.</p></div><div class="prose"><p><b>Explicarle el problema a otro.</b> La cuarta herramienta no necesita computadora. Explica el programa, línea por línea y en voz alta, a otra persona, aunque no sepa programar. Muy seguido, en la mitad de la explicación («y acá <code>total</code> empieza en cero… en cada vuelta… ah»), uno mismo encuentra el error. Funciona tan bien que se hace con un objeto: el libro <i>The Pragmatic Programmer</i>, de Andrew Hunt y David Thomas (1999), cuenta de un programador que le explicaba sus programas a un patito de goma, y la técnica quedó con ese nombre: <b>depuración del patito de goma</b> (<i>rubber duck debugging</i>). Obliga a decir cada paso, y los pasos que uno da por sentados son justo donde se esconden los errores.</p><p>Hoy, ese otro puede ser también un asistente de inteligencia artificial: le pegas el mensaje de error y el código y te explica qué significa. Es útil, con una condición: lo que proponga hay que entenderlo y comprobarlo, con una traza o una prueba, antes de aceptarlo. Cómo trabajar así está en <a href="https://aaramirez.github.io/desarrollo-de-aplicaciones/11-programar-con-ia.html" target="_blank" rel="noopener">«Ingeniería de software», capítulo 11</a>.</p></div></section>
+<section><h2>Validar la entrada: no confiar en lo que escribe el usuario</h2><div class="prose"><p>Los errores no salen solo del código. Salen también de los datos. La caja del capítulo 5 pedía ventas con <code>input()</code> y las convertía con <code>float()</code>. Funciona mientras quien la usa escriba números. Pero un día la sobrina de Amparo escribe «doce», otro día escribe «12,50» con coma, como se escribe en el cuaderno, y otro día, por apurarse, «-3».</p></div><div class="analogia"><b>Imagínalo así</b><p>Amparo no acepta un billete sin mirarlo. Lo toca, lo pone contra la luz, mira que sea de la moneda correcta. No es desconfianza de su clienta, es que un billete falso le arruina la caja del día. Validar es mirar el billete antes de meterlo en la caja.</p></div><div class="prose"><p>Mira qué hace cada dato con <code>float()</code>:</p><ul><li><code>float("doce")</code> da <code>ValueError: could not convert string to float: 'doce'</code>, y el programa se cae.</li><li><code>float("12,50")</code> da el mismo <code>ValueError</code>: Python usa punto decimal, no coma.</li><li><code>float("-3")</code> da <code>-3.0</code> sin quejarse. Ningún error de Python, pero la regla de la tienda dice que una venta de 0 o menos se rechaza. Si se acepta, el total queda mal: un error de lógica que entró por la puerta de los datos.</li></ul><p><b>Validar</b> (<i>validate</i>) la entrada es comprobar que un dato sirve antes de usarlo. Hay dos controles, y se hacen en orden: primero el <b>formato</b> (¿es un número?) y después las <b>reglas del negocio</b> (¿es mayor que 0?). Si el dato no pasa, se le explica a la persona qué estuvo mal y se le vuelve a pedir, en lugar de dejar que el programa se caiga.</p><p>Para el formato hay que poder decir: «intenta convertir esto y, si falla, haz otra cosa en lugar de caerte». Python lo hace con <code>try</code> y <code>except</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">texto = "doce"</span>
+<span class="ln">try:</span>
+<span class="ln">    monto = float(texto)</span>
+<span class="ln">except ValueError:</span>
+<span class="ln">    print("«" + texto + "» no es un número")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">«doce» no es un número</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El bloque <code>try</code> (intenta) contiene lo que puede fallar. Si falla con un <code>ValueError</code>, Python no detiene el programa: salta al bloque <code>except ValueError</code> (excepto si hay un error de valor) y sigue desde ahí. Si no falla, el <code>except</code> se salta. Con eso, <code>07_validar_entrada.py</code> arma una función que pide un monto hasta que sea válido:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def pedir_venta():</span>
+<span class="ln">    """Pide un monto hasta que sea válido. Devuelve el monto, o None si escriben «fin»."""</span>
+<span class="ln">    while True:</span>
+<span class="ln">        texto = input("Monto de la venta (o fin): ").strip()</span>
+<span class="ln">        if texto == "fin":</span>
+<span class="ln">            return None</span>
+<span class="ln">        try:</span>
+<span class="ln">            monto = float(texto.replace(",", "."))</span>
+<span class="ln">        except ValueError:</span>
+<span class="ln">            print("  «" + texto + "» no es un número. Escribe, por ejemplo, 12.50")</span>
+<span class="ln">            continue</span>
+<span class="ln">        if monto &lt;= 0:</span>
+<span class="ln">            print("  Una venta de 0 o menos se rechaza.")</span>
+<span class="ln">            continue</span>
+<span class="ln">        return monto</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Es la misma <code>pedir_venta</code> del reporte de fin de día del capítulo 8, que allí solo devolvía lo que se escribía; ahora además revisa lo que recibe. Fíjate en tres decisiones. <code>strip()</code> quita los espacios de los bordes, que nadie ve pero que también son texto. <code>replace(",", ".")</code> acepta la coma del cuaderno cambiándola por punto, porque es un error tan común que vale la pena perdonarlo. Y la regla de negocio, <code>monto &lt;= 0</code>, se revisa después del formato: no tiene sentido preguntar si «doce» es mayor que 0. El resto del programa llama a <code>pedir_venta()</code> en un bucle, suma lo que recibe y se detiene con «fin». Con las entradas <code>12.50</code>, <code>doce</code>, <code>-3</code>, <code>3,75</code>, una línea vacía y <code>fin</code>, acepta dos ventas, explica los tres rechazos y termina con <code>Ventas: 2 | Total: 16.25</code>.</p></div><figure class="fig fig-flujo" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 520" style="min-width:740px" role="img" aria-label="El diagrama de flujo de validar un dato. Arriba, pedir un monto. Un primer rombo pregunta si escribió fin: por el sí, terminar. Por el no, intentar convertirlo a número, con try. Un segundo rombo pregunta si se pudo: por el no, el camino de except ValueError, no es un número, en naranja, que vuelve arriba a pedir otra vez. Por el sí, un tercer rombo pregunta si es mayor que 0: por el no, se rechaza, en naranja, de vuelta arriba. Por el sí, en verde, devolver el monto. Al costado, los datos de ejemplo y adónde llega cada uno: 12.50 llega al verde; doce, a no es un número; menos 3, a se rechaza; 3,75 llega al verde gracias a replace, que cambia la coma por punto; una línea vacía, a no es un número.">
+<defs>
+<marker id="f12d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker>
+<marker id="f12d5-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker>
+</defs>
+<rect x="250" y="20" width="200" height="40" rx="20" class="caja" style="stroke:var(--accent);stroke-width:2"/>
+<text x="350" y="45" class="t t-b" text-anchor="middle">pedir un monto</text>
+<path d="M350 60V76" class="ln" marker-end="url(#f12d5-a)"/>
+<path d="M350 78L440 112L350 146L260 112Z" class="caja"/>
+<text x="350" y="117" class="t t-s t-b" text-anchor="middle">¿escribió «fin»?</text>
+<path d="M440 112H486" class="ln" marker-end="url(#f12d5-a)"/>
+<text x="462" y="104" class="t t-s t-m" text-anchor="middle">sí</text>
+<rect x="490" y="94" width="110" height="36" rx="18" class="caja"/>
+<text x="545" y="117" class="t t-s t-b" text-anchor="middle">terminar</text>
+<path d="M350 146V170" class="ln" marker-end="url(#f12d5-a)"/>
+<text x="360" y="162" class="t t-s t-m">no</text>
+<rect x="240" y="172" width="220" height="44" rx="8" class="c-tra"/>
+<text x="350" y="190" class="t t-s t-mono k-tra" text-anchor="middle">try:</text>
+<text x="350" y="207" class="t t-s" text-anchor="middle">convertir a número</text>
+<path d="M350 216V236" class="ln" marker-end="url(#f12d5-a)"/>
+<path d="M350 238L430 270L350 302L270 270Z" class="caja"/>
+<text x="350" y="275" class="t t-s t-b" text-anchor="middle">¿se pudo?</text>
+<path d="M270 270H222" style="stroke:var(--warm);stroke-width:1.5" marker-end="url(#f12d5-w)"/>
+<text x="248" y="262" class="t t-s k-warm" text-anchor="middle">no</text>
+<rect x="60" y="248" width="160" height="46" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="140" y="266" class="t t-s t-mono k-warm" text-anchor="middle">except ValueError</text>
+<text x="140" y="284" class="t t-s" text-anchor="middle">«no es un número»</text>
+<path d="M350 302V326" class="ln" marker-end="url(#f12d5-a)"/>
+<text x="360" y="318" class="t t-s t-m">sí</text>
+<path d="M350 328L440 362L350 396L260 362Z" class="caja"/>
+<text x="350" y="367" class="t t-s t-b" text-anchor="middle">¿es mayor que 0?</text>
+<path d="M260 362H222" style="stroke:var(--warm);stroke-width:1.5" marker-end="url(#f12d5-w)"/>
+<text x="242" y="354" class="t t-s k-warm" text-anchor="middle">no</text>
+<rect x="60" y="340" width="160" height="44" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="140" y="367" class="t t-s" text-anchor="middle">«se rechaza»</text>
+<path d="M60 271H36V40H246" style="fill:none;stroke:var(--warm);stroke-width:1.5;stroke-dasharray:6 4" marker-end="url(#f12d5-w)"/>
+<path d="M60 362H36V271" style="fill:none;stroke:var(--warm);stroke-width:1.5;stroke-dasharray:6 4"/>
+<text x="140" y="34" class="t t-xs k-warm" text-anchor="middle">VUELVE A PEDIR</text>
+<path d="M350 396V420" class="ln" marker-end="url(#f12d5-a)"/>
+<text x="360" y="412" class="t t-s t-m">sí</text>
+<rect x="250" y="422" width="200" height="44" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="350" y="449" class="t t-b" text-anchor="middle" style="fill:var(--good)">devolver el monto</text>
+<rect x="620" y="170" width="260" height="210" rx="8" class="caja"/>
+<text x="636" y="194" class="t t-xs t-m">CADA DATO, POR DÓNDE SALE</text>
+<text x="636" y="222" class="t t-s t-mono">12.50</text><text x="700" y="222" class="t t-s" style="fill:var(--good)">→ devolver el monto</text>
+<text x="636" y="250" class="t t-s t-mono">doce</text><text x="700" y="250" class="t t-s k-warm">→ «no es un número»</text>
+<text x="636" y="278" class="t t-s t-mono">-3</text><text x="700" y="278" class="t t-s k-warm">→ «se rechaza»</text>
+<text x="636" y="306" class="t t-s t-mono">3,75</text><text x="700" y="306" class="t t-s" style="fill:var(--good)">→ devolver el monto</text>
+<text x="700" y="322" class="t t-xs t-m">replace cambia la coma por punto</text>
+<text x="636" y="350" class="t t-s t-mono">(vacío)</text><text x="700" y="350" class="t t-s k-warm">→ «no es un número»</text>
+<text x="20" y="500" class="t t-s t-m">Primero el formato (¿es un número?), después la regla del negocio (¿es mayor que 0?).</text>
+</svg></div><figcaption><b>El diagrama de flujo de validar un dato.</b> Arriba, «pedir un monto». Un primer rombo: ¿escribió «fin»? Por el sí, terminar. Por el no, intentar convertirlo a número, con el rótulo <code>try</code>. Un segundo rombo: ¿se pudo? Por el no, el camino de <code>except ValueError</code>: «no es un número», en naranja, que vuelve arriba a pedir otra vez. Por el sí, un tercer rombo: ¿es mayor que 0? Por el no, «se rechaza», en naranja, de vuelta arriba. Por el sí, en verde, «devolver el monto». Al costado, los datos de ejemplo y el camino que sigue cada uno: <code>12.50</code> llega al verde; <code>doce</code>, al primer rechazo; <code>-3</code>, al segundo; <code>3,75</code> llega al verde gracias a <code>replace</code>.</figcaption></figure><div class="prose"><p>Validar no es solo para lo que escribe una persona. También vale para los datos que recibe una función. El factorial del capítulo 11 se desborda con un número negativo; mejor que rechace el dato apenas llega, con un mensaje que diga qué pasó. Eso es <b>lanzar</b> (<i>raise</i>) un error a propósito, como hace <code>08_rechazar_dato_invalido.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def factorial(n):</span>
+<span class="ln">    if n &lt; 0:</span>
+<span class="ln">        raise ValueError("factorial de un número negativo: " + str(n))</span>
+<span class="ln">    if n == 0:</span>
+<span class="ln">        return 1</span>
+<span class="ln">    return n * factorial(n - 1)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Con <code>factorial(-1)</code>, en lugar de mil líneas de <code>RecursionError</code>, el programa termina con una sola línea clara: <code>ValueError: factorial de un número negativo: -1</code>. Lo que una función exige de sus datos se llama su <b>precondición</b> (<i>precondition</i>), y el capítulo 13 la usa para escribir pruebas.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Pon a prueba la caja con datos malos</h3></div><p>Vas a correr la caja que valida y escribirle de todo. Abre una terminal en la carpeta <code>caja-tienda</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py cap12_errores/07_validar_entrada.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cap12_errores/07_validar_entrada.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Escribe <code>12.50</code> y Enter. Después <code>doce</code>, <code>-3</code>, <code>0</code> y <code>3,75</code>, cada uno con su Enter.</span></li><li><span>Aprieta Enter sin escribir nada, y después escribe <code> 8.20 </code> con espacios antes y después.</span></li><li><span>Escribe <code>fin</code> y lee la última línea.</span></li></ol><p><b>Qué observar:</b> <code>doce</code> y la línea vacía reciben el aviso de que no son números; <code>-3</code> y <code>0</code>, el de que una venta de 0 o menos se rechaza. Ninguno detiene el programa: después de cada aviso, la caja vuelve a pedir. <code>3,75</code> se acepta gracias a la coma cambiada por punto, y <code> 8.20 </code> también, porque <code>strip()</code> quita los espacios. Al final dice <code>Ventas: 3 | Total: 24.45</code>: 12.50 + 3.75 + 8.20.</p></div></section>
+<section><h2>Cómo atrapa y lanza errores cada lenguaje: las excepciones de Python están en Programación en Python</h2><div class="prose"><p>Todos los lenguajes tienen que resolver lo mismo: cómo avisar que algo salió mal y cómo dejar que el programa reaccione. Hay dos grandes estilos.</p><p><b>Excepciones</b>, como en Python, JavaScript, Java o C#. Una función que no puede seguir <b>lanza</b> un error, que sube por la pila de llamadas hasta que alguien lo <b>atrapa</b> (<i>catch</i>). Si nadie lo atrapa, el programa se detiene con el traceback que aprendiste a leer. En Python se lanza con <code>raise</code> y se atrapa con <code>try</code> y <code>except</code>; en JavaScript, con <code>throw</code> y <code>try</code>… <code>catch</code>. Cambian las palabras; la idea es la misma.</p><p><b>Errores como valores</b>, como en Go. No hay excepciones para los errores comunes: una función que puede fallar devuelve dos cosas, el resultado y un error, y quien la llama revisa el error en la línea siguiente. Es más largo de escribir, pero no hay errores que salten por la pila sin que se vean en el código. Para los fallos graves de verdad, como el desbordamiento de pila del capítulo 11, Go detiene el programa entero.</p><h3>En otros lenguajes</h3><p>Convertir «doce» en número, en JavaScript y en Go. En JavaScript, <code>Number("doce")</code> no lanza un error: devuelve <code>NaN</code> (<i>Not a Number</i>, no es un número), así que el ejemplo lo revisa y lanza su propio error:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">function pedirMonto(texto) {</span>
+<span class="ln">  const monto = Number(texto);</span>
+<span class="ln">  if (Number.isNaN(monto)) throw new Error("«" + texto + "» no es un número");</span>
+<span class="ln">  return monto;</span>
+<span class="ln">}</span>
+<span class="ln">try {</span>
+<span class="ln">  pedirMonto("doce");</span>
+<span class="ln">} catch (error) {</span>
+<span class="ln">  console.log("Error:", error.message);   // Error: «doce» no es un número</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">monto, err := strconv.ParseFloat("doce", 64)</span>
+<span class="ln">if err != nil {</span>
+<span class="ln">	fmt.Println("Error:", err)   // Error: strconv.ParseFloat: parsing "doce": invalid syntax</span>
+<span class="ln">	return</span>
+<span class="ln">}</span>
+<span class="ln">fmt.Println(monto)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Este capítulo te dio lo común a todos: reconocer la familia de un error, leer su mensaje y validar los datos. Lo propio de Python, las excepciones a fondo (varios <code>except</code>, <code>else</code> y <code>finally</code>, crear tus propios tipos de error), está en <a href="https://aaramirez.github.io/programacion-python/temario.html" target="_blank" rel="noopener">«Programación en Python»</a>. Y cómo se organiza el manejo de errores en una aplicación grande, con registros y mensajes para el usuario, está en <a href="https://aaramirez.github.io/desarrollo-de-aplicaciones/07-manejo-de-errores.html" target="_blank" rel="noopener">«Ingeniería de software», capítulo 7</a>.</p></div><div class="ml"><b>En la práctica</b><p><b>«No funciona» no es un reporte de error.</b> En cualquier equipo de software, la primera pregunta ante un problema es la misma: ¿qué dice el mensaje completo? Por eso las aplicaciones en producción guardan cada error con su traceback en un <b>registro</b> (<i>log</i>), y herramientas de monitoreo del mercado, como Sentry o los servicios de las nubes públicas, los juntan, cuentan cuántas veces pasó cada uno y avisan al equipo. Un buen reporte de error tiene lo mismo que el método de este capítulo: qué se hizo para que pasara (reproducir), qué se esperaba, qué pasó en cambio y el mensaje completo, copiado como texto y no en una foto cortada. Con eso, quien lo recibe puede empezar a depurar sin tener que preguntar nada.</p></div></section>
+<section><h2>Lo que te llevas</h2><div class="prose"><p><b>Leer el error completo antes de cambiar una sola línea.</b> Los errores de programación son de tres familias: de sintaxis, que impiden que el programa empiece; de ejecución, que lo detienen en una línea, y de lógica, que lo dejan terminar con un resultado equivocado y que nadie avisa. Un mensaje de error de Python se lee empezando por la última línea, que dice qué pasó (el tipo y el mensaje), sigue por la última línea <code>File</code>, que dice dónde, y por las marcas, que señalan la parte exacta. Cuando hay varias líneas <code>File</code>, son la pila de llamadas al revés: se leen de abajo hacia arriba, y si el error sale de una biblioteca, se busca la primera línea que es de tu archivo. Depurar con método es reproducir, aislar, formular una hipótesis y comprobarla antes de corregir, cambiando una cosa a la vez. Las herramientas son <code>print</code>, el depurador con sus puntos de parada y su paso a paso, y explicarle el problema a otro, aunque sea un patito de goma. Y como los datos también fallan, la entrada se valida: primero el formato, con <code>try</code> y <code>except</code>, después las reglas del negocio, y una función rechaza con <code>raise</code> el dato que no puede usar. En el capítulo siguiente escribes pruebas: programas que buscan los errores de lógica por ti, antes de que los encuentre Amparo.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>Un programa tiene un <code>print</code> en la primera línea y un <code>if</code> sin dos puntos en la sexta. ¿Qué se ve al correrlo?</summary><p>Solo el mensaje de <code>SyntaxError</code>. Python revisa todo el archivo antes de ejecutar, y si hay un error de sintaxis no ejecuta ninguna línea, ni siquiera el <code>print</code> de la primera.</p></details><details><summary>¿Por qué los errores de lógica son los más difíciles de encontrar?</summary><p>Porque el programa no se queja: corre completo y muestra un resultado. El error solo aparece cuando alguien compara ese resultado con el que esperaba.</p></details><details><summary>En un traceback, ¿qué parte lees primero y qué te dice?</summary><p>La última línea: el tipo de error y su mensaje, es decir, qué pasó. Después, la última línea <code>File</code>, que dice en qué archivo, línea y función.</p></details><details><summary>Un traceback tiene tres líneas <code>File</code>: <code>&lt;module&gt;</code> en la línea 14, <code>cobrar</code> en la 10 y <code>con_impuesto</code> en la 6. ¿Dónde ocurrió el error y quién llamó a esa función?</summary><p>Ocurrió en <code>con_impuesto</code>, línea 6, la última. La llamó <code>cobrar</code> desde su línea 10, y a <code>cobrar</code> la llamó el programa principal desde la línea 14.</p></details><details><summary>¿Cuáles son los cuatro pasos de depurar con método?</summary><p>Reproducir el error con los mismos datos, aislar el caso más pequeño y la parte del programa donde ocurre, formular una hipótesis concreta y comprobarla antes de corregir.</p></details><details><summary>¿Por qué <code>float("-3")</code> no da error y aun así hay que validarlo?</summary><p>Porque <code>-3</code> es un número válido para Python, pero rompe una regla de la tienda: una venta de 0 o menos se rechaza. Si se acepta, el total queda mal sin que nadie avise.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué tiene que ver una polilla de 1947 con la palabra <i>bug</i> para un error de programación?<small>Pista: busca «first computer bug 1947 Harvard Mark II Grace Hopper».</small></li><li>¿Qué es un analizador estático (<i>linter</i>), como Pylint o Ruff, y qué errores encuentra sin ejecutar el programa?<small>Pista: busca «qué es un linter Python».</small></li><li>¿Qué es el código de salida (<i>exit code</i>) de un programa y qué número devuelve Python cuando termina con un error?<small>Pista: busca «exit code Python sys.exit».</small></li><li>¿Qué es la depuración por bisección y cómo ayuda <code>git bisect</code> a encontrar el cambio que introdujo un error?<small>Pista: busca «git bisect tutorial».</small></li><li>¿En qué se diferencia escribir un registro (<i>log</i>) con el módulo <code>logging</code> de usar <code>print</code> para depurar?<small>Pista: busca «logging vs print Python».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/es/3/tutorial/errors.html" target="_blank" rel="noopener">Errores y excepciones <small>el capítulo del tutorial oficial de Python sobre errores de sintaxis, excepciones y <code>try</code>, en español</small></a><a class="vid" href="https://docs.python.org/es/3/library/pdb.html" target="_blank" rel="noopener">pdb, el depurador de Python <small>todos los comandos del depurador de la terminal y la función <code>breakpoint()</code>, en español</small></a><a class="vid" href="https://code.visualstudio.com/docs/python/debugging" target="_blank" rel="noopener">Depurar en Visual Studio Code <small>puntos de parada y paso a paso en un editor con botones, en inglés</small></a><a class="vid" href="https://thonny.org/" target="_blank" rel="noopener">Thonny <small>un editor de Python gratuito para quien empieza, con depurador paso a paso que muestra variables y llamadas</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="12-lab-1"]');
+  if(!raiz)return;
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const $=s=>raiz.querySelector(s);
+  const EJ={
+    cadena:{codigo:'def con_impuesto(monto):\n    return monto + monto * impuesto\n\ndef cobrar(venta):\n    total = con_impuesto(venta)\n    return round(total, 2)\n\nprint("Cobrando una venta de 12.50")\nprint("A cobrar:", cobrar(12.50))\n',entradas:[]},
+    cero:{codigo:'def promedio(ventas):\n    return sum(ventas) / len(ventas)\n\ndef reporte(ventas):\n    print("Ventas:", len(ventas))\n    print("Promedio:", promedio(ventas))\n\nreporte([])\n',entradas:[]},
+    texto:{codigo:'venta = input("Monto de la venta: ")\ntotal = venta * 1.12\nprint("Total con impuesto:", total)\n',entradas:['12.50']},
+    sintaxis:{codigo:'print("Abriendo la caja")\nventa = 25.00\nif venta >= 20\n    venta = venta * 0.95\nprint("A cobrar:", venta)\n',entradas:[]}
+  };
+  const TIPOS={
+    NameError:'se usó un nombre (una variable o una función) que no existe en ese momento. Revisa si está mal escrito o si falta asignarlo antes.',
+    ZeroDivisionError:'se intentó dividir entre cero. Pregúntate por qué el divisor valía 0: aquí, porque la lista de ventas estaba vacía.',
+    TypeError:'la operación no sirve para ese tipo de dato. input() siempre devuelve texto, y un texto no se multiplica por 1.12: hay que convertirlo con float().',
+    SyntaxError:'el código no respeta la escritura de Python, así que no se ejecutó ninguna línea. El mensaje dice qué esperaba.',
+    IndentationError:'la sangría no corresponde con los bloques.',
+    ValueError:'el tipo de dato está bien, pero el valor no sirve, como float("doce").',
+    IndexError:'se pidió una posición que la lista no tiene.',
+    KeyError:'se pidió una clave que el diccionario no tiene.',
+    RecursionError:'la pila de llamadas se llenó: una función recursiva sin caso base, o con uno que nunca se alcanza.',
+    EOFError:'input() pidió un dato y no quedaban entradas.'
+  };
+  const sel=$('.m12a-ej'),area=$('.m12a-area'),codEl=$('.m12a-cod'),res=$('.m12a-res'),sal=$('.m12a-sal'),tb=$('.m12a-tb');
+  const lectura=$('.m12a-lectura'),estado=$('.m12a-estado'),btnIr=$('.m12a-ir'),btnEd=$('.m12a-ed');
+  const esc=FP.esc;
+  let lineas=[],info=[];
+  function cargar(){area.value=EJ[sel.value].codigo;editar();lectura.textContent='Pulsa «Ejecutar y leer el error».';}
+  function editar(){area.hidden=false;codEl.hidden=true;btnEd.hidden=true;btnIr.hidden=false;res.hidden=true;estado.textContent='';}
+  function verCodigo(malLinea){
+    lineas=area.value.replace(/\n$/,'').split('\n');
+    codEl.innerHTML=lineas.map((l,k)=>'<li'+(k+1===malLinea?' class="m12a-mal"':'')+'><code>'+(esc(l)||' ')+'</code></li>').join('');
+    area.hidden=true;codEl.hidden=false;btnEd.hidden=false;btnIr.hidden=true;
+  }
+  function iluminar(n,cols,malLinea){
+    codEl.querySelectorAll('li').forEach((li,k)=>{
+      li.classList.toggle('m12a-luz',k+1===n);
+      const l=lineas[k]||'';
+      if(k+1===n&&cols){li.querySelector('code').innerHTML=esc(l.slice(0,cols[0]))+'<mark>'+esc(l.slice(cols[0],cols[1]))+'</mark>'+esc(l.slice(cols[1]))||' ';}
+      else li.querySelector('code').innerHTML=esc(l)||' ';
+    });
+    const li=codEl.children[(n||1)-1];if(n&&li&&li.scrollIntoView)li.scrollIntoView({block:'nearest'});
+  }
+  function analizar(texto){
+    const ls=texto.replace(/\n+$/,'').split('\n');
+    const files=[];ls.forEach((l,k)=>{if(/^\s*File "/.test(l))files.push(k);});
+    let ultimaLinea=null;
+    return ls.map((l,k)=>{
+      let m;
+      if(/^Traceback/.test(l))return {l,t:'Encabezado: lo que sigue es la pila de llamadas. «most recent call last» quiere decir que la llamada más reciente va al final, así que se lee de abajo hacia arriba.'};
+      if((m=l.match(/^\s*File "([^"]+)", line (\d+)(?:, in (.+))?/))){
+        const n=Number(m[2]),f=m[3],pos=files.indexOf(k),ult=pos===files.length-1;ultimaLinea=n;
+        const donde=!f?'':f==='<module>'?' en el programa principal (<module> es el archivo mismo)':' dentro de la función '+f;
+        let t;
+        if(!f)t='Dónde: línea '+n+' de programa.py. En un error de sintaxis no hay pila de llamadas, porque el programa no llegó a empezar.';
+        else if(ult)t='Dónde se rompió: línea '+n+donde+'. Es la última línea File, la más cercana al error.';
+        else t='Un escalón de la pila: en la línea '+n+donde+' se hizo la llamada que aparece en la línea File de abajo.'+(pos===0?' Es la más vieja: donde empezó todo.':'');
+        return {l,t,n};
+      }
+      if((m=l.match(/^\[Previous line repeated (\d+) more times\]/)))return {l,t:'Python no repite la misma línea muchas veces: avisa que la anterior se repitió '+m[1]+' veces más.'};
+      if(/^\s*[~^]+\s*$/.test(l)){
+        const prev=ls[k-1]||'',n=ultimaLinea,orig=lineas[(n||1)-1]||'';
+        const ini=l.search(/[~^]/),fin=l.replace(/\s+$/,'').length;
+        const sangPrev=prev.length-prev.replace(/^\s+/,'').length,sangOrig=orig.length-orig.replace(/^\s+/,'').length;
+        const c0=Math.max(0,ini-sangPrev+sangOrig),c1=Math.max(c0,fin-sangPrev+sangOrig);
+        return {l,t:'Las marcas señalan la parte exacta de la línea de arriba: la iluminada en el código. ^ apunta a la operación que falló y ~ a sus datos.',n,cols:[c0,c1]};
+      }
+      if((m=l.match(/^([A-Za-z_][\w.]*(?:Error|Exception|Interrupt|Exit)|Detenido)\b:?\s?(.*)$/))){
+        const tipo=m[1].split('.').pop();
+        return {l,t:'Qué pasó. El tipo es '+tipo+': '+(TIPOS[tipo]||'una categoría de error de Python.')+(m[2]?' El mensaje da el detalle: «'+m[2]+'».':''),n:ultimaLinea,ult:true};
+      }
+      if(ultimaLinea&&/^\s{4}\S/.test(l))return {l,t:'La línea '+ultimaLinea+' del código, copiada tal como está en el archivo.',n:ultimaLinea};
+      return {l,t:'Parte del mensaje de error.'};
+    });
+  }
+  async function ejecutar(){
+    btnIr.disabled=true;estado.textContent='Ejecutando…';
+    try{
+      const r=await FP.correr(area.value,{entradas:EJ[sel.value].entradas},t=>{estado.textContent=t;});
+      verCodigo(r.error?r.error.linea:null);
+      res.hidden=false;
+      sal.textContent=r.salida||'(nada: no llegó a imprimir ninguna línea)';
+      if(!r.error){tb.innerHTML='<p class="hint">El programa corrió sin errores. Pulsa «Editar el código» y rompe algo a propósito.</p>';lectura.textContent='Sin errores: no hay nada que leer.';estado.textContent='Listo.';return;}
+      info=analizar(r.error.texto);
+      tb.innerHTML=info.map((x,k)=>'<button type="button" data-k="'+k+'" aria-pressed="false"'+(x.ult?' class="m12a-ult"':'')+'>'+(esc(x.l)||' ')+'</button>').join('');
+      estado.textContent='Error en la línea '+(r.error.linea||'?')+'.';
+      lectura.textContent='El programa se detuvo con '+r.error.tipo+'. Toca primero la última línea del mensaje, la naranja: dice qué pasó.';
+    }catch(e){estado.textContent=e.message;}
+    finally{btnIr.disabled=false;}
+  }
+  tb.addEventListener('click',ev=>{
+    const b=ev.target.closest('button');if(!b)return;
+    const x=info[Number(b.dataset.k)];
+    tb.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
+    iluminar(x.n||null,x.cols||null);
+    lectura.textContent=x.t;
+  });
+  btnIr.addEventListener('click',ejecutar);
+  btnEd.addEventListener('click',()=>{editar();lectura.textContent='Cambia el código y vuelve a ejecutarlo: provoca tu propio error.';});
+  sel.addEventListener('change',cargar);
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="12-lab-2"]');
+  if(!raiz)return;
+/* ---- Componente Python común del curso «Fundamentos de programación» (copiar tal cual) ----
+     Pyodide 314.0.7 (Python 3.14.2; pytest 9.0.2). Se descarga solo al pulsar un botón y se comparte entre todos
+     los labs de la página (window.fpPy). Fuente: fundamentos-programacion-source/componentes/python.js.
+     FP.editor(caja, {codigo, entradas, filas, alCorrer}) arma un editor con «Ejecutar» y «Restaurar».
+     FP.traza(caja, {codigo, entradas, filas, maxPasos, limiteRecursion, alPaso}) arma el visualizador paso a paso.
+     FP.correr(codigo, {entradas}) y FP.trazar(codigo, {entradas, maxPasos, limiteRecursion}) devuelven promesas.
+     FP.pruebas({'caja.py': '…', 'test_caja.py': '…'}) corre pytest y devuelve {salida, codigo}.
+     input() lee de la lista de entradas, una por línea. El archivo se llama programa.py en los mensajes de error. */
+  const FP=window.fpPy||(window.fpPy=(function(){
+    const VER='314.0.7',BASE='https://cdn.jsdelivr.net/pyodide/v'+VER+'/full/';
+    const AYUDA=String.raw`
+import sys, io, json, builtins, linecache, traceback
+_fp_entradas = []
+class _FpDemasiado(Exception):
+    pass
+def _fp_input(mensaje=""):
+    sys.stdout.write(str(mensaje))
+    if not _fp_entradas:
+        sys.stdout.write("\n")
+        raise EOFError("input() no tiene más entradas: escríbelas en la caja «Entradas», una por línea")
+    v = _fp_entradas.pop(0)
+    sys.stdout.write(v + "\n")
+    return v
+def _fp_repr(v):
+    try:
+        if callable(v) and hasattr(v, "__name__"):
+            return "función " + v.__name__
+        r = repr(v)
+    except Exception:
+        r = "<?>"
+    return r if len(r) <= 90 else r[:87] + "..."
+def _fp_variables(f, es_modulo):
+    d = {}
+    for k, v in list(f.f_locals.items()):
+        if k.startswith("__") or k.startswith("_fp"):
+            continue
+        if es_modulo and type(v).__name__ == "module":
+            continue
+        if v is _fp_input:
+            continue
+        d[k] = _fp_repr(v)
+    return d
+def _fp_preparar(codigo, entradas):
+    global _fp_entradas
+    _fp_entradas = list(entradas)
+    linecache.cache["programa.py"] = (len(codigo), None, codigo.splitlines(True), "programa.py")
+    return {"__name__": "__main__", "__builtins__": builtins, "input": _fp_input}
+def _fp_error(e):
+    tb = e.__traceback__
+    linea = None
+    for fr in traceback.extract_tb(tb):
+        if fr.filename == "programa.py":
+            linea = fr.lineno
+    if isinstance(e, SyntaxError) and e.filename == "programa.py":
+        linea = e.lineno
+    if isinstance(e, _FpDemasiado):
+        return {"tipo": "Detenido", "mensaje": str(e), "linea": linea, "texto": str(e)}
+    te = traceback.TracebackException.from_exception(e)
+    te.stack = traceback.StackSummary.from_list([f for f in te.stack if f.filename == "programa.py"])
+    texto = "".join(te.format())
+    return {"tipo": type(e).__name__, "mensaje": str(e), "linea": linea, "texto": texto}
+def _fp_correr(codigo, entradas, max_pasos):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = [0]
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            pasos[0] += 1
+            if pasos[0] > max_pasos:
+                raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+        return rastro
+    sys.stdout = buf
+    error = None
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    salida = buf.getvalue()
+    if len(salida) > 20000:
+        salida = salida[:20000] + "\n… (salida recortada: el programa escribió " + str(len(salida)) + " caracteres)\n"
+    return json.dumps({"salida": salida, "error": error, "pasos": pasos[0]})
+def _fp_trazar(codigo, entradas, max_pasos, limite):
+    ns = _fp_preparar(codigo, entradas)
+    buf, viejo = io.StringIO(), sys.stdout
+    pasos = []
+    def foto(f, evento, extra=None):
+        pila = []
+        g = f
+        while g is not None:
+            if g.f_code.co_filename == "programa.py":
+                es_modulo = g.f_code.co_name == "<module>"
+                pila.append({"funcion": "programa" if es_modulo else g.f_code.co_name, "linea": g.f_lineno,
+                             "variables": _fp_variables(g, es_modulo)})
+            g = g.f_back
+        pila.reverse()
+        p = {"evento": evento, "linea": f.f_lineno, "pila": pila, "salida": buf.getvalue()}
+        if extra is not None:
+            p["valor"] = extra
+        pasos.append(p)
+        if len(pasos) > max_pasos:
+            raise _FpDemasiado("El programa pasó de " + str(max_pasos) + " pasos y se detuvo: ¿un bucle que no termina?")
+    def rastro(f, evento, arg):
+        if f.f_code.co_filename != "programa.py":
+            return None
+        if evento == "line":
+            foto(f, "linea")
+        elif evento == "return" and f.f_code.co_name != "<module>":
+            foto(f, "retorno", _fp_repr(arg))
+        return rastro
+    sys.stdout = buf
+    error = None
+    viejo_limite = sys.getrecursionlimit()
+    try:
+        cod = compile(codigo, "programa.py", "exec")
+        if limite:
+            sys.setrecursionlimit(limite)
+        sys.settrace(rastro)
+        try:
+            exec(cod, ns)
+        finally:
+            sys.settrace(None)
+            sys.setrecursionlimit(viejo_limite)
+    except BaseException as e:
+        error = _fp_error(e)
+    finally:
+        sys.stdout = viejo
+    fin = {"evento": "fin", "linea": None, "salida": buf.getvalue(),
+           "pila": [{"funcion": "programa", "linea": None, "variables": _fp_variables(type("F", (), {"f_locals": ns})(), True)}]}
+    pasos.append(fin)
+    return json.dumps({"pasos": pasos, "error": error})
+def _fp_pruebas(carpeta):
+    import os, pytest
+    buf, viejo, viejo_err = io.StringIO(), sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    actual = os.getcwd()
+    try:
+        os.chdir(carpeta)
+        sys.path.insert(0, carpeta)
+        for m in [m for m, mod in list(sys.modules.items())
+                  if m.startswith("test_") or "/fp_pruebas_" in (getattr(mod, "__file__", None) or "")]:
+            del sys.modules[m]
+        codigo = pytest.main(["-q", "-p", "no:cacheprovider", "--color=no", "."])
+    finally:
+        os.chdir(actual)
+        sys.path.remove(carpeta)
+        sys.stdout, sys.stderr = viejo, viejo_err
+    return json.dumps({"salida": buf.getvalue(), "codigo": int(codigo)})
+`;
+    let base=null,conPytest=null,carpetas=0;
+    function script(){return new Promise((ok,mal)=>{
+      if(window.loadPyodide)return ok();
+      const s=document.createElement('script');s.src=BASE+'pyodide.js';
+      s.onload=ok;s.onerror=()=>mal(new Error('No se pudo descargar Python. Revisa tu conexión y vuelve a intentar.'));
+      document.head.appendChild(s);});}
+    function cargar(aviso){
+      if(!base){aviso&&aviso('Descargando Python (Pyodide '+VER+'), unos segundos la primera vez…');
+        base=script().then(()=>loadPyodide({indexURL:BASE})).then(py=>{py.runPython(AYUDA);return py;});
+        base.catch(()=>{base=null;});}
+      return base;}
+    const lineas=t=>(t||'').split('\n').map(s=>s.replace(/\r$/,'')).filter((s,i,a)=>!(i===a.length-1&&s===''));
+    async function correr(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_correr(_fp_c, _fp_e, '+(o.maxPasos||100000)+')'));}
+    async function trazar(codigo,o={},aviso){
+      const py=await cargar(aviso);
+      py.globals.set('_fp_c',codigo);py.globals.set('_fp_e',py.toPy(o.entradas||[]));
+      return JSON.parse(py.runPython('_fp_trazar(_fp_c, _fp_e, '+(o.maxPasos||400)+', '+(o.limiteRecursion||0)+')'));}
+    async function pruebas(archivos,aviso){
+      const py=await cargar(aviso);
+      if(!conPytest){aviso&&aviso('Instalando pytest…');conPytest=py.loadPackage('pytest');conPytest.catch(()=>{conPytest=null;});}
+      await conPytest;
+      const dir='/home/pyodide/fp_pruebas_'+(++carpetas);py.FS.mkdirTree(dir);
+      for(const k in archivos)py.FS.writeFile(dir+'/'+k,archivos[k]);
+      return JSON.parse(py.runPython('_fp_pruebas('+JSON.stringify(dir)+')'));}
+    const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    /* Editor: área de código con números de línea, entradas opcionales, Ejecutar y Restaurar */
+    function editor(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-ed');
+      caja.innerHTML='<div class="fp-ed-codigo"><pre class="fp-ed-num" aria-hidden="true"></pre>'+
+        '<textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="3"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-ed-correr">Ejecutar</button><button type="button" class="fp-ed-rest">Restaurar</button><span class="fp-ed-estado hint" aria-live="polite"></span></div>'+
+        '<pre class="fp-ed-salida" aria-live="polite" hidden></pre>';
+      const area=caja.querySelector('.fp-ed-area'),num=caja.querySelector('.fp-ed-num'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const sal=caja.querySelector('.fp-ed-salida'),est=caja.querySelector('.fp-ed-estado'),btn=caja.querySelector('.fp-ed-correr');
+      function numerar(mal){const n=area.value.split('\n').length;let h='';for(let i=1;i<=n;i++)h+=(i===mal?'<b>':'')+i+(i===mal?'</b>':'')+'\n';num.innerHTML=h;num.scrollTop=area.scrollTop;}
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();
+      area.addEventListener('input',()=>numerar());area.addEventListener('scroll',()=>{num.scrollTop=area.scrollTop;});
+      area.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=area.selectionStart;area.setRangeText('    ',a,area.selectionEnd,'end');numerar();}});
+      async function ejecutar(){
+        btn.disabled=true;est.textContent='Ejecutando…';
+        try{
+          const r=await correr(area.value,{entradas:ent?lineas(ent.value):[]},t=>{est.textContent=t;});
+          sal.hidden=false;sal.innerHTML=esc(r.salida)+(r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+          if(!r.salida&&!r.error)sal.innerHTML='<span class="hint">(el programa terminó sin mostrar nada)</span>';
+          numerar(r.error?r.error.linea:null);
+          est.textContent=r.error?(r.error.linea?'Error en la línea '+r.error.linea+'.':'Error.'):'Listo.';
+          o.alCorrer&&o.alCorrer(r,area.value);return r;
+        }catch(e){est.textContent=e.message;sal.hidden=false;sal.textContent=e.message;}
+        finally{btn.disabled=false;}}
+      btn.addEventListener('click',ejecutar);
+      caja.querySelector('.fp-ed-rest').addEventListener('click',()=>{area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');numerar();sal.hidden=true;est.textContent='';o.alRestaurar&&o.alRestaurar();});
+      return {obtener:()=>area.value,poner(c){area.value=c;numerar();},ejecutar,area};}
+    /* Visualizador paso a paso: la línea que se va a ejecutar, las variables de cada llamada y la salida */
+    function traza(caja,o={}){
+      const original=o.codigo||'';
+      caja.classList.add('fp-tr');
+      caja.innerHTML='<div class="fp-tr-fuente"><textarea class="fp-ed-area" spellcheck="false" autocapitalize="off" aria-label="Código en Python" rows="'+(o.filas||Math.max(4,lineas(original).length+1))+'"></textarea><ol class="fp-tr-lista" hidden></ol></div>'+
+        (o.entradas!==undefined&&o.entradas!==null?'<label class="fp-ed-ent">Entradas para <code>input()</code>, una por línea<textarea spellcheck="false" rows="2"></textarea></label>':'')+
+        '<div class="btns"><button type="button" class="primary fp-tr-ir">Ejecutar paso a paso</button><button type="button" class="fp-tr-ed" hidden>Editar el código</button>'+
+        '<button type="button" class="fp-tr-ini" disabled aria-label="Primer paso">⏮</button><button type="button" class="fp-tr-ant" disabled aria-label="Paso anterior">◀ Anterior</button>'+
+        '<button type="button" class="fp-tr-sig" disabled aria-label="Paso siguiente">Siguiente ▶</button><button type="button" class="fp-tr-fin" disabled aria-label="Último paso">⏭</button></div>'+
+        '<p class="fp-tr-estado hint" aria-live="polite">La flecha marca la línea que se va a ejecutar.</p>'+
+        '<div class="fp-tr-pila"></div><pre class="fp-ed-salida fp-tr-salida" hidden></pre>';
+      const area=caja.querySelector('textarea.fp-ed-area'),lista=caja.querySelector('.fp-tr-lista'),ent=caja.querySelector('.fp-ed-ent textarea');
+      const est=caja.querySelector('.fp-tr-estado'),pilaEl=caja.querySelector('.fp-tr-pila'),sal=caja.querySelector('.fp-tr-salida');
+      const b=k=>caja.querySelector('.fp-tr-'+k);
+      area.value=original;if(ent)ent.value=(o.entradas||[]).join('\n');
+      let r=null,i=0;
+      function pintar(){
+        const p=r.pasos[i],prev=i>0?r.pasos[i-1]:null,ultimo=i===r.pasos.length-1;
+        lista.querySelectorAll('li').forEach((li,k)=>{li.classList.toggle('fp-tr-ahora',p.linea===k+1);li.classList.toggle('fp-tr-mal',ultimo&&r.error&&r.error.linea===k+1);});
+        const viejo={};if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+        pilaEl.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{};const ks=Object.keys(v);
+          return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+            (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+        sal.hidden=!(p.salida||(ultimo&&r.error));
+        sal.innerHTML=esc(p.salida)+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+        const n=r.pasos.length;
+        est.textContent='Paso '+(i+1)+' de '+n+': '+(p.evento==='fin'?(r.error?'el programa se detuvo con un error.':'el programa terminó.'):p.evento==='retorno'?p.pila[p.pila.length-1].funcion+' devuelve '+p.valor+'.':'se va a ejecutar la línea '+p.linea+'.');
+        b('ini').disabled=b('ant').disabled=i===0;b('sig').disabled=b('fin').disabled=ultimo;
+        const li=lista.children[(p.linea||1)-1];if(li&&li.scrollIntoView&&lista.scrollHeight>lista.clientHeight)lista.scrollTop=li.offsetTop-lista.clientHeight/2;
+        o.alPaso&&o.alPaso(p,i,r);}
+      async function ir(){
+        b('ir').disabled=true;est.textContent='Preparando…';
+        try{
+          r=await trazar(area.value,{entradas:ent?lineas(ent.value):[],maxPasos:o.maxPasos,limiteRecursion:o.limiteRecursion},t=>{est.textContent=t;});
+          lista.innerHTML=area.value.split('\n').map(l=>'<li><code>'+(esc(l)||' ')+'</code></li>').join('');
+          area.hidden=true;lista.hidden=false;b('ir').hidden=true;b('ed').hidden=false;i=0;pintar();return r;
+        }catch(e){est.textContent=e.message;}
+        finally{b('ir').disabled=false;}}
+      b('ir').addEventListener('click',ir);
+      b('ed').addEventListener('click',()=>{area.hidden=false;lista.hidden=true;b('ir').hidden=false;b('ed').hidden=true;['ini','ant','sig','fin'].forEach(k=>b(k).disabled=true);pilaEl.innerHTML='';sal.hidden=true;est.textContent='Cambia el código y vuelve a ejecutarlo paso a paso.';});
+      b('ini').addEventListener('click',()=>{i=0;pintar();});b('ant').addEventListener('click',()=>{if(i>0){i--;pintar();}});
+      b('sig').addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;pintar();}});b('fin').addEventListener('click',()=>{i=r.pasos.length-1;pintar();});
+      return {ir,ir_a(k){i=Math.max(0,Math.min(k,r.pasos.length-1));pintar();},resultado:()=>r,poner(c){area.value=c;}};}
+    return {VER,cargar,correr,trazar,pruebas,editor,traza,lineas,esc};
+  })());
+  /* ---- fin del componente ---- */
+  const $=s=>raiz.querySelector(s);
+  const ORIGINAL='def total_del_dia(ventas):\n    for venta in ventas:\n        total = 0\n        total = total + venta\n    return total\n\nventas = [12.50, 3.75, 8.20, 1.10, 25.00, 4.60]\nresultado = total_del_dia(ventas)\nprint("Total del día:", round(resultado, 2))\nprint("El cuaderno dice: 55.15")\n';
+  const codEl=$('.m12b-cod'),area=$('.m12b-area'),vars=$('.m12b-vars'),sal=$('.m12b-sal'),lectura=$('.m12b-lectura'),estado=$('.m12b-estado');
+  const bIni=$('.m12b-ini'),bCont=$('.m12b-cont'),bPaso=$('.m12b-paso'),bEd=$('.m12b-ed');
+  const esc=FP.esc;
+  let codigo=ORIGINAL,paradas=new Set(),r=null,i=-1,editando=false;
+  function dibujar(){
+    const ls=codigo.replace(/\n$/,'').split('\n');
+    codEl.innerHTML=ls.map((l,k)=>'<li data-n="'+(k+1)+'"><button type="button" class="m12b-num" aria-pressed="'+paradas.has(k+1)+'" aria-label="Punto de parada en la línea '+(k+1)+'">'+(k+1)+'</button><code>'+(esc(l)||' ')+'</code></li>').join('');
+    marcar();
+  }
+  function marcar(){
+    const p=r&&i>=0?r.pasos[i]:null,ultimo=r&&i===r.pasos.length-1;
+    codEl.querySelectorAll('li').forEach(li=>{const n=Number(li.dataset.n);
+      li.classList.toggle('m12b-ahora',!!p&&p.linea===n);
+      li.classList.toggle('m12b-malo',!!ultimo&&!!r.error&&r.error.linea===n);});
+  }
+  function verVars(p){
+    if(!p){vars.innerHTML='<p class="m12b-vacio">El programa todavía no empezó.</p>';return;}
+    const prev=i>0?r.pasos[i-1]:null,viejo={};
+    if(prev)prev.pila.forEach((m,k)=>{viejo[k+':'+m.funcion]=m.variables;});
+    vars.innerHTML=p.pila.map((m,k)=>{const v=m.variables,ant=viejo[k+':'+m.funcion]||{},ks=Object.keys(v);
+      return '<div class="fp-tr-marco'+(k===p.pila.length-1&&p.pila.length>1?' fp-tr-arriba':'')+'"><div class="fp-tr-nombre">'+esc(m.funcion)+(m.funcion!=='programa'?'()':'')+'</div>'+
+        (ks.length?'<table>'+ks.map(n=>'<tr'+(prev&&ant[n]!==v[n]?' class="fp-tr-cambio"':'')+'><th>'+esc(n)+'</th><td>'+esc(v[n])+'</td></tr>').join('')+'</table>':'<p class="hint">(sin variables todavía)</p>')+'</div>';}).join('');
+  }
+  function mostrar(motivo){
+    const p=r.pasos[i],ultimo=i===r.pasos.length-1;
+    marcar();verVars(p);
+    sal.innerHTML=(esc(p.salida)||'(todavía nada)')+(ultimo&&r.error?'<span class="fp-ed-error">'+esc(r.error.texto)+'</span>':'');
+    bCont.disabled=bPaso.disabled=ultimo;
+    let t;
+    if(ultimo){
+      const ok=/Total del día: 55\.15\b/.test(p.salida);
+      if(r.error)t='El programa terminó con '+r.error.tipo+(r.error.linea?' en la línea '+r.error.linea:'')+'. Lee el mensaje en la salida.';
+      else if(ok)t='¡Cuadra! El total del día da 55.15, igual que el cuaderno. Mira dónde quedó total = 0: antes del bucle, una sola vez.';
+      else{const m=p.salida.match(/Total del día: (\S+)/);t='El programa terminó'+(m?' y el total da '+m[1]:'')+'. El cuaderno dice 55.15. '+(paradas.size?'Pon el punto de parada dentro del bucle y mira total en cada vuelta.':'No había puntos de parada: toca el número de una línea para poner uno y vuelve a iniciar.');}
+    }else{
+      const top=p.pila[p.pila.length-1],v=top.variables,ks=Object.keys(v).filter(k=>k!=='ventas');
+      t=(motivo?motivo+' ':'')+(p.evento==='retorno'?top.funcion+' devuelve '+p.valor+'.':'Detenido antes de ejecutar la línea '+p.linea+'.');
+      if(ks.length)t+=' En '+(top.funcion==='programa'?'el programa':top.funcion)+': '+ks.map(k=>k+' = '+v[k]).join(', ')+'.';
+    }
+    lectura.textContent=t;
+  }
+  function continuar(){
+    if(!r)return;
+    let j=i+1;
+    while(j<r.pasos.length-1&&!(r.pasos[j].evento==='linea'&&paradas.has(r.pasos[j].linea)))j++;
+    const llego=j<r.pasos.length-1;
+    i=Math.min(j,r.pasos.length-1);
+    mostrar(llego?'Punto de parada.':'');
+  }
+  async function iniciar(){
+    if(editando)salirEdicion();
+    bIni.disabled=true;estado.textContent='Preparando…';
+    try{
+      r=await FP.trazar(codigo,{maxPasos:2000},t=>{estado.textContent=t;});
+      i=-1;estado.textContent='En marcha: '+r.pasos.length+' pasos en total.';
+      continuar();
+      bIni.textContent='Reiniciar';
+    }catch(e){estado.textContent=e.message;}
+    finally{bIni.disabled=false;}
+  }
+  function salirEdicion(){
+    codigo=area.value;if(!codigo.endsWith('\n'))codigo+='\n';
+    editando=false;area.hidden=true;codEl.hidden=false;bEd.textContent='Editar el código';
+    const n=codigo.split('\n').length;paradas.forEach(k=>{if(k>n)paradas.delete(k);});
+    dibujar();
+  }
+  codEl.addEventListener('click',ev=>{
+    const b=ev.target.closest('.m12b-num');if(!b)return;
+    const n=Number(b.closest('li').dataset.n);
+    if(paradas.has(n))paradas.delete(n);else paradas.add(n);
+    b.setAttribute('aria-pressed',String(paradas.has(n)));
+    estado.textContent=paradas.size?'Puntos de parada: línea '+[...paradas].sort((a,b)=>a-b).join(', ')+'.':'Sin puntos de parada.';
+  });
+  bIni.addEventListener('click',iniciar);
+  bCont.addEventListener('click',continuar);
+  bPaso.addEventListener('click',()=>{if(r&&i<r.pasos.length-1){i++;mostrar('');}});
+  bEd.addEventListener('click',()=>{
+    if(editando){salirEdicion();lectura.textContent='Código actualizado. Pulsa «Iniciar» para depurarlo.';return;}
+    editando=true;area.value=codigo;area.hidden=false;codEl.hidden=true;bEd.textContent='Listo, volver a depurar';
+    r=null;i=-1;bCont.disabled=bPaso.disabled=true;bIni.textContent='Iniciar';verVars(null);sal.textContent='(todavía nada)';
+    lectura.textContent='Corrige el programa aquí. Cuando termines, pulsa «Listo, volver a depurar» o directamente «Iniciar».';
+  });
+  dibujar();
+})();
+</script>
+</body>
+</html>
