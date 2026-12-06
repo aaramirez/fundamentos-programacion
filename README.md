@@ -4,7 +4,7 @@ Lo que vale en cualquier lenguaje: qué es un algoritmo, valores y variables, co
 
 **Ver en línea:** https://aaramirez.github.io/fundamentos-programacion/
 
-Este repositorio solo tiene el sitio generado. Los capítulos están publicados; la fuente es privada.
+Este repositorio solo tiene el sitio generado. Curso completo: 14 capítulos con laboratorios interactivos, diagramas, prácticas y el proyecto de ejemplo `caja-tienda.zip`.
 
 | # | Capítulo |
 |---|---|
