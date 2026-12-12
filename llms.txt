@@ -1,0 +1,37 @@
+# Fundamentos de programación
+
+> Lo que vale en cualquier lenguaje: qué es un algoritmo, valores y variables, condiciones, bucles, funciones, colecciones, recursión, errores y una primera prueba, con ejemplos en Python que corren en la misma página.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/fundamentos-programacion/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/fundamentos-programacion/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/fundamentos-programacion/temario.md)
+
+## Parte 1 · Qué es programar
+
+- [01. Qué es programar](https://aaramirez.github.io/fundamentos-programacion/01-que-es-programar.md)
+- [02. Cómo se ejecuta](https://aaramirez.github.io/fundamentos-programacion/02-como-se-ejecuta.md)
+- [03. Valores y variables](https://aaramirez.github.io/fundamentos-programacion/03-valores-y-variables.md)
+
+## Parte 2 · Decidir y repetir
+
+- [04. Condiciones](https://aaramirez.github.io/fundamentos-programacion/04-condiciones.md)
+- [05. Bucles](https://aaramirez.github.io/fundamentos-programacion/05-bucles.md)
+- [06. Trazas](https://aaramirez.github.io/fundamentos-programacion/06-trazas.md)
+
+## Parte 3 · Dividir el problema
+
+- [07. Funciones](https://aaramirez.github.io/fundamentos-programacion/07-funciones.md)
+- [08. Descomposición](https://aaramirez.github.io/fundamentos-programacion/08-descomposicion.md)
+- [09. Colecciones](https://aaramirez.github.io/fundamentos-programacion/09-colecciones.md)
+- [10. Algoritmos sencillos](https://aaramirez.github.io/fundamentos-programacion/10-algoritmos-sencillos.md)
+- [11. Recursión](https://aaramirez.github.io/fundamentos-programacion/11-recursion.md)
+
+## Parte 4 · Cuando algo sale mal
+
+- [12. Errores](https://aaramirez.github.io/fundamentos-programacion/12-errores.md)
+- [13. Primera prueba](https://aaramirez.github.io/fundamentos-programacion/13-primera-prueba.md)
+- [14. Proyecto final](https://aaramirez.github.io/fundamentos-programacion/14-proyecto-final.md)
